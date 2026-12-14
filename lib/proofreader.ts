@@ -119,12 +119,12 @@ export function proofread(text: string, options: RuleOptions = { spelling: true,
     const start = match.index ?? 0;
     const left = text.slice(0, start).match(/[\p{L}\p{N}'’]+$/u)?.[0] ?? "";
     const right = text.slice(start + match[0].length).match(/^[\p{L}\p{N}'’]+/u)?.[0] ?? "";
-    add("spacing", start, match[0].length, `${left}${match[0]}${right}`, `${left} ${right}`, "Use one space between words.");
+    add("spacing", start - left.length, left.length + match[0].length + right.length, `${left}${match[0]}${right}`, `${left} ${right}`, "Use one space between words.");
   }
   for (const match of text.matchAll(/\s+([.,;:!?])/g)) {
     const start = (match.index ?? 0);
     const before = text.slice(0, start).match(/[\p{L}\p{N}%"'’)\]]+$/u)?.[0] ?? "";
-    add("punctuation", start, match[0].length, `${before}${match[0]}`, `${before}${match[1]}`, "Remove the space before this punctuation mark.");
+    add("punctuation", start - before.length, before.length + match[0].length, `${before}${match[0]}`, `${before}${match[1]}`, "Remove the space before this punctuation mark.");
   }
 
   for (const sentence of sentences) {

@@ -1,3 +1,5 @@
+"use client";
+
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
 
 type ChromeProps = { config?: SiteConfig; currentPath?: string };

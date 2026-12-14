@@ -43,7 +43,7 @@ export function HomeSections({ content, showTitle = true }: { content: PageConte
       {content.faq?.length ? (
         <Section id="faq" title="Frequently asked questions">
           <div className="ap-faq-list">
-            {content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+            {content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>)}
           </div>
           <p className="ap-return"><a className="ss-primary" href="#proofreader">{ui.checkText}</a></p>
         </Section>
@@ -71,4 +71,22 @@ export default async function HomePage() {
       <SiteFooter />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

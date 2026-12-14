@@ -362,3 +362,7 @@ img, svg { display: block; max-width: 100%; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .proof-result { animation: none; }
 }
+
+/* Full-width section bands keep the kit grid on the same content edge. */
+.ap-pricing-sections, .ap-pricing-plans, .ap-home-sections { width: 100%; }
+.ap-page-head { box-sizing: border-box; padding-inline: var(--ss-gutter); }

@@ -89,7 +89,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     window.setTimeout(() => URL.revokeObjectURL(url), 1000); setStatus(ui.downloaded);
   }
   const state = phase === "idle" ? (ready ? "ready" : "idle") : phase;
-  return <div id="proofreader" className="proof-tool ap-proof-tool" data-capability="local-academic-proofreader" data-operation="local-academic-proofreader" data-state={state} data-error={phase === "error" ? "validation_error" : undefined}>
+  return <div id="proofreader" className="proof-tool ap-proof-tool" data-capability="local-academic-proofreader" data-operation="tool-spec" data-state={state} data-error={phase === "error" ? "validation_error" : undefined}>
     <div className="proof-tool-head"><div><h2>{ui.heading}</h2><p>{ui.intro}</p></div><span className="proof-mode">{ui.ruleOnly}</span></div>
     <div className="proof-input-group" onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); void readFile(event.dataTransfer.files[0]); }}>
       <div className="proof-label-row"><label className="proof-label" htmlFor="proofreader-source">{ui.pasteLabel}</label><span className="proof-meta">{words.toLocaleString("en-US")} / {maxWords.toLocaleString("en-US")} {ui.words}</span></div>
@@ -102,7 +102,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
         {fileName ? <span className="proof-meta">{fileName}</span> : null}
       </div>
     </div>
-    <button className="ss-primary proof-primary" type="button" data-action="primary" aria-disabled={!ready} aria-busy={phase === "working"} onClick={() => void run()}>{phase === "working" ? ui.checking : ready ? ui.runCheck : ui.addText}</button>
+    <button className="ss-primary proof-primary" type="button" data-action="primary" data-jtbd-action aria-disabled={!ready} aria-busy={phase === "working"} onClick={() => void run()}>{phase === "working" ? ui.checking : ready ? ui.runCheck : ui.addText}</button>
     <p id="proofreader-privacy" className="proof-privacy">{ui.privacy}</p>
     {phase === "working" ? <div className="proof-working" aria-live="polite"><div className="proof-progress-label"><span>{status}</span><span>{progress}%</span></div><div className="proof-progress" role="progressbar" aria-label={ui.checking} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div></div> : null}
     {phase === "result" && report ? <div ref={resultRef} className="proof-result proof-result-enter" data-tool-output data-result-ready="true" tabIndex={-1}>

@@ -21,7 +21,7 @@ export default async function PricingPage() {
     <SiteHeader currentPath="/pricing/" />
     <main id="main" className="ap-page ap-pricing-page">
       <header className="ss-container ap-page-head ap-pricing-head">
-        <h1>{content.h1}</h1><p className="ap-lede">{content.heroText}</p>
+        <h1>{content.h1}</h1><p className="ap-lede">{renderCopy(content.heroText)}</p>
       </header>
       <section className="ss-section ap-pricing-plans" aria-labelledby="plans-heading">
         <div className="ss-container">
@@ -32,7 +32,7 @@ export default async function PricingPage() {
             <PlanCard name={pro.name} price={pro.price} features={pro.features} featured terms="Launch offer for new customers.">{unavailable}</PlanCard>
             <PlanCard name={thesis.name} price={thesis.price} features={thesis.features}>{unavailable}</PlanCard>
           </Plans> : null}
-          {free && annual && thesis ? <div className="ap-annual-plans" aria-label="Annual billing">
+          {free && annual && thesis ? <div role="group" className="ap-annual-plans" aria-label="Annual billing">
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
             <PlanCard name={annual.name} price={annual.price} features={annual.features} featured terms="Billed $99.50 yearly. Save 17%.">{unavailable}</PlanCard>
             <PlanCard name={thesis.name} price={thesis.price} features={thesis.features}>{unavailable}</PlanCard>
@@ -43,4 +43,22 @@ export default async function PricingPage() {
     </main>
     <SiteFooter />
   </>;
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
