@@ -272,7 +272,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
               <h3>{ui.resultTitle}</h3>
               <button className="ss-secondary" type="button" data-action="reset" onClick={reset}>{ui.startOver}</button>
             </div>
-            <div className="proof-summary" aria-label={ui.decisions}>
+            <div role="group" className="proof-summary" aria-label={ui.decisions}>
               <span>{accepted} {ui.statusAccepted}</span>
               <span>{rejected} {ui.statusRejected}</span>
               <span>{pending} {ui.pending}</span>
