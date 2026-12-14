@@ -1,54 +1,261 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+export type UiStrings = {
+  menu: string;
+  account: string;
+  signIn: string;
+  signOut: string;
+  loading: string;
+  checkout: string;
+  manageBilling: string;
+  paywallTitle: string;
+  paywallExport: string;
+  paywallLimit: string;
+  paywallWait: string;
+  paywallFree: string;
+  paywallPaid: string;
+  paywallDismiss: string;
+  notNow: string;
+  checkText: string;
+  addText: string;
+  runCheck: string;
+  checking: string;
+  sample: string;
+  pasteLabel: string;
+  pasteHint: string;
+  pastePlaceholder: string;
+  chooseHint: string;
+  textType: string;
+  fileButton: string;
+  checkOptions: string;
+  spelling: string;
+  mechanics: string;
+  readability: string;
+  countSuffix: string;
+  countTitle: string;
+  protectedTitle: string;
+  protectedBody: string;
+  reviewTitle: string;
+  reviewHint: string;
+  resultTitle: string;
+  cleanText: string;
+  showDiff: string;
+  noAccepted: string;
+  acceptedTitle: string;
+  copyAccepted: string;
+  copied: string;
+  copyFailed: string;
+  download: string;
+  accept: string;
+  reject: string;
+  acceptAll: string;
+  rejectAll: string;
+  clear: string;
+  clearLabel: string;
+  textTooLong: string;
+  chooseFirst: string;
+  fileReadError: string;
+    fileTooLarge: string;
+  checkError: string;
+  spellingReason: string;
+  repeatedReason: string;
+  doubledReason: string;
+  punctuationReason: string;
+  grammarReason: string;
+  sentenceReason: string;
+  noSuggestions: string;
+  acceptedCount: string;
+  rejectedCount: string;
+  pendingCount: string;
+  statusReady: string;
+  statusAccepted: string;
+  statusRejected: string;
+  cloudTitle: string;
+  cloudTerms: string;
+  cloudBulletDepth: string;
+  cloudBulletChunks: string;
+  cloudBulletControl: string;
+  cloudNote: string;
+  brandHome: string;
+  footerPromise: string;
+  mobileNavigation: string;
+  contactName: string;
+  contactEmail: string;
+  contactMessage: string;
+  contactSubmit: string;
+  contactSending: string;
+  contactStored: string;
+  contactError: string;
+  contactNameHint: string;
+  contactEmailHint: string;
+  contactMessageHint: string;
+  moreOptions: string;
+  changeOptions: string;
+  cloudButton: string;
+  words: string;
+  found: string;
+  all: string;
+  cleanHint: string;
+  changesHint: string;
+  suggestion: string;
+  workingDetail: string;
+  comingSoon: string;
+  errorEmpty: string;
+  errorTooLong: string;
+  protecting: string;
+  resultReady: string;
+  errorAnalysis: string;
+  errorType: string;
+  errorRead: string;
+  errorCopy: string;
+  downloaded: string;
+  heading: string;
+  intro: string;
+  ruleOnly: string;
+  suggestionsFound: string;
+  reviewed: string;
+  filtersLabel: string;
+  filterAll: string;
+  filterSpelling: string;
+  filterMechanics: string;
+  filterReadability: string;
+  missingSpace: string;
+  decisionLabel: string;
+  noFilterResults: string;
+  previewLabel: string;
+  statusAcceptedView: string;
+  originalView: string;
+  previewHint: string;
+  privacy: string;
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+export function uiStringsFor(_language: string): UiStrings {
+  return {
+    menu: "Menu",
+    account: "Account",
+    signIn: "Sign in with Google",
+    signOut: "Sign out",
+    loading: "Loading…",
+    checkout: "Get Pro",
+    manageBilling: "Manage billing",
+    paywallTitle: "Want a deeper academic edit?",
+    paywallExport: "Take your accepted changes into Word",
+    paywallLimit: "This check reached the free allowance",
+    paywallWait: "Your local check is still running",
+    paywallFree: "Free",
+    paywallPaid: "Pro",
+    paywallDismiss: "Dismiss",
+    notNow: "Not now",
+    checkText: "Check your text",
+    addText: "Add text to check",
+    runCheck: "Proofread my text",
+    checking: "Checking your text…",
+    sample: "Try a sample",
+    pasteLabel: "Paste your academic text",
+    pasteHint: "Up to 8,000 words · .txt files · nothing is uploaded",
+    pastePlaceholder: "Paste a paragraph, essay or thesis section here…",
+    chooseHint: "Choose a plain-text file (.txt), or paste your writing below.",
+    textType: "TXT",
+    fileButton: "Choose a .txt file",
+    checkOptions: "Check options",
+    spelling: "Spelling & word use",
+    mechanics: "Punctuation & repeated words",
+    readability: "Sentence readability",
+    countSuffix: "to review",
+    countTitle: "suggestions to review",
+    protectedTitle: "Academic details stay untouched",
+    protectedBody: "Bracket citations, URLs, inline numbers, capitalised terms and acronyms are protected before checking.",
+    reviewTitle: "Review each change",
+    reviewHint: "Accept or reject every suggestion. Only accepted changes enter the clean text.",
+    resultTitle: "Your proofread text",
+    cleanText: "Clean text",
+    showDiff: "View changes",
+    noAccepted: "No accepted changes yet. The original wording is preserved below.",
+    acceptedTitle: "Clean text with your accepted changes",
+    copyAccepted: "Copy accepted text",
+    copied: "Copied to clipboard",
+    copyFailed: "Copy failed. Select the text and copy it manually.",
+    download: "Download accepted text (.txt)",
+    accept: "Accept",
+    reject: "Reject",
+    acceptAll: "Accept all",
+    rejectAll: "Reject all",
+    clear: "Start again",
+    clearLabel: "Clear the current text and review",
+    textTooLong: "This text is over 8,000 words. Shorten it or check it in sections.",
+    chooseFirst: "Paste or choose some text first.",
+    fileReadError: "That file could not be read. Choose a UTF-8 plain-text .txt file.",
+    fileTooLarge: "That file is over 1 MB. Choose a smaller plain-text file.",
+    checkError: "The local check could not finish. Your text is still here; try again.",
+    spellingReason: "Possible spelling or word-use error",
+    repeatedReason: "Repeated word",
+    doubledReason: "Doubled punctuation",
+    punctuationReason: "Spacing after punctuation",
+    grammarReason: "Grammar or word form",
+    sentenceReason: "Long sentence — consider splitting for clarity",
+    noSuggestions: "No surface issues found. Your original text is ready to copy or download.",
+    acceptedCount: "accepted",
+    rejectedCount: "rejected",
+    pendingCount: "pending",
+    statusReady: "Ready",
+    statusAccepted: "Accepted",
+    statusRejected: "Rejected",
+    cloudTitle: "Keep author control. Add a deeper edit only when you need it.",
+    cloudTerms: "$1 for your first month, then $9.95/month",
+    cloudBulletDepth: "Pro adds deeper cloud-assisted academic language review.",
+    cloudBulletChunks: "40 cloud-edited chunks per month, up to 500 words each.",
+    cloudBulletControl: "The same accept-or-reject review before anything is exported.",
+    cloudNote: "The free local check remains free and never uploads your text.",
+    brandHome: "AI Proofreader home",
+    footerPromise: "Careful academic corrections, with every decision left to the author.",
+    mobileNavigation: "Mobile navigation",
+    contactName: "Name (optional)",
+    contactEmail: "Email for our reply",
+    contactMessage: "Message",
+    contactSubmit: "Send message",
+    contactSending: "Sending your message…",
+    contactStored: "Your message was stored. We will reply to the email you provided.",
+    contactError: "Your message could not be stored. Please check the fields and try again.",
+    contactNameHint: "What should we call you?",
+    contactEmailHint: "We use this only to reply to this message.",
+    contactMessageHint: "Describe the result, question or request. Do not paste confidential research.",
+    moreOptions: "More options",
+    changeOptions: "Rules enabled. Recheck to apply changes.",
+    cloudButton: "Get Pro — $1 first month",
+    words: "words",
+    found: "suggestions to review",
+    all: "All suggestions",
+    cleanHint: "Only changes you accepted are applied.",
+    changesHint: "Review every suggestion before exporting.",
+    suggestion: "Suggested correction",
+    workingDetail: "Checking spelling, punctuation, grammar and sentence length on this device.",
+    comingSoon: "Coming soon",
+    errorEmpty: "Add some text to check.",
+    errorTooLong: "Free checks are limited to 1,200 words. Shorten the text and try again.",
+    protecting: "Checking on your device…",
+    resultReady: "Suggestions ready",
+    errorAnalysis: "The text could not be checked. Try again.",
+    errorType: "Choose a plain-text .txt file.",
+    errorRead: "The file could not be read. Try another text file.",
+    errorCopy: "Copy failed. Select the text and copy it manually.",
+    downloaded: "Clean text downloaded.",
+    heading: "Proofread your writing",
+    intro: "Paste up to 1,200 words or choose a TXT file.",
+    ruleOnly: "Nothing changes until you accept a suggestion.",
+    suggestionsFound: "Suggestions ready to review",
+    reviewed: "suggestions reviewed",
+    filtersLabel: "Filter suggestions",
+    filterAll: "All",
+    filterSpelling: "Spelling",
+    filterMechanics: "Grammar & punctuation",
+    filterReadability: "Clarity & style",
+    missingSpace: "Possible missing space",
+    decisionLabel: "Suggestion decision",
+    noFilterResults: "No suggestions in this filter.",
+    previewLabel: "Clean text preview",
+    statusAcceptedView: "Accepted changes applied",
+    originalView: "Original text",
+    previewHint: "Only accepted changes are included.",
+    privacy: "Your text stays in this browser tab.",
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  };
 }

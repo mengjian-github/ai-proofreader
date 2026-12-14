@@ -1,0 +1,28 @@
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import ContentSections, { loadContent } from "./ContentSections";
+import CopyText from "./CopyText";
+
+export default async function AboutPage() {
+  const content = await loadContent("about", "/about/");
+  return (
+    <>
+      <SiteHeader currentPath="/about/" />
+      <main id="main" className="ap-page ap-about-page">
+        <header className="ss-container ap-page-head ap-about-head">
+          <h1>{content.h1}</h1>
+          <CopyText text={content.heroText} className="ap-lede" />
+          <a className="ss-primary" href="/#proofreader">Proofread your paper free</a>
+        </header>
+        <ContentSections page="about" content={content} />
+        <section className="ss-section ss-band ap-simple-closing">
+          <div className="ss-container">
+            <h2>Put the local checker to work</h2>
+            <p>Paste a paragraph or choose a plain-text file. Nothing is uploaded for the free check.</p>
+            <a className="ss-primary" href="/#proofreader">Check your writing</a>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

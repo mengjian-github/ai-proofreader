@@ -1,0 +1,74 @@
+import { loadPageContent } from "@/lib/content-loader";
+import { findRoute, siteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { Closing, Faq, Points, Section } from "@/components/Layout";
+import { ProofreaderTool } from "./ProofreaderTool";
+
+type PageContent = Awaited<ReturnType<typeof loadPageContent>>;
+
+function answerBody(section: PageContent["sections"][number]) {
+  const paragraphs = section.body.split(/\n\s*\n/).filter(Boolean);
+  const numbered = section.id === "how-it-works";
+  const match = /^(Step \d+: [^.]+\.)([\s\S]*)$/;
+  return (
+    <div className="ap-reading">
+      {paragraphs.map((paragraph, index) => {
+        const step = numbered ? paragraph.match(match) : null;
+        return <p key={index}>{step ? <><strong className="ap-step-title">{step[1]}</strong>{step[2]}</> : paragraph}</p>;
+      })}
+      {section.id === "local-processing" ? (
+        <aside className="ap-privacy-facts" aria-label="Local processing facts">
+          <div><strong>8,000</strong><span>words in one free check</span></div>
+          <div><strong>0</strong><span>text uploads on the free path</span></div>
+          <div><strong>You</strong><span>decide every accepted change</span></div>
+        </aside>
+      ) : null}
+    </div>
+  );
+}
+
+export function HomeSections({ content, showTitle = true }: { content: PageContent; showTitle?: boolean }) {
+  const ui = uiStringsFor(siteConfig.language);
+  return (
+    <>
+      {content.sections.map(section => (
+        <Section key={section.id} id={section.id} title={showTitle ? section.title : undefined}>
+          <div className="ap-section-layout">
+            {answerBody(section)}
+            {section.id === "how-it-works" ? <a className="ap-inline-link" href="#proofreader">Open the free proofreader</a> : null}
+          </div>
+        </Section>
+      ))}
+      {content.faq?.length ? (
+        <Section id="faq" title="Frequently asked questions">
+          <div className="ap-faq-list">
+            {content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+          </div>
+          <p className="ap-return"><a className="ss-primary" href="#proofreader">{ui.checkText}</a></p>
+        </Section>
+      ) : null}
+    </>
+  );
+}
+
+export default async function HomePage() {
+  const route = findRoute("/")!;
+  const content = await loadPageContent("home", route);
+  const ui = uiStringsFor(siteConfig.language);
+  return (
+    <>
+      <SiteHeader />
+      <main id="main">
+        <section className="ap-hero ss-lines" aria-labelledby="home-title">
+          <div className="ap-hero-inner ss-container">
+            <h1 id="home-title">{content.h1}</h1>
+            <div id="proofreader" className="ap-tool-anchor"><ProofreaderTool strings={ui} /></div>
+          </div>
+        </section>
+        <div className="ap-home-sections ss-lines"><HomeSections content={content} /></div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

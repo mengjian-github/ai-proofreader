@@ -1,0 +1,71 @@
+import { findRoute } from "@/lib/site-config";
+import { loadPageContent } from "@/lib/content-loader";
+import CopyText, { renderCopy } from "./CopyText";
+
+type PageContent = Awaited<ReturnType<typeof loadPageContent>>;
+type ContentSection = PageContent["sections"][number] & {
+  lastCheckedAt?: string;
+  table?: PageContent["sections"][number]["table"] & { lastCheckedAt?: string };
+};
+
+export async function loadContent(key: string, path: `/${string}`): Promise<PageContent> {
+  const route = findRoute(path);
+  return loadPageContent(key, route);
+}
+
+function SectionBody({ section }: { section: ContentSection }) {
+  const checkedAt = section.lastCheckedAt ?? section.table?.lastCheckedAt;
+  return (
+    <div className="ap-copy-block">
+      {section.body.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
+        <p key={index}>{renderCopy(paragraph)}</p>
+      ))}
+      {section.steps?.length ? (
+        <ol className="ap-copy-steps">
+          {section.steps.map((step, index) => <li key={`${step.title}-${index}`}><strong>{step.title}</strong><p>{renderCopy(step.body)}</p></li>)}
+        </ol>
+      ) : null}
+      {section.items?.length ? (
+        <ul className="ap-copy-points">
+          {section.items.map((item, index) => <li key={`${item.title}-${index}`}><strong>{item.title}</strong><p>{renderCopy(item.body)}</p></li>)}
+        </ul>
+      ) : null}
+      {section.table ? (
+        <>
+          {checkedAt ? <p className="ap-checked">Last checked <time dateTime={checkedAt}>{checkedAt}</time></p> : null}
+          <div className="ss-scroll" tabIndex={0} role="region" aria-label={`${section.title} table`}>
+            <table>
+              <thead><tr>{section.table.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+              <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => <td key={cellIndex}>{renderCopy(cell)}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+export default function ContentSections({ content, page }: { content: PageContent; page: string }) {
+  return (
+    <div className={`ap-content-sections ap-${page}-sections ss-lines`}>
+      {content.sections.map(section => (
+        <section className="ss-section" id={section.id} aria-labelledby={`${page}-${section.id}`} key={section.id}>
+          <div className="ss-container ap-reading-grid">
+            <h2 id={`${page}-${section.id}`}>{section.title}</h2>
+            <SectionBody section={section as ContentSection} />
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export function PageIntro({ content, page }: { content: PageContent; page: string }) {
+  return (
+    <header className={`ss-container ap-page-head ap-${page}-head`}>
+      <h1>{content.h1}</h1>
+      <CopyText text={content.heroText} className="ap-lede" />
+      {content.ctas?.map(cta => <a className={cta.primary ? "ss-primary" : "ap-inline-link"} href={cta.href} key={cta.href}>{cta.label}</a>)}
+    </header>
+  );
+}

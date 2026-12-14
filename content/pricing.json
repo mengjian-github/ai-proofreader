@@ -35,6 +35,7 @@
       "table": {
         "caption": "Plan differences",
         "columns": [
+          "Feature",
           "Free",
           "Pro (monthly or yearly)",
           "Thesis Pass"
@@ -42,8 +43,9 @@
         "rows": [
           {
             "cells": [
-              "Words per document",
+              "Words per local document",
               "8,000",
+              "30,000",
               "30,000"
             ],
             "status": "working",
@@ -53,7 +55,8 @@
             "cells": [
               "Cloud editing chunks",
               "none",
-              "40 per month"
+              "40 per month",
+              "60 over 31 days"
             ],
             "status": "working",
             "observedAt": "2026-12-14"
@@ -62,6 +65,7 @@
             "cells": [
               "Word tracked-changes export",
               "no",
+              "yes",
               "yes"
             ],
             "status": "working",
@@ -71,7 +75,8 @@
             "cells": [
               "Billing",
               "nothing to pay",
-              "$1 first month then monthly, or billed yearly"
+              "$1 first month, then $9.95 monthly; or $99.50 yearly",
+              "$14.95 once"
             ],
             "status": "working",
             "observedAt": "2026-12-14"

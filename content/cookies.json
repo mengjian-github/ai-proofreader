@@ -1,58 +1,25 @@
 {
-  "title": "Cookie Policy",
-  "description": "AI Proofreader uses no tracking cookies. Your check preferences are stored locally in your browser, and nothing about your text is collected.",
+  "title": "Cookie Policy — AI Proofreader",
+  "description": "Cookie Policy for AI Proofreader: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Short version: this site sets no advertising or tracking cookies. What it stores is listed below.",
-  "ctas": [
-    {
-      "label": "Check your paper free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for AI Proofreader. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored, and where",
-      "body": "The tool keeps your preferences in your own browser's local storage: things like whether you want the free check's suggestions shown in a side-by-side diff. That storage stays on your device, is not sent anywhere, and clearing your browser data removes it.",
-      "items": [
-        {
-          "title": "Sign-in sessions",
-          "body": "If you buy a plan and sign in, the session is kept in a cookie so you stay signed in. It holds no document content."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. This site does not measure visits."
     },
     {
-      "id": "no-tracking",
-      "title": "No tracking",
-      "body": "There are no analytics scripts on the tool, no advertising cookies, and no cross-site identifiers. Paid checkout runs on Stripe's own pages, which have their own cookie notice."
-    },
-    {
-      "id": "questions-cookies",
-      "title": "Questions",
-      "body": "Write through the contact form if anything here is unclear. The fuller picture of how your text is handled is on the privacy page."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Cookies",
-            "item": "https://site.example/cookies/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-14"
   }
 }

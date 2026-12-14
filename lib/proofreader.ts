@@ -1,0 +1,152 @@
+export type SuggestionKind = "spelling" | "repetition" | "spacing" | "punctuation" | "sentence";
+export type Category = "spelling" | "mechanics" | "readability";
+export type RuleOptions = { spelling: boolean; mechanics: boolean; readability: boolean };
+export type SuggestionId = string;
+export type Suggestion = {
+  id: string;
+  kind: SuggestionKind;
+  category: Category;
+  offset: number;
+  length: number;
+  original: string;
+  replacement: string;
+  reason: string;
+  sentence: number;
+  protected: boolean;
+};
+export type ProtectedRange = { start: number; end: number; kind: "citation" | "number" | "statistic" | "equation" | "email" | "url" };
+export type ProofreadResult = { suggestions: Suggestion[]; protectedRanges: ProtectedRange[]; words: number; sentences: number };
+export type Report = ProofreadResult;
+
+export const MAX_CHARACTERS = 200_000;
+export const MAX_WORDS = 8_000;
+
+const SPELLING: Record<string, string> = {
+  recieve: "receive", recieved: "received", recieving: "receiving", seperate: "separate", seperated: "separated",
+  definately: "definitely", occurence: "occurrence", occured: "occurred", occuring: "occurring", accomodate: "accommodate",
+  acheive: "achieve", acheived: "achieved", analisys: "analysis", arguement: "argument", begining: "beginning",
+  beacuse: "because", behavour: "behavior", calender: "calendar", comming: "coming", concious: "conscious",
+  concensus: "consensus", critisism: "criticism", dependant: "dependent", developement: "development", dissappear: "disappear",
+  enviroment: "environment", exagerate: "exaggerate", existance: "existence", experiement: "experiment", explaination: "explanation",
+  facinating: "fascinating", finaly: "finally", foriegn: "foreign", fourty: "forty", goverment: "government",
+  grammer: "grammar", immediatly: "immediately", independant: "independent", knowlege: "knowledge", labratory: "laboratory",
+  maintainance: "maintenance", neccessary: "necessary", noticable: "noticeable", paralel: "parallel", persistancy: "persistence",
+  posession: "possession", prefered: "preferred", publically: "publicly", questionaire: "questionnaire", reasearch: "research",
+  refered: "referred", relevent: "relevant", religous: "religious", remeber: "remember", resistence: "resistance",
+  responsiblity: "responsibility", rythm: "rhythm", significent: "significant", succesful: "successful", sucessful: "successful",
+  teh: "the", thier: "their", tomorow: "tomorrow", transfered: "transferred", untill: "until", wich: "which", writting: "writing",
+};
+
+export function countWords(text: string): number {
+  return text.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)?.length ?? 0;
+}
+
+export function protectText(text: string): ProtectedRange[] {
+  const ranges: ProtectedRange[] = [];
+  const patterns: Array<[RegExp, ProtectedRange["kind"]]> = [
+    [/\([^()\n]*\b(?:19|20)\d{2}[a-z]?(?:\s*,\s*p{1,2}\.\s*[\divx]+)?[^()\n]*\)/gi, "citation"],
+    [/\[[0-9]+(?:\s*[-,–]\s*[0-9]+)*\]/g, "citation"],
+    [/\b(?:p|t|f|r|d)\s*[<=>]\s*-?\d+(?:\.\d+)?\b/gi, "statistic"],
+    [/\bn\s*=\s*\d+\b/gi, "statistic"],
+    [/\b\d+(?:\.\d+)?\s*%/g, "number"],
+    [/\b\d+(?:,\d{3})+(?:\.\d+)?\b|\b\d+\.\d+\b/g, "number"],
+    [/\b[A-Za-z]\s*=\s*[-+]?\d+(?:\.\d+)?(?:\s*[-+*/^]\s*[-+]?\d+(?:\.\d+)?)*\b/g, "equation"],
+    [/https?:\/\/[^\s<>"']+/g, "url"],
+    [/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "email"],
+  ];
+  for (const [pattern, kind] of patterns) {
+    for (const match of text.matchAll(pattern)) {
+      const start = match.index ?? 0;
+      ranges.push({ start, end: start + match[0].length, kind });
+    }
+  }
+  return ranges.sort((a, b) => a.start - b.start || b.end - a.end).filter((range, index, all) =>
+    index === 0 || range.start >= all[index - 1].end || range.kind !== all[index - 1].kind,
+  );
+}
+
+function sentenceNumberAt(sentences: Array<{ start: number }>, offset: number): number {
+  let found = 1;
+  for (let i = 0; i < sentences.length; i++) if (sentences[i].start <= offset) found = i + 1;
+  return found;
+}
+
+function sentenceRanges(text: string): Array<{ start: number; end: number; text: string }> {
+  const found: Array<{ start: number; end: number; text: string }> = [];
+  let start = 0;
+  // A newline begins a fresh readable unit; terminal punctuation closes one without consuming the next opening quote.
+  const boundary = /[.!?]+(?:["'’”)\]]+)?(?=\s|$)|\n+/g;
+  for (const match of text.matchAll(boundary)) {
+    const end = (match.index ?? 0) + match[0].length;
+    const raw = text.slice(start, end);
+    if (raw.trim()) found.push({ start, end, text: raw });
+    start = end;
+    while (start < text.length && /\s/.test(text[start])) start++;
+  }
+  if (start < text.length && text.slice(start).trim()) found.push({ start, end: text.length, text: text.slice(start) });
+  return found;
+}
+
+export function proofread(text: string, options: RuleOptions = { spelling: true, mechanics: true, readability: true }, dictionary: string[] = []): ProofreadResult {
+  const protectedRanges = protectText(text);
+  const isProtected = (start: number, end: number) => protectedRanges.some(range => start < range.end && end > range.start);
+  const sentences = sentenceRanges(text);
+  const suggestions: Suggestion[] = [];
+  const add = (kind: SuggestionKind, offset: number, length: number, original: string, replacement: string, reason: string) => {
+    if (!length || isProtected(offset, offset + length)) return;
+    if (suggestions.some(item => offset < item.offset + item.length && offset + length > item.offset)) return;
+    const category: Category = kind === "spelling" ? "spelling" : kind === "sentence" ? "readability" : "mechanics";
+    if (!options[category]) return;
+    suggestions.push({ id: `${kind}-${offset}-${length}`, kind, category, offset, length, original, replacement, reason, sentence: sentenceNumberAt(sentences, offset), protected: false });
+  };
+
+  const localDictionary = new Set(dictionary.map(word => word.toLocaleLowerCase()));
+  for (const match of text.matchAll(/\b[A-Za-z]+(?:['’][A-Za-z]+)?\b/g)) {
+    const word = match[0];
+    const lower = word.toLocaleLowerCase();
+    const correction = SPELLING[lower];
+    if (!correction || localDictionary.has(lower)) continue;
+    const cased = word[0] === word[0]?.toUpperCase() ? correction[0].toUpperCase() + correction.slice(1) : correction;
+    add("spelling", match.index ?? 0, word.length, word, cased, `Did you mean “${cased}”? Check this spelling before accepting.`);
+  }
+
+  for (const match of text.matchAll(/\b([A-Za-z]+)\s+\1\b/gi)) {
+    const phrase = match[0];
+    add("repetition", match.index ?? 0, phrase.length, phrase, phrase.slice(0, phrase.length - match[1].length - 1).trim(), "The same word appears twice. Keep one unless the repetition is intentional.");
+  }
+
+  for (const match of text.matchAll(/(?<=\S) {2,}(?=\S)/g)) {
+    const start = match.index ?? 0;
+    const left = text.slice(0, start).match(/[\p{L}\p{N}'’]+$/u)?.[0] ?? "";
+    const right = text.slice(start + match[0].length).match(/^[\p{L}\p{N}'’]+/u)?.[0] ?? "";
+    add("spacing", start, match[0].length, `${left}${match[0]}${right}`, `${left} ${right}`, "Use one space between words.");
+  }
+  for (const match of text.matchAll(/\s+([.,;:!?])/g)) {
+    const start = (match.index ?? 0);
+    const before = text.slice(0, start).match(/[\p{L}\p{N}%"'’)\]]+$/u)?.[0] ?? "";
+    add("punctuation", start, match[0].length, `${before}${match[0]}`, `${before}${match[1]}`, "Remove the space before this punctuation mark.");
+  }
+
+  for (const sentence of sentences) {
+    const words = countWords(sentence.text);
+    if (words <= 30) continue;
+    const trimmedStart = sentence.start + (sentence.text.match(/^\s*/)?.[0].length ?? 0);
+    add("sentence", trimmedStart, sentence.end - trimmedStart, sentence.text.trim(), sentence.text.trim(), `This sentence has ${words} words. Consider splitting it into two or three shorter sentences; accepting records your review without rewriting it.`);
+  }
+
+  suggestions.sort((a, b) => a.offset - b.offset || a.length - b.length);
+  const report = { suggestions, protectedRanges, words: countWords(text), sentences: sentences.length };
+  sources.set(report, text);
+  return report;
+}
+
+export function applyAccepted(report: ProofreadResult, decisions: Record<string, "accepted" | "rejected">): string {
+  return report.suggestions
+    .filter(item => decisions[item.id] === "accepted" && item.original !== item.replacement && item.kind !== "sentence")
+    .sort((a, b) => b.offset - a.offset)
+    .reduce((output, item) => output.slice(0, item.offset) + item.replacement + output.slice(item.offset + item.length), reportText(report));
+}
+
+// The source is carried non-enumerably so accepted exports always start from the exact input.
+const sources = new WeakMap<ProofreadResult, string>();
+function reportText(report: ProofreadResult): string { return sources.get(report) ?? ""; }
