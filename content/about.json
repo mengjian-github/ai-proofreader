@@ -1,0 +1,76 @@
+{
+  "title": "About AI Proofreader",
+  "description": "Who runs AI Proofreader, how a check works on your device, and what this site deliberately does not do.",
+  "h1": "About AI Proofreader",
+  "heroText": "AI Proofreader is a language-check tool for people who write academic papers in English and would rather not upload an unpublished manuscript to have it proofread. It runs the checks in your browser and lets you decide every change.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "The check is a set of language rules plus a spelling dictionary that lives on your device. It reads the text you paste inside your browser, marks spelling, punctuation, repeated words and readability issues with a reason for each, and returns a diff you accept or reject line by line.",
+      "items": [
+        {
+          "title": "Where it runs",
+          "body": "In a recent desktop or mobile browser. The checks need a modern browser's processing power; on an old device the check may run slowly."
+        },
+        {
+          "title": "What follows from that",
+          "body": "Because the work happens on your machine, the free mode needs no account and sends no text anywhere. Deeper cloud editing is separate and runs only after you agree to send that one document."
+        },
+        {
+          "title": "The AI part",
+          "body": "When your browser can run a language model on the device, the tool uses it for deeper suggestions; when it cannot, it labels the check rule-only. It never claims an AI suggestion came from a mode that was not used."
+        }
+      ]
+    },
+    {
+      "id": "not-do",
+      "title": "What it does not do",
+      "body": "Some absences are choices, and they are stated here so you can plan around them.",
+      "items": [
+        {
+          "title": "No content judgment",
+          "body": "It checks language only. It does not evaluate your argument, check facts, generate citations or measure similarity against other texts."
+        },
+        {
+          "title": "No automatic rewriting",
+          "body": "Nothing is applied without you. Every change is a suggestion you accept or reject, in the free mode and the paid one alike."
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "title": "Who runs it",
+      "body": "AI Proofreader is an independent site run by its owner, not affiliated with or endorsed by the commercial academic editing tools in its field. If a suggestion looks wrong or something you need is missing, write through the [contact form](/contact/): describe the input and the result you expected. The [privacy page](/privacy/) explains what happens to your text in each mode."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org-about",
+        "name": "AI Proofreader"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/about/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}

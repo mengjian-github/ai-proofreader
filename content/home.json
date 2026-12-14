@@ -1,0 +1,219 @@
+{
+  "title": "AI Proofreader for Academic Writing — Free, In Your Browser",
+  "description": "A free AI proofreader for academic writing that runs in your browser. Fix spelling, punctuation and repeated words, and protect citations, numbers and technical terms.",
+  "h1": "AI Proofreader",
+  "heroText": "Proofread an academic paper without sending it anywhere. This free AI proofreader checks spelling, punctuation, repeated words and readability on your own device: no account, no sign-up, and no text leaves your browser. Every suggestion comes with a reason and an accept or reject choice, so your paper stays yours. Citations, numbers, equations and technical terms are protected and left untouched. Paste your text below, or try a sample first to see how the check reads a paragraph.",
+  "ctas": [
+    {
+      "label": "Proofread my paper",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The editor",
+      "body": "The editor below is the whole tool, and it works the moment the page loads. Paste your paragraph or your whole draft, run the check, and review each suggested change side by side before you take it."
+    },
+    {
+      "id": "answer",
+      "title": "What this AI proofreader does",
+      "body": "It is built for authors who write academic English as an additional language and would rather not upload an unpublished manuscript to do a language check. The academic proofreading runs as rules and a local spelling dictionary inside your browser, and the free allowance covers documents up to 8,000 words, thirty of them each month.",
+      "items": [
+        {
+          "title": "What it reads",
+          "body": "Your pasted text only. Nothing is uploaded, no analytics payload is sent, and no server sees a single sentence during the local check."
+        },
+        {
+          "title": "What it returns",
+          "body": "A list of suggested changes, each with the original wording, the fix and the reason, plus a readability note on sentences that run long."
+        },
+        {
+          "title": "What you decide",
+          "body": "Everything. You accept or reject each change one by one, so a suggestion that misses your meaning never reaches the paper."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What the check catches",
+      "body": "These are the kinds of changes the local check marks in a typical manuscript paragraph. Each one is shown to you with its reason before anything is applied.",
+      "items": [
+        {
+          "title": "Repeated words",
+          "body": "A doubling like \"that that\" or \"the the\" survives a tired read-through. The check marks the duplicate and suggests dropping one."
+        },
+        {
+          "title": "Words your field uses",
+          "body": "A method name or an author surname that is not in any dictionary gets flagged once. Add it to your local spelling dictionary and it stays accepted on every later run."
+        },
+        {
+          "title": "Punctuation slips",
+          "body": "Missing commas around an inserting clause, a double space, or a full stop outside a quotation are marked with the corrected form."
+        },
+        {
+          "title": "Readability",
+          "body": "A sentence that carries six clauses is not wrong, but reviewers stumble on it. The check points out where it runs long so you can split it if you agree."
+        },
+        {
+          "title": "What it does not touch",
+          "body": "\"(Silva et al., 2019)\", \"p < 0.05\" and \"n = 42\" pass through unchanged. Citation strings and numbers are protected, never edited."
+        }
+      ]
+    },
+    {
+      "id": "protection-and-limits",
+      "title": "Protection and honest limits",
+      "body": "A proofreader you cannot trust near your results section is worse than none. These rules say what stays untouched, what runs where, and what the free mode will not attempt.",
+      "items": [
+        {
+          "title": "Citations, numbers, equations",
+          "body": "Reference strings, statistics, units and equations are protected ranges: the check reads around them and never edits inside them, so a protected value cannot come back changed."
+        },
+        {
+          "title": "Technical terms",
+          "body": "Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Once a term is taught, no later run flags it again."
+        },
+        {
+          "title": "Where the AI part runs",
+          "body": "When your browser can run a language model on the device, deeper suggestions use that on-device AI. When it cannot, the tool says so plainly and stays in rule-only mode rather than pretending otherwise."
+        },
+        {
+          "title": "Cloud consent",
+          "body": "Deeper cloud editing is a paid option and never automatic. For each document you choose it, an explicit consent question appears first, and only your yes sends that text to the server, where it is deleted after the pass."
+        },
+        {
+          "title": "What rules cannot do",
+          "body": "The local mode catches surface errors: spelling, punctuation, repetition, readability. It does not rewrite awkward academic phrasing; that depth is what the paid cloud editing adds."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start proofreading",
+      "body": "Scroll back to the editor, paste your paragraph, and take or leave each change as you read it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does my text go when I run a check?",
+      "answer": "Nowhere during the free local check: it stays in your browser and nothing is uploaded. The paid cloud editing is different: it runs on a document only after you agree to send it, and that text is deleted after each pass. The [privacy page](/privacy/) describes both modes."
+    },
+    {
+      "question": "Can it fix awkward academic phrasing, not just typos?",
+      "answer": "The free rules flag spelling, punctuation, repeated words and long sentences, but they do not rephrase your sentences. Rephrasing at academic depth is the paid cloud editing, described on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "How do I get Word tracked changes for my supervisor?",
+      "answer": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes your supervisor or journal can read. The free mode gives you the on-page diff and a clean copy instead."
+    },
+    {
+      "question": "Does the AI part work without sending anything anywhere?",
+      "answer": "Yes, when your browser supports running a model on the device: then the deeper suggestions also stay local. Otherwise the tool labels itself rule-only, so you always know which mode produced the suggestions you see."
+    },
+    {
+      "question": "What does it not do?",
+      "answer": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only, and it tells you why it flags each change. If a suggestion looks wrong, you can [report it to us](/contact/) and read [who runs this site](/about/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "AI Proofreader",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "description": "A free AI proofreader for academic writing that runs in the visitor's browser: spelling, punctuation, repeated words and readability checks with accept or reject review, citations and numbers protected.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.95",
+            "priceCurrency": "USD",
+            "description": "Cloud academic editing, 40 chunks per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Thesis Pass",
+            "price": "14.95",
+            "priceCurrency": "USD",
+            "description": "One-time pass, 60 cloud edits over 31 days"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "AI Proofreader"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#site",
+        "name": "AI Proofreader",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where does my text go when I run a check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nowhere during the free local check: it stays in your browser and nothing is uploaded. The paid cloud editing only runs on a document after you agree to send it, and that text is deleted after each cloud pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it fix awkward academic phrasing, not just typos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free rules flag spelling, punctuation, repeated words and long sentences, but they do not rephrase your sentences. Rephrasing at academic depth is the paid cloud editing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get Word tracked changes for my supervisor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes. The free mode gives you the on-page diff and a clean copy instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the AI part work without sending anything anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, when your browser supports running a model on the device. Otherwise the tool labels itself rule-only, so you always know which mode produced the suggestions you see."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does it not do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

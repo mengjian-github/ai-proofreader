@@ -1,0 +1,83 @@
+{
+  "title": "Privacy Policy and Local Text Processing",
+  "description": "How AI Proofreader handles your text: the free check runs entirely on your device and uploads nothing; paid cloud edits need your explicit consent.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what happens to the text you check, where the work runs, and what you can ask us to delete.",
+  "ctas": [
+    {
+      "label": "Check your paper free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "Your text stays on your device",
+      "body": "The free proofreader runs by local processing: the spelling dictionary, punctuation and repetition checks, and readability analysis all execute in your browser. Your text is never uploaded, and no analytics payload contains it.",
+      "items": [
+        {
+          "title": "No accounts needed for the free check",
+          "body": "The free check needs no sign-in and keeps no count. Everything it reads stays in your browser tab and disappears when you close it."
+        },
+        {
+          "title": "Protected content",
+          "body": "Citations, numbers and equations are marked before editing so they are not altered. Because the whole check runs locally, this protection happens on your device, before any suggestion is made."
+        }
+      ]
+    },
+    {
+      "id": "cloud-edits",
+      "title": "Paid cloud edits",
+      "body": "A paid cloud edit is the only case where text leaves your device, and it happens only after your explicit cloud consent in the app. Cloud edits send the text you submit to this site's server, use it to produce your edit, and are not used for training or sold.",
+      "items": [
+        {
+          "title": "Deletion requests",
+          "body": "Ask through the contact form with the plan and date of the edit, and the server copy of your text is deleted."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "What we share",
+      "body": "Payments go through Stripe, which receives the billing details you enter at checkout and nothing about your documents. There is no advertising on the tool and no data broker relationship."
+    },
+    {
+      "id": "contact-privacy",
+      "title": "Questions about this policy",
+      "body": "Write through the contact form. The cookie usage of this site is described separately on the cookies page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the free proofreader upload my paper?",
+      "answer": "No. The free check runs entirely on your device — the browser does the spelling, punctuation, repetition and readability work, and your text never leaves the tab. Only a paid cloud edit sends text to a server, and only after you agree to it in the app."
+    },
+    {
+      "question": "Who can see my text after a paid cloud edit?",
+      "answer": "Only the service that produces your edit, on this site's server, for the duration of producing it. The text is not used for training, not sold, and deleted on request through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

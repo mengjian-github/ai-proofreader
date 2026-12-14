@@ -1,0 +1,74 @@
+{
+  "title": "Cancellation and Refund Policy",
+  "description": "How to cancel AI Proofreader Pro or a Thesis Pass, when a refund is given, and what to include in a refund request.",
+  "h1": "Cancellation and Refund Policy",
+  "heroText": "Plans are meant to be easy to leave. This page says exactly when a refund is given and how to ask for one.",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Pro costs $9.95 a month (or $99.50 a year) for 40 cloud edits a month, and cancels any time from the account you bought it with. Cancelling stops future charges and keeps your access until the end of the period you already paid for.",
+      "items": [
+        {
+          "title": "Thesis Pass",
+          "body": "The Thesis Pass is a one-time purchase of $14.95 that lasts 31 days with 60 cloud edits over those 31 days. It does not renew, so there is nothing to cancel."
+        }
+      ]
+    },
+    {
+      "id": "when-refunds-are-given",
+      "title": "When a refund is given",
+      "body": "A refund is given when a charge was made in error, when the service demonstrably failed to deliver what you paid for, or within 14 days of a first Pro payment you have not meaningfully used. Renewals after the first period are refunded only for a service failure.",
+      "items": [
+        {
+          "title": "How to ask",
+          "body": "Write through the contact form with the date of the charge and the email you paid with. Refunds go back to the original payment method through Stripe, usually within a few business days."
+        }
+      ]
+    },
+    {
+      "id": "no-auto-charges",
+      "title": "No automatic charges",
+      "body": "There are no hidden renewals and no automatic upsells: the tool never charges a card you did not enter at checkout, and a lapse in your plan never silently converts a cloud edit into a charge. If anything on your bill looks wrong, the contact form is the fastest way to fix it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to unused cloud edits when I cancel?",
+      "answer": "You keep access until the end of the period you paid for, and unused edits from that period remain usable until it ends. They do not carry over into a later period."
+    },
+    {
+      "question": "Is the Thesis Pass refundable?",
+      "answer": "The Thesis Pass is refundable only when the service failed to deliver your edits or a charge was made in error, not under the 14-day unused rule. Write through the contact form with the purchase date."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refunds",
+            "item": "https://site.example/refunds/"
+          }
+        ]
+      }
+    ]
+  }
+}

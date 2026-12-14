@@ -1,0 +1,1266 @@
+{
+  "title": "AI Proofreader for Academic Writing",
+  "description": "Proofread English academic text in your browser. Review spelling, punctuation, repetition and readability suggestions, then copy or export only the changes you accept.",
+  "brandName": "AI Proofreader",
+  "domain": "ai-proofreader.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Proofreader for Academic Writing — Free, In Your Browser",
+    "description": "A free AI proofreader for academic writing that runs in your browser. Fix spelling, punctuation and repeated words, and protect citations, numbers and technical terms.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Proofreader",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "bfa3f2d6f8336a0ada9a547a50f80381c478a977632055060222d394b2ddd8ff",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:37140f791c347d2bcafdc2de6555af6f29d871c427ec70ac2648c5e37cd88e0c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "AI Proofreader Pricing — Free & Pro Plans",
+    "description": "Free local proofreading, Pro cloud academic editing from $1 for your first month, or a one-time Thesis Pass. Compare plans and export Word tracked changes.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c3f81d82c05fef6b4ac299c5c62c10774b1d815d94f60bd7e6a82575433ab985",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:49ccf0340a833d593e7259467916f51db3e2b69e48b11d33ae216b9b6e52be5e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About AI Proofreader",
+    "description": "Who runs AI Proofreader, how a check works on your device, and what this site deliberately does not do.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "627e7dfdeb778a5339b9494f92ac7fdfde9668aed06ca869d890ffbc48ca7218",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1f0a0f6cb75d2a2b58995cd5e9c2b9589f8b959ec3cf6880c14b8adae9a997c7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact AI Proofreader",
+    "description": "Write to AI Proofreader through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "703c264b8df9dd66dca35c671212653e168b3c1a11c883eb0dda73c89735cec3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:94c58798cece580dd017b24ece3d9a7f390b668d32a147450530a96dd6aaa75a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy and Local Text Processing",
+    "description": "How AI Proofreader handles your text: the free check runs entirely on your device and uploads nothing; paid cloud edits need your explicit consent.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ba792df972a61ec53ff2dbc07aa02b925f65a7eccb7a87e900e8e2b1f8941f7d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e876b2f2f20717fe49616ace55a26efa42cb02f6651dab6a63b6e8db82728729",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "AI Proofreader Terms of Service",
+    "description": "The terms for using AI Proofreader: what the free check and paid edits do and do not promise, acceptable use, and your billing rights.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "dd39b2211be34381bcbbc49b8ec04afc632eda1f8692c5c68173e538ddd293b6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9733afcd86dfe623cddacfb3ed83d0cc89c0a8ed0a1246bd70d30e8a0fc9cec8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Cancellation and Refund Policy",
+    "description": "How to cancel AI Proofreader Pro or a Thesis Pass, when a refund is given, and what to include in a refund request.",
+    "index": false,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fcc2bc9a8f1c49865dda0e6d3c637cfc3876b66d72d1416fe72d504fc9a25faf",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b8ff76dbeb1df8a4d8a47a166f0a5b44267528e9071573a9680013bdeefd7fdf",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy",
+    "description": "AI Proofreader uses no tracking cookies. Your check preferences are stored locally in your browser, and nothing about your text is collected.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8dbf4fdcd7afc7322a5870f3e40ad9a5478a379200060e0a26514295d5865b2e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8177196d61b38375b2df874f77dd0605e54585dc37e7216cde0f5b5f30293a1e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Request a Refund",
+    "description": "Start a refund request for an AI Proofreader plan: what to include in your message and what happens after you send it.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Request a Refund",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8183e857f70b3facd7add28be33514e1c829916f424b63e22780fdbdc2119ee5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4641a9c3bdbf4291cf8baac94002e56c6be9e05a36e1433812e335f1212911ca",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  }
+],
+  "nav": [
+  {
+    "label": "Proofreader",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f4f6f8",
+  "surface": "#ffffff",
+  "text": "#17212b",
+  "accent": "#b4233b",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f4f6f8",
+    "surface": "#ffffff",
+    "text": "#17212b",
+    "accent": "#b4233b",
+    "secondary": "#275b51",
+    "gradient": {
+      "angle": 165,
+      "from": "#ecdde1",
+      "to": "#e1b7bf"
+    },
+    "font": "\"Atkinson Hyperlegible\", Arial, sans-serif",
+    "headingFont": "\"Source Serif 4\", Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": "",
+    "faq": "",
+    "table": "",
+    "media": "",
+    "actions": "",
+    "form": "",
+    "toast": ""
+  },
+  "aestheticDirection": "crimson protected proof",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.12
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.6,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every change still needs your yes.",
+    "lede": "Proofread academic English locally, review every suggestion, and keep citations, numbers and technical terms untouched."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "variant": "左侧标记与站名、紧凑链接组、右端账号与描边计划动作"
+      },
+      {
+        "type": "stack",
+        "variant": "crimson-proof-stage",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "仅一行工具题名，无导语或图片"
+          },
+          {
+            "type": "tool",
+            "variant": "single-manuscript-workspace",
+            "source": "tool",
+            "emphasis": "lead",
+            "capability": "local-academic-proofreader"
+          },
+          {
+            "type": "toast",
+            "variant": "工作区底部一行持续更新的本地阶段、决定和错误文本"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "author-control-spread",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "source": "answer",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "三条无框定义行，以红色括弧起笔",
+                "source": "answer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "check-register",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "五项检查登记行，不使用图标砖或零填充编号",
+                "source": "examples"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "protected-range-spread",
+        "children": [
+          {
+            "type": "aside",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "variant": "原创抽象括弧板，图不占首屏"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "protection-and-limits",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "保护与限制定义行",
+                    "source": "protection-and-limits"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "单列问上答下，无框"
+      },
+      {
+        "type": "group",
+        "variant": "closing-proof",
+        "children": [
+          {
+            "type": "prose",
+            "source": "start"
+          },
+          {
+            "type": "actions",
+            "variant": "唯一下划线工具动词，链接到本页 #tool",
+            "source": "start",
+            "label": "Proofread my paper"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行 Pricing 与一句冻结导语"
+        },
+        {
+          "type": "stack",
+          "variant": "purchase-decision",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "Free、Pro、Thesis Pass 计划卡；月年切换只改变 Pro 视图，推荐档以深绯红顶脊",
+              "source": "plans"
+            },
+            {
+              "type": "table",
+              "variant": "首列能力身份，计划列对齐，Pro 列浅色阶",
+              "source": "comparison",
+              "mobilePresentation": "cards"
+            },
+            {
+              "type": "faq",
+              "variant": "单列折叠问答",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "row",
+          "variant": "method-spread",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "两个本地处理定义行",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "scope-spread",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "not-do"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "明确边界定义行",
+                  "source": "not-do"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "who"
+            },
+            {
+              "type": "actions",
+              "variant": "下划线链接到 /#tool",
+              "label": "Check your paper free"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "row",
+          "variant": "message-desk",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "来信材料定义行",
+                  "source": "what-to-write-about"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "local-processing"
+        },
+        {
+          "type": "prose",
+          "source": "cloud-edits"
+        },
+        {
+          "type": "prose",
+          "source": "third-parties"
+        },
+        {
+          "type": "prose",
+          "source": "contact-privacy"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问上答下"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "no-guarantees"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "billing"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "when-refunds-are-given"
+        },
+        {
+          "type": "prose",
+          "source": "no-auto-charges"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问上答下"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "what-is-stored"
+        },
+        {
+          "type": "prose",
+          "source": "no-tracking"
+        },
+        {
+          "type": "prose",
+          "source": "questions-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "variant": "真实顺序以正文大小编号，保留完整说明",
+          "source": "how-to-request"
+        },
+        {
+          "type": "prose",
+          "source": "after-you-send"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "左侧标记与站名、紧凑链接组、右端账号与描边计划动作"
+        },
+        {
+          "type": "stack",
+          "variant": "crimson-proof-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "仅一行工具题名，无导语或图片"
+            },
+            {
+              "type": "tool",
+              "variant": "single-manuscript-workspace",
+              "source": "tool",
+              "emphasis": "lead",
+              "capability": "local-academic-proofreader"
+            },
+            {
+              "type": "toast",
+              "variant": "工作区底部一行持续更新的本地阶段、决定和错误文本"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "author-control-spread",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "answer",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "三条无框定义行，以红色括弧起笔",
+                  "source": "answer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "check-register",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "五项检查登记行，不使用图标砖或零填充编号",
+                  "source": "examples"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "protected-range-spread",
+          "children": [
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "原创抽象括弧板，图不占首屏"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "protection-and-limits",
+                      "emphasis": "lead"
+                    },
+                    {
+                      "type": "cards",
+                      "variant": "保护与限制定义行",
+                      "source": "protection-and-limits"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "单列问上答下，无框"
+        },
+        {
+          "type": "group",
+          "variant": "closing-proof",
+          "children": [
+            {
+              "type": "prose",
+              "source": "start"
+            },
+            {
+              "type": "actions",
+              "variant": "唯一下划线工具动词，链接到本页 #tool",
+              "source": "start",
+              "label": "Proofread my paper"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "local-academic-proofreader",
+    "title": "AI Proofreader local academic editor",
+    "jtbd": "在浏览器内先把括号作者—年份引文、数字与统计表达、公式及用户加入本地词典的术语锁定为保护区间，再确定性地标记相邻重复词、连续空格、句读标点前多余空格、可由本地词典给出候选的拼写问题（至少 recieve→receive）以及超过 30 词的长句；每条建议展示原文、候选修改与理由，只有明确 Accept 的修改才进入实时干净文本与差异，未决定或 Reject 的原文保持不变，最后可复制或导出纯文本。",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "text",
+        "label": "Your academic text",
+        "placeholder": "Paste your academic English here",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "A plain-text English academic paragraph or manuscript excerpt of up to 8,000 words, often containing author-date citations, statistical values, equations and technical terms."
+        }
+      }
+    ],
+    "output": {
+      "label": "Reviewable suggestions and clean text",
+      "description": "建议计数是结果主角；列表含类型、原文、候选、理由、Accept 与 Reject。决定区显示接受、拒绝、待审数量；可读性给出真实词数、句数与长句位置。保护区间以可访问文字标明。Copy text 与 Export .txt 仅输出已接受修改后的文本。"
+    },
+    "acceptance": [
+      {
+        "id": "repeated-word-with-protected-ran",
+        "given": {
+          "source": "The the model reports p < 0.05 and n = 42 (Silva et al., 2019)."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Repeated word"
+          },
+          {
+            "kind": "contains",
+            "value": "the the"
+          },
+          {
+            "kind": "contains",
+            "value": "p < 0.05"
+          },
+          {
+            "kind": "contains",
+            "value": "n = 42"
+          },
+          {
+            "kind": "contains",
+            "value": "(Silva et al., 2019)"
+          },
+          {
+            "kind": "contains",
+            "value": "Accept"
+          }
+        ]
+      },
+      {
+        "id": "spelling-accept-updates-clean-te",
+        "given": {
+          "source": "We recieve the samples."
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-action=\"accept\"]",
+            "nth": 0
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "We receive the samples."
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "1 accepted"
+          }
+        ]
+      },
+      {
+        "id": "spacing-and-punctuation-candidat",
+        "given": {
+          "source": "The results  are significant ."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Double space"
+          },
+          {
+            "kind": "contains",
+            "value": "results  are"
+          },
+          {
+            "kind": "contains",
+            "value": "results are"
+          },
+          {
+            "kind": "contains",
+            "value": "Space before punctuation"
+          },
+          {
+            "kind": "contains",
+            "value": "significant ."
+          },
+          {
+            "kind": "contains",
+            "value": "significant."
+          }
+        ]
+      },
+      {
+        "id": "protected-text-negative-case",
+        "given": {
+          "source": "According to (Silva et al., 2019), p < 0.05 with n = 42."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "No surface issues found"
+          },
+          {
+            "kind": "contains",
+            "value": "(Silva et al., 2019)"
+          },
+          {
+            "kind": "contains",
+            "value": "p < 0.05"
+          },
+          {
+            "kind": "contains",
+            "value": "n = 42"
+          },
+          {
+            "kind": "contains",
+            "value": "Copy text"
+          }
+        ]
+      },
+      {
+        "id": "long-sentence-readability",
+        "given": {
+          "source": "This study examines how graduate students revise their academic manuscripts when they receive detailed language feedback from supervisors during repeated drafting cycles over one semester at a large public research university in England."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Long sentence"
+          },
+          {
+            "kind": "contains",
+            "value": "33 words"
+          },
+          {
+            "kind": "contains",
+            "value": "Consider splitting"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free check runs entirely in your browser. Your draft is never uploaded, sent for inference or included in analytics."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"none","requiresConsent":true},
+  "demandSelectionHash": "520c53723d3b883039cb09b3fed5194f02b4f2afa771850cedeed395b1fbcaf5",
+  "assetPlan": [
+  {
+    "path": "/images/entities/words-per-document.svg",
+    "subject": "Words per document",
+    "purpose": "",
+    "alt": "Words per document",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Words per document",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-editing-chunks.svg",
+    "subject": "Cloud editing chunks",
+    "purpose": "",
+    "alt": "Cloud editing chunks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud editing chunks",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/word-tracked-changes-export.svg",
+    "subject": "Word tracked-changes export",
+    "purpose": "",
+    "alt": "Word tracked-changes export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Word tracked-changes export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing.svg",
+    "subject": "Billing",
+    "purpose": "",
+    "alt": "Billing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Billing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F4F6F8;--surface:#FFFFFF;--surface-alt:#E9EEF1;--text:#17212B;--accent:#B4233B;--on-accent:#FFFFFF;--secondary:#275B51;--line:#687680;--radius:14px;--muted:#4B5A67;--accent-dark:#8F182C;--protect:#DCEAE4;--delete:#F8E7EA}html{background:var(--background);color:var(--text);font-family:\"Atkinson Hyperlegible\",Arial,sans-serif;line-height:1.62}body{background:var(--background);color:var(--text)}h1,h2,h3,.proof-figure{font-family:\"Source Serif 4\",Georgia,serif;letter-spacing:-.018em;text-wrap:balance}p{text-wrap:pretty}a{color:var(--accent-dark);text-underline-offset:4px}a:hover{color:#65101F}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}.ss-header{background:var(--surface);color:var(--text)}.ss-header a{color:var(--text);text-decoration:none}.ss-header a:hover{color:var(--accent-dark)}.ss-hero{background:var(--accent);color:var(--on-accent)}.ss-hero-head h1,.ss-hero-intro,.ss-hero-intro p{color:var(--on-accent)}.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);box-shadow:none}.ss-field-label{font-weight:700}.ss-field-control textarea,.ss-field-control input,.ss-field-control select{background:#F7F9FA;color:var(--text);border:2px solid var(--line);border-radius:10px;font:inherit}.ss-field-control textarea:hover,.ss-field-control input:hover,.ss-field-control select:hover{border-color:var(--accent-dark)}.ss-field-control textarea:focus,.ss-field-control input:focus,.ss-field-control select:focus{border-color:var(--accent);background:var(--surface)}.ss-field-control ::placeholder{color:#566572;opacity:1}.ss-primary{border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}.ss-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.ss-primary:active{background:#65101F;border-color:#65101F;transform:translateY(2px)}.ss-primary[aria-disabled=true],.ss-primary:disabled{background:#D78792;border-color:#D78792;color:var(--text);cursor:not-allowed}.ss-secondary,.proof-review-button{border:2px solid var(--accent-dark);border-radius:9px;background:var(--surface);color:var(--accent-dark);font-weight:700;cursor:pointer}.ss-secondary:hover,.proof-review-button:hover{background:#F8E7EA;border-color:#65101F;color:#65101F}.ss-secondary:active,.proof-review-button:active{background:#E8C5CC;transform:translateY(2px)}.proof-quiet{color:var(--accent-dark);text-decoration:underline;text-underline-offset:4px;background:transparent}.proof-quiet:hover{color:#65101F}.proof-meta,.proof-mode{font-size:14px;color:var(--muted)}.proof-status{color:var(--muted)}.proof-status[data-tone=error]{color:#8F182C}.proof-figure{font-weight:700}.protected{background:var(--protect);color:#17453D;border-bottom:2px solid var(--secondary);border-radius:3px}.proof-delete{background:var(--delete);color:#8F182C;text-decoration:line-through;border-radius:3px}.proof-insert{background:var(--protect);color:#17453D;border-radius:3px;font-weight:700}.proof-suggestion{background:#F7F9FA;border-radius:10px}.proof-progress{accent-color:var(--accent)}@keyframes proof-arrive{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.proof-result-enter{animation:proof-arrive 260ms cubic-bezier(.3,0,.2,1) both}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ss-primary:active,.ss-secondary:active,.proof-review-button:active{transform:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "local-academic-proofreader"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "AI Proofreader",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Trust and policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refunds/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Request a Refund",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Independent of Wordvice, Trinka, Paperpal and Writefull. Free checks run on your device; suggestions are candidates, not a guarantee of error-free writing."
+}

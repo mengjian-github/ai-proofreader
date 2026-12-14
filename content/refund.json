@@ -1,0 +1,67 @@
+{
+  "title": "Request a Refund",
+  "description": "Start a refund request for an AI Proofreader plan: what to include in your message and what happens after you send it.",
+  "h1": "Request a Refund",
+  "heroText": "This page is the starting point for a refund request. The full conditions are on the refunds page; here is how to send one.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refunds/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Use the contact form and include three things: the plan you bought, the date of the charge, and the email you paid with. Add one line on what went wrong if the request is about a service failure.",
+      "steps": [
+        {
+          "title": "Send the request",
+          "body": "One message through the contact form is enough. No ticket number, no chatbot."
+        },
+        {
+          "title": "Confirmation",
+          "body": "You get a reply confirming the request and whether it meets the refund conditions, usually within two business days."
+        },
+        {
+          "title": "The refund itself",
+          "body": "Approved refunds go back to your original payment method through Stripe, typically within a few business days after approval."
+        }
+      ]
+    },
+    {
+      "id": "after-you-send",
+      "title": "After you send it",
+      "body": "If the request is urgent — for example a charge you did not expect — say so in the first line of your message. Disputed card charges take longer to sort out than a direct refund request, so writing first is always the faster route.",
+      "items": [
+        {
+          "title": "If Stripe declines",
+          "body": "Occasionally a bank holds a refund for review. If the money has not arrived after five business days, reply to the confirmation you received and the payment is traced from this end."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refund request",
+            "item": "https://site.example/refund/"
+          }
+        ]
+      }
+    ]
+  }
+}

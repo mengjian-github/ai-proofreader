@@ -1,0 +1,217 @@
+{
+  "title": "AI Proofreader Pricing — Free & Pro Plans",
+  "description": "Free local proofreading, Pro cloud academic editing from $1 for your first month, or a one-time Thesis Pass. Compare plans and export Word tracked changes.",
+  "h1": "AI Proofreader pricing",
+  "heroText": "The plans are for individual authors polishing papers before submission. The free plan covers everyday language checks on your device; the paid plans add deeper cloud editing and Word tracked changes for the weeks before a deadline.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan starts from the same local engine, and no plan asks you to sign in before you have used the tool. Prices below are what you pay; the table underneath shows what actually separates them.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Full local proofreading: spelling, punctuation, repeated words, readability. Accept or reject every change, citations and numbers protected, no account needed. Documents up to 8,000 words, thirty a month."
+        },
+        {
+          "title": "Pro — $1 for your first month",
+          "body": "Launch offer for new customers: $9.95 struck through, then $9.95/mo. 40 cloud editing chunks a month, Word tracked-changes export, and your text is deleted after each cloud pass."
+        },
+        {
+          "title": "Pro yearly — $8.29/mo equivalent",
+          "body": "Same Pro features, save 17%, billed $99.50 yearly. About ten months' price for twelve months of the 40 monthly cloud chunks and everything Pro includes."
+        },
+        {
+          "title": "Thesis Pass — $14.95 once",
+          "body": "One deadline, no subscription: 60 cloud editing chunks over 31 days, tracked-changes export, never renews. Fifty percent more cloud editing than a Pro month."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Read the rows before you choose. Checkout is handled by Stripe, card and wallet payments supported, and you can cancel a subscription anytime.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro (monthly or yearly)",
+          "Thesis Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Words per document",
+              "8,000",
+              "30,000"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Cloud editing chunks",
+              "none",
+              "40 per month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Word tracked-changes export",
+              "no",
+              "yes"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Billing",
+              "nothing to pay",
+              "$1 first month then monthly, or billed yearly"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Cancellation, refunds and the launch offer, as the terms state them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime from your account. You keep Pro until the end of the period you have paid for, and nothing renews after that. Cancelling does not delete anything you produced."
+    },
+    {
+      "question": "What is a cloud editing chunk?",
+      "answer": "One chunk is a block of text processed in the cloud for deeper academic editing. Pro carries 40 a month; the Thesis Pass carries 60 over its 31 days. Local checks never use chunks and never run out."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "Refunds and cancellations follow the policy on the [refunds page](/refunds/). A subscription you cancel runs to the end of the paid period; the Thesis Pass needs no cancelling because it never renews."
+    },
+    {
+      "question": "Does the $1 first month apply every month?",
+      "answer": "No. It is a launch offer for new customers on their first purchase, and it ends on 8 January 2027. From the second month, or after it ends, Pro is $9.95 a month."
+    },
+    {
+      "question": "What happens when my cloud chunks run out?",
+      "answer": "Cloud editing pauses until your next cycle, and the local checks keep working as always. You can read [how the free mode works](/privacy/) or wait for the reset; nothing is charged again without you buying it."
+    },
+    {
+      "question": "Who is behind this site?",
+      "answer": "An independent site run by its owner, with no affiliation to the commercial academic tools it competes with. [Read more about the site](/about/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://site.example/pricing/#product",
+        "name": "AI Proofreader Pro",
+        "description": "Cloud academic editing with Word tracked-changes export, on top of the free local proofreader.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Proofreader"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "9.95",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.95",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "99.50",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Thesis Pass",
+            "price": "14.95",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": "One-time purchase, valid 31 days"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. You keep Pro until the end of the period you have paid for, and nothing renews after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a cloud editing chunk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One chunk is a block of about 500 words processed in the cloud for deeper academic editing. Pro carries 40 a month; the Thesis Pass carries 60 over its 31 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer refunds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds and cancellations follow the refund policy. A subscription you cancel runs to the end of the paid period; the Thesis Pass never renews."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/pricing/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "title": "AI Proofreader Terms of Service",
+  "description": "The terms for using AI Proofreader: what the free check and paid edits do and do not promise, acceptable use, and your billing rights.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of AI Proofreader. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Check your paper free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "AI Proofreader checks academic English. The free check runs in your browser as a rule-only mode: spelling, punctuation, repetitions and readability suggestions come from deterministic rules, and it is labelled as such in the tool. Where your browser supports on-device AI, the tool may use it and says so when it does.",
+      "items": [
+        {
+          "title": "Paid cloud edits",
+          "body": "Paid plans add cloud edits on this site's server, and Pro can deliver Word tracked changes. Cloud edits run only after you explicitly consent to sending your text."
+        }
+      ]
+    },
+    {
+      "id": "no-guarantees",
+      "title": "No guarantees about results",
+      "body": "Suggestions are candidates you accept or reject; none is automatically applied. The service does not guarantee that an edited paper is free of errors, will pass peer review, or meets any journal's requirements. You remain responsible for your text.",
+      "items": [
+        {
+          "title": "Protected content",
+          "body": "The tool deliberately leaves citations, numbers, equations and technical terms alone by default. Check the diff anyway before you accept changes."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the service to process text you have no right to process, or to attempt to disrupt or reverse-engineer the site. The tool is independent and not affiliated with the commercial academic tools or publishers it may be compared with; their names are used only to describe the category."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and charges",
+      "body": "Paid plans are charged through Stripe at the prices shown on the pricing page. Nothing is charged automatically and no card is stored by this site. Cancellation and refunds follow the refunds page."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "Material changes are announced on this page with a new effective date. Continued use after a change means you accept it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}
