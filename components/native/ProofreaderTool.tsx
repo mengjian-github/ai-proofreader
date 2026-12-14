@@ -85,7 +85,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     setReport(null);
     setDecisions({});
     setPhase(count > maxWords ? "error" : count ? "ready" : "idle");
-    setStatus(count > maxWords ? ui.fileTooLong : "");
+    setStatus(count > maxWords ? ui.textTooLong : "");
     setCopied(false);
     setProgress(0);
   }
@@ -115,7 +115,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   function runCheck() {
     if (!ready || phase === "working") {
       setPhase(words > maxWords ? "error" : phase === "result" ? "result" : "idle");
-      setStatus(words > maxWords ? ui.fileTooLong : ui.enterText);
+      setStatus(words > maxWords ? ui.textTooLong : ui.enterText);
       inputRef.current?.focus();
       return;
     }
@@ -272,7 +272,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
               <h3>{ui.resultTitle}</h3>
               <button className="ss-secondary" type="button" data-action="reset" onClick={reset}>{ui.startOver}</button>
             </div>
-            <div role="group" className="proof-summary" aria-label={ui.decisions}>
+            <div role="group" className="proof-summary" aria-label={ui.decisionLabel}>
               <span>{accepted} {ui.statusAccepted}</span>
               <span>{rejected} {ui.statusRejected}</span>
               <span>{pending} {ui.pending}</span>
@@ -340,7 +340,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
 
           <div className="proof-analysis">
             <p><strong>{ui.readability}</strong> {report.words} {ui.words}, {report.sentences} {ui.sentences}, {report.suggestions.filter(item => item.kind === "sentence").length} {ui.longSentences}.</p>
-            {protectedText.length ? <p><strong>{ui.protectedText}</strong> {protectedText.join(" ")}</p> : null}
+            {protectedText.length ? <p><strong>{ui.protectedTitle}</strong> {protectedText.join(" ")}</p> : null}
           </div>
         </div>
       ) : null}
