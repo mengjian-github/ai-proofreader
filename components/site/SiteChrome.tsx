@@ -1,12 +1,15 @@
 "use client";
 
-import { siteConfig, type SiteConfig } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "@/lib/site-config";
 
-type ChromeProps = { config?: SiteConfig; currentPath?: string };
+type ChromeProps = { config: SiteConfig; currentPath?: string };
 
-export function SiteHeader({ config = siteConfig, currentPath = "/" }: ChromeProps) {
+export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
+  const pathname = usePathname();
+  const activePath = pathname ?? currentPath;
   const nav = config.nav ?? [];
-  const links = nav.map(item => <a key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>);
+  const links = nav.map(item => <a key={item.href} href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>);
   return (
     <header className="ss-header ap-header">
       <div className="ss-container ap-header-row">
@@ -24,7 +27,7 @@ export function SiteHeader({ config = siteConfig, currentPath = "/" }: ChromePro
   );
 }
 
-export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="ss-footer ap-footer">
       <div className="ss-container ap-footer-grid">

@@ -58,17 +58,17 @@ export default async function HomePage() {
   const ui = uiStringsFor(siteConfig.language);
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="ap-hero ss-lines" aria-labelledby="home-title">
           <div className="ap-hero-inner ss-container">
             <h1 id="home-title">{content.h1}</h1>
-            <div id="proofreader" className="ap-tool-anchor"><ProofreaderTool strings={ui} /></div>
+            <div className="ap-tool-anchor"><ProofreaderTool strings={ui} /></div>
           </div>
         </section>
         <div className="ap-home-sections ss-lines"><HomeSections content={content} /></div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

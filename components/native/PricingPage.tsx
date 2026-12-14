@@ -3,6 +3,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ContentSections, { loadContent } from "./ContentSections";
 
+import { siteConfig } from "@/lib/site-config";
 type PlanItem = { title: string; body: string };
 function parts(item: PlanItem) {
   const [name, price] = item.title.split(" — ");
@@ -18,12 +19,12 @@ export default async function PricingPage() {
   const unavailable = <span className="ap-plan-unavailable">{ui.comingSoon}</span>;
   const freeAction = <a className="ss-secondary" href="/#proofreader">{content.h1 === "AI Proofreader pricing" ? "Proofread free" : ui.runCheck}</a>;
   return <>
-    <SiteHeader currentPath="/pricing/" />
+    <SiteHeader config={siteConfig} currentPath="/pricing/" />
     <main id="main" className="ap-page ap-pricing-page">
       <header className="ss-container ap-page-head ap-pricing-head">
         <h1>{content.h1}</h1><p className="ap-lede">{renderCopy(content.heroText)}</p>
       </header>
-      <section className="ss-section ap-pricing-plans" aria-labelledby="plans-heading">
+      <section id={planSection?.id} className="ss-section ap-pricing-plans" aria-labelledby="plans-heading">
         <div className="ss-container">
           <h2 id="plans-heading">{planSection?.title}</h2>
           <p className="ap-section-intro">{planSection?.body}</p>
@@ -41,7 +42,7 @@ export default async function PricingPage() {
       </section>
       <ContentSections page="pricing" content={{ ...content, sections: content.sections.filter((section) => section.id !== "plans") }} />
     </main>
-    <SiteFooter />
+    <SiteFooter config={siteConfig} />
   </>;
 }
 

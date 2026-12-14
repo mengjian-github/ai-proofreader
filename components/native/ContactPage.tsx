@@ -3,11 +3,12 @@ import ContentSections, { loadContent } from "./ContentSections";
 import CopyText from "./CopyText";
 import { ContactForm } from "./ContactForm";
 
+import { siteConfig } from "@/lib/site-config";
 export default async function ContactPage() {
   const content = await loadContent("contact", "/contact/");
   return (
     <>
-      <SiteHeader currentPath="/contact/" />
+      <SiteHeader config={siteConfig} currentPath="/contact/" />
       <main id="main" className="ap-page ap-contact-page">
         <header className="ss-container ap-page-head ap-contact-head">
           <div>
@@ -24,7 +25,7 @@ export default async function ContactPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

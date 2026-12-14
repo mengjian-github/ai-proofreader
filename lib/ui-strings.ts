@@ -125,7 +125,46 @@ export type UiStrings = {
   originalView: string;
   previewHint: string;
   privacy: string;
+  statusPending: string;
+  errorInput: string;
+  acceptAllDescription: string;
+  startOver: string;
+  tryAgain: string;
+  removeFile: string;
+  categoryRepetition: string;
+  categoryMechanics: string;
+  categoryClarity: string;
+  repeatedWord: string;
+  doubleSpace: string;
+  spaceBeforePunctuation: string;
+  longSentence: string;
+  spellingCorrection: string;
+  sentences: string;
+  longSentences: string;
+  addToDictionary: string;
+  addedToDictionary: string;
+  dictionaryError: string;
 
+  fileTypeError: string;
+  fileLoaded: string;
+  enterText: string;
+  progress: string;
+  reviewResult: string;
+  noIssues: string;
+  fileError: string;
+  copyError: string;
+  sourceLabel: string;
+  sourcePlaceholder: string;
+  localNote: string;
+  resultsTitle: string;
+  reset: string;
+  pending: string;
+  allCategories: string;
+  categorySpelling: string;
+  categoryGrammar: string;
+  categoryStyle: string;
+  deletion: string;
+  readabilityTitle: string;
 };
 
 export function uiStringsFor(_language: string): UiStrings {
@@ -171,7 +210,7 @@ export function uiStringsFor(_language: string): UiStrings {
     showDiff: "View changes",
     noAccepted: "No accepted changes yet. The original wording is preserved below.",
     acceptedTitle: "Clean text with your accepted changes",
-    copyAccepted: "Copy accepted text",
+    copyAccepted: "Copy text",
     copied: "Copied to clipboard",
     copyFailed: "Copy failed. Select the text and copy it manually.",
     download: "Download accepted text (.txt)",
@@ -188,10 +227,10 @@ export function uiStringsFor(_language: string): UiStrings {
     checkError: "The local check could not finish. Your text is still here; try again.",
     spellingReason: "Possible spelling or word-use error",
     repeatedReason: "Repeated word",
-    doubledReason: "Doubled punctuation",
-    punctuationReason: "Spacing after punctuation",
+    doubledReason: "Double space",
+    punctuationReason: "Space before punctuation",
     grammarReason: "Grammar or word form",
-    sentenceReason: "Long sentence — consider splitting for clarity",
+    sentenceReason: "Long sentence",
     noSuggestions: "No surface issues found. Your original text is ready to copy or download.",
     acceptedCount: "accepted",
     rejectedCount: "rejected",
@@ -257,5 +296,44 @@ export function uiStringsFor(_language: string): UiStrings {
     previewHint: "Only accepted changes are included.",
     privacy: "Your text stays in this browser tab.",
 
+    statusPending: "pending",
+    errorInput: "Enter at least one word before running the check.",
+    acceptAllDescription: "Accept every spelling, repetition and spacing correction. Long sentences stay under your control.",
+    startOver: "Start over",
+    tryAgain: "Try again",
+    removeFile: "Remove the chosen file",
+    categoryRepetition: "Repeated word",
+    categoryMechanics: "Grammar & punctuation",
+    categoryClarity: "Clarity & style",
+    repeatedWord: "Repeated word",
+    doubleSpace: "Double space",
+    spaceBeforePunctuation: "Space before punctuation",
+    longSentence: "Long sentence",
+    spellingCorrection: "Spelling",
+    sentences: "sentences",
+    longSentences: "long sentences",
+    addToDictionary: "Add to dictionary",
+    addedToDictionary: "Added to your local dictionary. The check now leaves this word unchanged.",
+    dictionaryError: "The word could not be saved in this browser. You can still accept or reject the suggestion.",
+    fileTypeError: "Choose a UTF-8 plain-text .txt file.",
+    fileLoaded: "File loaded. Review the text, then run the check.",
+    enterText: "Enter text to check",
+    progress: "Checking your text",
+    reviewResult: "Review your result",
+    noIssues: "No surface issues found in this check.",
+    fileError: "The file could not be read. Choose another UTF-8 text file.",
+    copyError: "Copy failed. Select the text and copy it manually.",
+    sourceLabel: "Text to proofread",
+    sourcePlaceholder: "Paste or write your academic English here…",
+    localNote: "Your text stays in this browser.",
+    resultsTitle: "Proofreading results",
+    reset: "Start over",
+    pending: "pending",
+    allCategories: "All",
+    categorySpelling: "Spelling",
+    categoryGrammar: "Grammar & punctuation",
+    categoryStyle: "Clarity & style",
+    deletion: "Delete",
+    readabilityTitle: "Readability",
   };
 }

@@ -2,11 +2,12 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContentSections, { loadContent } from "./ContentSections";
 import CopyText from "./CopyText";
 
+import { siteConfig } from "@/lib/site-config";
 export default async function AboutPage() {
   const content = await loadContent("about", "/about/");
   return (
     <>
-      <SiteHeader currentPath="/about/" />
+      <SiteHeader config={siteConfig} currentPath="/about/" />
       <main id="main" className="ap-page ap-about-page">
         <header className="ss-container ap-page-head ap-about-head">
           <h1>{content.h1}</h1>
@@ -22,7 +23,7 @@ export default async function AboutPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

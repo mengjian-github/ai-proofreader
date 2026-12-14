@@ -3,11 +3,12 @@ import ContentSections, { loadContent } from "./ContentSections";
 import CopyText from "./CopyText";
 import { ContactForm } from "./ContactForm";
 
+import { siteConfig } from "@/lib/site-config";
 export default async function RefundPage() {
   const content = await loadContent("refund", "/refund/");
   return (
     <>
-      <SiteHeader currentPath="/refund/" />
+      <SiteHeader config={siteConfig} currentPath="/refund/" />
       <main id="main" className="ap-page ap-refund-page">
         <header className="ss-container ap-page-head ap-refund-head">
           <div>
@@ -20,7 +21,7 @@ export default async function RefundPage() {
         <ContentSections page="refund" content={content} />
         <section className="ss-section ap-simple-closing"><div className="ss-container"><h2>Back to your draft</h2><a className="ss-primary" href="/#proofreader">Open the proofreader</a></div></section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
