@@ -1,4 +1,8 @@
+import { payStatus, payCheckout, payReturn, payPortal, payWebhook } from "./payments.mjs";
+
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+
+const HINT_COOKIE_NAME = "shipsite_session_hint";
 
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extra } });
@@ -37,7 +41,7 @@ function sessionToken(request) {
 async function currentUser(request, env) {
   const token = sessionToken(request);
   if (!token || !env.DB) return null;
-  return env.DB.prepare(`SELECT u.id, u.email, u.display_name, s.expires_at,
+  return env.DB.prepare(`SELECT u.id, u.email, u.display_name, u.picture, s.expires_at,
       COALESCE((SELECT tier_id FROM subscriptions sub WHERE sub.user_id = u.id AND sub.status IN ('active','trialing') ORDER BY sub.updated_at DESC LIMIT 1), 'free') AS tier
     FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?`)
     .bind(token, Math.floor(Date.now() / 1000)).first();
@@ -58,7 +62,13 @@ async function googleStart(request, env) {
     state,
     prompt: "select_account",
   }).toString();
-  return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": cookie("ap_oauth_state", state, request, 600), "Cache-Control": "no-store" } });
+  const returnTo = sanitizeReturnTo(new URL(request.url).searchParams.get("returnTo"));
+  return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": [cookie("ap_oauth_state", state, request, 600), cookie("ap_oauth_return", returnTo, request, 600)].join(", "), "Cache-Control": "no-store" } });
+}
+
+function sanitizeReturnTo(value) {
+  const raw = String(value || "");
+  return raw.startsWith("/") && !raw.startsWith("//") ? raw.slice(0, 200) : "/";
 }
 
 async function googleCallback(request, env) {
@@ -83,12 +93,16 @@ async function googleCallback(request, env) {
     const now = Math.floor(Date.now() / 1000);
     const existing = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(profile.sub).first();
     const userId = existing?.id || randomToken(16);
-    await env.DB.prepare(`INSERT INTO users (id, google_sub, email, display_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)
-      ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, display_name = excluded.display_name, updated_at = excluded.updated_at`)
-      .bind(userId, profile.sub, profile.email, profile.name || profile.email, now, now).run();
+    await env.DB.prepare(`INSERT INTO users (id, google_sub, email, display_name, picture, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, display_name = excluded.display_name, picture = excluded.picture, updated_at = excluded.updated_at`)
+      .bind(userId, profile.sub, profile.email, profile.name || profile.email, profile.picture || null, now, now).run();
     const token = randomToken(32);
     await env.DB.prepare("INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)").bind(token, userId, now + 30 * 86400, now).run();
-    return new Response(null, { status: 302, headers: { Location: "/?signed-in=1", "Set-Cookie": cookie("ap_session", token, request, 30 * 86400), "Cache-Control": "no-store" } });
+    const cookieHeader = request.headers.get("Cookie") || "";
+    const returnMatch = /(?:^|;\s*)ap_oauth_return=([^;]+)/.exec(cookieHeader);
+    const back = sanitizeReturnTo(returnMatch ? decodeURIComponent(returnMatch[1]) : "/");
+    const hint = `${HINT_COOKIE_NAME}=1; Path=/; SameSite=Lax; Max-Age=${30 * 86400}${new URL(request.url).protocol === "https:" ? "; Secure" : ""}`;
+    return new Response(null, { status: 302, headers: { Location: back, "Set-Cookie": [cookie("ap_session", token, request, 30 * 86400), hint, cookie("ap_oauth_state", "", request, 0), cookie("ap_oauth_return", "", request, 0)].join(", "), "Cache-Control": "no-store" } });
   } catch {
     return html("<h1>Sign-in could not be completed</h1><p>Google did not complete this sign-in. Please return and try again. You can keep proofreading without an account.</p>", 502);
   }
@@ -151,27 +165,26 @@ export async function handleApiRequest(request, env) {
 
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
   if (path === "/api/_site/events" && method === "POST") return siteEvent(request, env);
-  if (path === "/api/auth/config" && method === "GET") return json({ signInAvailable: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB), provider: "google" });
+  if (path === "/api/auth/config" && method === "GET") return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB), provider: "google" });
   if (path === "/api/auth/google/start" && method === "GET") return googleStart(request, env);
   if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env);
   if (path === "/api/auth/me" && method === "GET") {
     const user = await currentUser(request, env);
-    return json({ user: user ? { id: user.id, email: user.email, name: user.display_name, tier: user.tier } : null });
+    if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false }, 401);
+    return json({ signedIn: true, user: { id: user.id, email: user.email, name: user.display_name, picture: user.picture }, plan: user.tier || "free", subscription: Boolean(user.tier && user.tier !== "free") });
   }
   if (path === "/api/auth/logout" && method === "POST") {
     const token = sessionToken(request);
     if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
-    return json({ ok: true }, 200, { "Set-Cookie": cookie("ap_session", "", request, 0) });
+    const clear = [cookie("ap_session", "", request, 0), `${HINT_COOKIE_NAME}=1; Path=/; SameSite=Lax; Max-Age=0`].join(", ");
+    if (!request.headers.get("x-requested-with")) return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": clear, "Cache-Control": "no-store" } });
+    return json({ ok: true }, 200, { "Set-Cookie": clear });
   }
-  if (path === "/api/pay/plan" && method === "GET") {
-    const user = await currentUser(request, env);
-    return json({ current: user?.tier || "free", plans: [], publicSales: false, billingRequired: false });
-  }
-  if (path === "/api/pay/status" && method === "GET") return json({ keysBound: false, mode: "test", project: env.SHIPSITE_PROJECT_ID || "", products: [], publicSales: false });
-  if (path === "/api/pay/checkout" && method === "GET") return unavailable(request, "Paid plans are coming soon", "Checkout is not open. Every local proofreading feature remains free.", 503, "public_sales_disabled");
-  if (path === "/api/pay/return" && method === "GET") return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
-  if (path === "/api/pay/portal" && method === "GET") return unavailable(request, "Billing portal is not open", "There is no paid subscription to manage. The local proofreader is free.", 503, "billing_unavailable");
-  if (path === "/api/pay/webhook" && method === "POST") return json({ received: false, error: "public_sales_disabled" }, 503);
+  if (path === "/api/pay/status" && method === "GET") return json(payStatus(env));
+  if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
+  if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
+  if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
+  if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/cloud/edit" && method === "POST") return json({ error: "cloud_editing_unavailable", message: "Cloud editing is not connected. Local proofreading remains available." }, 503);
   if (/^\/api\/cloud\/edit\/[A-Za-z0-9_-]+$/.test(path) && method === "GET") return json({ error: "cloud_edit_not_found" }, 404);
   if (path.startsWith("/api/")) return json({ error: "not_found" }, 404);

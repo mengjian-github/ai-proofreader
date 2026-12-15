@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteEvents } from "../SiteEvents";
+import { AccountArea } from "../AccountArea";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
@@ -22,9 +23,10 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
           <span>{config.brandName}</span>
         </a>
         <nav className="ap-nav" aria-label="Main navigation">{links}</nav>
+        <AccountArea />
         <details className="ap-menu">
           <summary aria-label="Open navigation"><span aria-hidden="true">☰</span></summary>
-          <nav id="site-menu" className="ap-phone-nav" aria-label="Mobile navigation">{links}</nav>
+          <nav id="site-menu" className="ap-phone-nav" aria-label="Mobile navigation">{links}<AccountArea layout="list" /></nav>
         </details>
       </div>
     </header>

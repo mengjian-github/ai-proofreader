@@ -43,6 +43,10 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-7db12b30-427-ai-proofreader.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_7db12b30-427"
+PRICE_PRO_MONTHLY = "price_1UmwMqGILeKe9UoaZy00eJ64"
+PRICE_PRO_ANNUAL = "price_1UmwMsGILeKe9UoayJTRmOTd"
+PRICE_THESIS_PASS = "price_1UmwMtGILeKe9Uoa2nqn5Agb"
+PROMO_FIRST_MONTH = "promo_1UmwOIGILeKe9UoaWPX0M4Kd"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -67,9 +71,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-7db12b30-427-ai-proofreader.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://aiproofreader.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_7db12b30-427"
+PRICE_PRO_MONTHLY = "price_1UmwMzGILeKe9UoaXzLCf6wA"
+PRICE_PRO_ANNUAL = "price_1UmwN0GILeKe9UoayJfno94r"
+PRICE_THESIS_PASS = "price_1UmwN1GILeKe9UoaqZXzjmgG"
+PROMO_FIRST_MONTH = "promo_1UmwOJGILeKe9UoaNxDp47hh"
 
 [[env.production.d1_databases]]
 binding = "DB"
