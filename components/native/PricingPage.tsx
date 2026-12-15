@@ -30,14 +30,10 @@ export default async function PricingPage() {
           <p className="ap-section-intro">{planSection?.body}</p>
           {free && pro && annual && thesis ? <Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
-            <PlanCard name={pro.name} price={pro.price} features={pro.features} featured terms="Launch offer for new customers.">{unavailable}</PlanCard>
+            <PlanCard name={pro.name} price={pro.price} features={pro.features} featured billing="month" terms="Launch offer for new customers.">{unavailable}</PlanCard>
             <PlanCard name={thesis.name} price={thesis.price} features={thesis.features}>{unavailable}</PlanCard>
+            <PlanCard billing="year" name={annual.name} price={annual.price} features={annual.features} featured terms="Billed $99.50 yearly. Save 17%.">{unavailable}</PlanCard>
           </Plans> : null}
-          {free && annual && thesis ? <div role="group" className="ap-annual-plans" aria-label="Annual billing">
-            <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
-            <PlanCard name={annual.name} price={annual.price} features={annual.features} featured terms="Billed $99.50 yearly. Save 17%.">{unavailable}</PlanCard>
-            <PlanCard name={thesis.name} price={thesis.price} features={thesis.features}>{unavailable}</PlanCard>
-          </div> : null}
         </div>
       </section>
       <ContentSections page="pricing" content={{ ...content, sections: content.sections.filter((section) => section.id !== "plans") }} />

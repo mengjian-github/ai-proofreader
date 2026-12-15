@@ -17,7 +17,7 @@ export function ContactForm() {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), message: data.get("message") }),
+        body: JSON.stringify({ name: data.get("name"), email: data.get("email"), message: data.get("message"), path: window.location.pathname }),
       });
       const body = await response.json().catch(() => ({}));
       if (response.ok && body.stored) {

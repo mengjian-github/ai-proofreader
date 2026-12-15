@@ -111,9 +111,11 @@ async function contact(request, env) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ stored: false, error: "Enter a valid email address so we can reply." }, 400);
   if (message.length < 2 || message.length > 12000) return json({ stored: false, error: "Write a message between 2 and 12,000 characters." }, 400);
   try {
-    const id = randomToken(16);
-    await env.DB.prepare("INSERT INTO contact_messages (id, email, name, subject, message, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(id, email, name, subject, message, new Date().toISOString()).run();
+    const requestedPath = String(data.path || "/contact/");
+    const path = requestedPath.startsWith("/") && !requestedPath.startsWith("//") ? requestedPath.slice(0, 240) : "/contact/";
+    const id = "msg_" + randomToken(8);
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, path, JSON.stringify({ name, email, message }), new Date().toISOString()).run();
     return json({ stored: true, reply: "Your message was stored. We reply to the address you left." });
   } catch {
     return json({ stored: false, error: "The message could not be stored right now. Please try again." }, 500);

@@ -39,7 +39,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         {(config.footerGroups ?? []).map(group => (
           <nav key={group.title} aria-label={group.title} className="ap-footer-group">
             <h2>{group.title}</h2>
-            {group.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+            <div className="ap-footer-links">{group.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</div>
           </nav>
         ))}
       </div>
