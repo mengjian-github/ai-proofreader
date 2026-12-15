@@ -16,11 +16,11 @@
         },
         {
           "title": "What follows from that",
-          "body": "Because the work happens on your machine, the free mode needs no account and sends no text anywhere. Deeper cloud editing is separate and runs only after you agree to send that one document."
+          "body": "You can check text without signing in. Your draft stays in the browser throughout the check."
         },
         {
-          "title": "The AI part",
-          "body": "When your browser can run a language model on the device, the tool uses it for deeper suggestions; when it cannot, it labels the check rule-only. It never claims an AI suggestion came from a mode that was not used."
+          "title": "How suggestions are made",
+          "body": "The free checker uses spelling and punctuation rules, repeated-word detection and sentence length. It runs without a language model and never falls back to cloud editing."
         }
       ]
     },

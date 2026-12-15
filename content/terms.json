@@ -14,11 +14,11 @@
     {
       "id": "the-service",
       "title": "What the service is",
-      "body": "AI Proofreader checks academic English. The free check runs in your browser as a rule-only mode: spelling, punctuation, repetitions and readability suggestions come from deterministic rules, and it is labelled as such in the tool. Where your browser supports on-device AI, the tool may use it and says so when it does.",
+      "body": "The free proofreader applies spelling, punctuation, repetition and readability rules in your browser. It does not run a language model or transmit your document for cloud processing, including when a local check fails.",
       "items": [
         {
           "title": "Paid cloud edits",
-          "body": "Paid plans add cloud edits on this site's server, and Pro can deliver Word tracked changes. Cloud edits run only after you explicitly consent to sending your text."
+          "body": "Paid cloud editing is currently unavailable. The free checker cannot switch to a paid service."
         }
       ]
     },
