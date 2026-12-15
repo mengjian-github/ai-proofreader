@@ -48,7 +48,7 @@ export function HomeSections({ content, showTitle = true }: { content: PageConte
         </Section>
       ))}
       {content.faq?.length ? (
-        <Section id="faq" title="Frequently asked questions">
+        <Section id="faq" title="Essay proofreading FAQ">
           <div className="ap-faq-list">
             {content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>)}
           </div>

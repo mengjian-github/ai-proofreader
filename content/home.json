@@ -41,100 +41,128 @@
       "title": "What this AI proofreader does"
     },
     {
-      "body": "Use the essay proofreader on a draft you have already written. It checks the language and presentation; it does not write the essay, judge your argument or check your sources.",
-      "id": "essay-steps",
-      "items": [
-        {
-          "body": "Paste your essay or academic paper into the editor. You can check up to 8,000 words at once, and the text remains in this browser tab.",
-          "title": "1. Add your draft"
-        },
-        {
-          "body": "Run the check to find repeated words, common spelling errors, punctuation and spacing slips, and sentences that may be hard to read.",
-          "title": "2. Review the findings"
-        },
-        {
-          "body": "Read each suggestion with its reason. Accept the changes that preserve your meaning and reject the rest; nothing is applied without your choice.",
-          "title": "3. Accept or reject"
-        },
-        {
-          "body": "Copy the reviewed text back into your document. Do your own final read for argument, evidence, referencing style and any requirements from your school or journal.",
-          "title": "4. Finish in your editor"
-        }
-      ],
-      "title": "How to proofread an essay"
-    },
-    {
-      "body": "This example uses the same local rules as the editor. It shows the limited, reviewable changes the free essay proofreader can make—not a rewrite of your work.",
-      "id": "essay-example",
-      "items": [
-        {
-          "body": "“The data was was processed , and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.”",
-          "title": "Before"
-        },
-        {
-          "body": "“The data was processed, and I definitely need to receive the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.”",
-          "title": "After accepting the suggestions"
-        },
-        {
-          "body": "The repeated “was” is reduced to one, “definately” becomes “definitely”, “recieve” becomes “receive”, and the space before the comma is removed. The citation, statistic and number stay unchanged.",
-          "title": "Exactly what changed"
-        }
-      ],
-      "title": "Essay proofreading example: before and after"
-    },
-    {
-      "body": "These are the kinds of changes the local check marks in a typical manuscript paragraph. Each one is shown to you with its reason before anything is applied.",
+      "body": "The free essay proofreader checks a draft with transparent local rules. It shows each match and its reason before you decide; it does not judge whether your meaning is clear, your argument is sound, or your evidence supports the conclusion.",
       "id": "examples",
       "items": [
         {
-          "body": "A doubling like \"that that\" or \"the the\" survives a tired read-through. The check marks the duplicate and suggests dropping one.",
+          "body": "The built-in spelling list catches specific common errors, such as “definately” → “definitely”, “recieve” → “receive”, and “seperate” → “separate”. This is a bounded correction list, not a complete dictionary or a judgement about word choice.",
+          "title": "Spelling and word use"
+        },
+        {
+          "body": "The mechanics rules find two or more consecutive spaces and a space before a comma, full stop, semicolon, colon, question mark, or exclamation mark. For example, “processed ,” becomes “processed,”. They do not diagnose comma splices or other grammar problems.",
+          "title": "Punctuation and spacing"
+        },
+        {
+          "body": "Adjacent duplicates such as “that that”, “the the”, and “was was” are flagged without regard to capitalisation. Accepting the suggestion keeps one copy; it does not rewrite the surrounding clause.",
           "title": "Repeated words"
         },
         {
-          "body": "A method name or an author surname that is not in any dictionary gets flagged once. Add it to your local spelling dictionary and it stays accepted on every later run.",
-          "title": "Words your field uses"
+          "body": "A sentence of more than 30 words receives a readability flag with its word count. The tool does not shorten or reorder it: you decide whether to split it, and the accepted text changes only where you have accepted an actual replacement.",
+          "title": "Long sentences"
         },
         {
-          "body": "Missing commas around an inserting clause, a double space, or a full stop outside a quotation are marked with the corrected form.",
-          "title": "Punctuation slips"
-        },
-        {
-          "body": "A sentence that carries six clauses is not wrong, but reviewers stumble on it. The check points out where it runs long so you can split it if you agree.",
-          "title": "Readability"
-        },
-        {
-          "body": "\"(Silva et al., 2019)\", \"p < 0.05\" and \"n = 42\" pass through unchanged. Citation strings and numbers are protected, never edited.",
-          "title": "What it does not touch"
+          "body": "The checker does not assess thesis strength, logic, meaning, academic tone, plagiarism, facts, or source quality. A long sentence is not automatically a bad sentence, and no suggestion is applied until you accept it. [Review your own draft in the editor](#proofreader).",
+          "title": "What remains the author’s work"
         }
       ],
-      "title": "What the check catches"
+      "title": "What essay proofreading checks"
     },
     {
-      "body": "A proofreader you cannot trust near your results section is worse than none. These rules say what stays untouched, what runs where, and what the free mode will not attempt.",
+      "body": "This academic paragraph uses only matches produced by the current local engine. Running the check returns five suggestions; accepting all five produces the corrected version exactly. The example is a language check, not a rewrite or an assessment of the research.",
+      "id": "essay-example",
+      "items": [
+        {
+          "body": "In this longitudinal study, the samples was was processed , but the researchers definately expected to recieve consistent  measurements. As Silva et al. (2019) explain, the 42% response rate and p < 0.05 result offer a useful comparison. The calibration coefficient remained 3.14 throughout the electrochemical impedance spectroscopy analysis. These measurements show how the recorded signal varied across repeated trials under controlled laboratory conditions. The research team compared each device after calibration and recorded every observation in the same laboratory notebook. This procedure made the later analysis easier to reproduce without changing the meaning of the reported findings.",
+          "title": "Original academic paragraph"
+        },
+        {
+          "body": "In this longitudinal study, the samples was processed, but the researchers definitely expected to receive consistent measurements. As Silva et al. (2019) explain, the 42% response rate and p < 0.05 result offer a useful comparison. The calibration coefficient remained 3.14 throughout the electrochemical impedance spectroscopy analysis. These measurements show how the recorded signal varied across repeated trials under controlled laboratory conditions. The research team compared each device after calibration and recorded every observation in the same laboratory notebook. This procedure made the later analysis easier to reproduce without changing the meaning of the reported findings.",
+          "title": "After accepting all five suggestions"
+        },
+        {
+          "body": "The adjacent pair “was was” becomes “was”. This is the engine’s repeated-word rule; it does not change the verb tense or judge whether “was” is the best verb for the sentence.",
+          "title": "Change 1 · Repeated word"
+        },
+        {
+          "body": "The two spaces between “consistent” and “measurements” become one space. The suggestion range covers both words but changes only their spacing, so it can be accepted or rejected independently.",
+          "title": "Change 2 · Double space"
+        },
+        {
+          "body": "“processed ,” becomes “processed,” by removing the space before the comma. No punctuation is added or moved anywhere else in the paragraph.",
+          "title": "Change 3 · Comma spacing"
+        },
+        {
+          "body": "“definately” becomes “definitely”. The spelling rule replaces only that matched word and leaves “expected to receive consistent measurements” under your control.",
+          "title": "Change 4 · Spelling"
+        },
+        {
+          "body": "“recieve” becomes “receive”. Together, the five accepted changes correct mechanics and spelling without changing the paragraph’s claim, structure, or evidence.",
+          "title": "Change 5 · Spelling"
+        },
+        {
+          "body": "The citation “Silva et al. (2019)”, the 42% statistic, the p < 0.05 result, the decimal 3.14, and the technical term “electrochemical impedance spectroscopy” remain exactly unchanged. Protection comes from recognised ranges or the absence of a matching rule; the tool does not verify the source, result, or terminology.",
+          "title": "Evidence and terminology that stay unchanged"
+        }
+      ],
+      "title": "A real academic paragraph: before and after"
+    },
+    {
+      "body": "A careful essay proofreader must be conservative around results and references. The local rules recognise specific ranges and skip them, but recognition is not citation validation or a promise that every possible notation will be understood.",
       "id": "protection-and-limits",
       "items": [
         {
-          "body": "Reference strings, statistics, units and equations are protected ranges: the check reads around them and never edits inside them, so a protected value cannot come back changed.",
-          "title": "Citations, numbers, equations"
+          "body": "A parenthetical range containing a year from 1990 to 2099, such as “(Silva et al., 2019)”, is skipped. In narrative form such as “Silva et al. (2019)”, the recognised “(2019)” range is protected. Numbers with decimals or percent signs, including 3.14 and 42%, are also skipped, as are simple equation ranges with an equals sign, such as “n = 42”.",
+          "title": "Protected citation, number, and equation ranges"
         },
         {
-          "body": "Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Once a term is taught, no later run flags it again.",
-          "title": "Technical terms"
+          "body": "These are pattern-based boundaries, not a reference parser. An unusual citation format or equation may not match, so inspect the protected-text list and every suggestion before accepting it. The checker does not confirm that a source exists, that a year is correct, or that a statistic supports your claim.",
+          "title": "The boundary of citation protection"
         },
         {
-          "body": "Built-in rules and your personal dictionary help flag common mistakes. No language model runs on your device or in the cloud.",
-          "title": "How the free check works"
+          "body": "When a valid word appears in a spelling suggestion, “Add to dictionary” saves that lowercase word in this browser’s local storage. Later local checks suppress that matching spelling suggestion. The dictionary is not uploaded; clearing this site’s stored data removes it.",
+          "title": "An on-device custom dictionary"
         },
         {
-          "body": "If a check fails, your text stays in the editor. The tool never sends it to a cloud service for a second try.",
-          "title": "No automatic uploads"
+          "body": "A technical term with no matching correction rule is left alone. If the bounded spelling list does flag a term you use intentionally, reject the suggestion or add that word to the on-device dictionary. Neither action checks whether the term is being used correctly in your field.",
+          "title": "Terminology stays under your control"
         },
         {
-          "body": "Rules catch common errors in spelling, punctuation and spacing. Review each suggestion in context. The checker cannot judge your argument or rewrite a passage.",
-          "title": "What rules cannot do"
+          "body": "The free check is a limited set of local rules, not full grammar checking. It does not judge meaning or argument, rewrite long sentences, check sources or facts, detect plagiarism, or run a language model in the cloud. If a check fails, your text stays in the editor and is not sent elsewhere for another attempt.",
+          "title": "Honest limits, with no automatic fallback"
         }
       ],
-      "title": "Protection and honest limits"
+      "title": "How citations, numbers and terminology stay protected"
+    },
+    {
+      "body": "Use this essay proofreader after you have written your own draft. The workflow is paste, run, review, accept or reject, and copy back; the original remains available while you compare the suggestions.",
+      "id": "essay-steps",
+      "items": [
+        {
+          "body": "Paste your essay into [the editor](#proofreader), or choose one plain-text .txt file. The free allowance covers up to 8,000 words per check and up to 30 documents per month. For a longer document, check manageable sections one at a time and keep track of the boundaries yourself.",
+          "title": "1. Paste or choose a file"
+        },
+        {
+          "body": "Select “Proofread my text”. The local engine checks the text in this browser tab and returns spelling, mechanics, repeated-word, and readability suggestions. No account or upload is needed for the free check.",
+          "title": "2. Run the local check"
+        },
+        {
+          "body": "Read the original wording, proposed replacement, and reason for every match. Use the category filters to focus on spelling, punctuation and repeated words, or long sentences. Check the protected-text list before accepting anything near a citation or result.",
+          "title": "3. Review each finding in context"
+        },
+        {
+          "body": "Accept a suggestion only when it preserves your intended meaning; reject it when you want the original wording. “Accept all” applies every listed replacement, including any you have not yet reviewed, so use it only after checking the list. A readability flag does not rewrite the sentence.",
+          "title": "4. Accept or reject deliberately"
+        },
+        {
+          "body": "Copy the accepted text or download it as a .txt file, then paste it back into your document. Accepted changes are included; rejected and still-pending suggestions leave the original text unchanged. Switch to the original view whenever you need to compare the two.",
+          "title": "5. Copy the reviewed text back"
+        },
+        {
+          "body": "Finish with your own read for argument, evidence, grammar, referencing style, and school or journal requirements. To check another paragraph, [return to the proofreader](#proofreader) and paste it when you are ready.",
+          "title": "6. Make the final academic decisions"
+        }
+      ],
+      "title": "How to proofread an essay for free"
     },
     {
       "body": "Scroll back to the editor, paste your paragraph, and take or leave each change as you read it.",
@@ -166,6 +194,18 @@
     {
       "answer": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only, and it tells you why it flags each change. If a suggestion looks wrong, you can [report it to us](/contact/) and read [who runs this site](/about/).",
       "question": "What does it not do?"
+    },
+    {
+      "question": "Will the essay proofreader preserve academic citations?",
+      "answer": "It skips recognised parenthetical citations containing years from 1990 to 2099, along with matched number and equation ranges. In a narrative citation, the parenthetical year is protected. These are pattern-based safeguards, not a reference-style or source check, so review the protected-text list and every suggestion. The tool never verifies whether a citation is accurate or supports your argument."
+    },
+    {
+      "question": "How does it handle technical terms and field vocabulary?",
+      "answer": "A term with no matching correction rule stays unchanged. If a valid term does receive a spelling suggestion, reject it or use “Add to dictionary” to save that word in your browser for later local checks. The custom dictionary stays on your device, and neither the dictionary nor the proofreader judges whether you are using the terminology correctly."
+    },
+    {
+      "question": "How does the free essay proofreading workflow work?",
+      "answer": "Paste your draft or choose a .txt file, run the check, review each reason, and accept or reject every suggestion before copying or downloading the reviewed text. The free allowance is up to 8,000 words per check and 30 documents per month, with no account required. The text is processed in your browser; you still need to review grammar, argument, evidence, and referencing yourself."
     }
   ],
   "schema": {
@@ -228,6 +268,14 @@
           },
           {
             "@type": "Question",
+            "name": "Can I use this as an essay proofreader?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste an essay of up to 8,000 words into the editor and run the local check. It flags common spelling and punctuation mistakes, repeated words, spacing problems and long sentences. You review every suggestion before copying the final text. The free allowance covers thirty documents each month."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Can it fix awkward academic phrasing, not just typos?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -239,7 +287,7 @@
             "name": "How do I get Word tracked changes for my supervisor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes. The free mode gives you the on-page diff and a clean copy instead."
+              "text": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes your supervisor or journal can read. The free mode gives you the on-page diff and a clean copy instead."
             }
           },
           {
@@ -255,7 +303,31 @@
             "name": "What does it not do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only."
+              "text": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only, and it tells you why it flags each change. If a suggestion looks wrong, you can [report it to us](/contact/) and read [who runs this site](/about/)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the essay proofreader preserve academic citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It skips recognised parenthetical citations containing years from 1990 to 2099, along with matched number and equation ranges. In a narrative citation, the parenthetical year is protected. These are pattern-based safeguards, not a reference-style or source check, so review the protected-text list and every suggestion. The tool never verifies whether a citation is accurate or supports your argument."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does it handle technical terms and field vocabulary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A term with no matching correction rule stays unchanged. If a valid term does receive a spelling suggestion, reject it or use “Add to dictionary” to save that word in your browser for later local checks. The custom dictionary stays on your device, and neither the dictionary nor the proofreader judges whether you are using the terminology correctly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the free essay proofreading workflow work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste your draft or choose a .txt file, run the check, review each reason, and accept or reject every suggestion before copying or downloading the reviewed text. The free allowance is up to 8,000 words per check and 30 documents per month, with no account required. The text is processed in your browser; you still need to review grammar, argument, evidence, and referencing yourself."
             }
           }
         ]
