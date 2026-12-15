@@ -39,6 +39,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <div className="ap-footer-brand">
           <a className="ap-brand" href="/"><img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width="30" height="30" /><span>{config.brandName}</span></a>
           <p>{config.footerNote}</p>
+          {config.contactEmail ? <p><a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p> : null}
           {config.publicSalesAllowed ? null : <p className="ap-free-note">Free to use. No account or card required.</p>}
         </div>
         {(config.footerGroups ?? []).map(group => (

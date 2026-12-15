@@ -3,6 +3,7 @@
   "description": "Proofread English academic text in your browser. Review spelling, punctuation, repetition and readability suggestions, then copy or export only the changes you accept.",
   "brandName": "AI Proofreader",
   "domain": "ai-proofreader.shipsite-preview.dev",
+  "contactEmail": "hello@aiproofreader.org",
   "language": "en",
   "locales": [],
   "routes": [

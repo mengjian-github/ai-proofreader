@@ -141,6 +141,26 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - In production the Worker's own workers.dev address answers with a 301 to
+//   the same path, query and hash on the owner's domain (NEXT_PUBLIC_SITE_URL
+//   under [env.production.vars]). The preview never redirects, and a request
+//   that already reaches the domain is answered as it is.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let configured;
+  try { configured = new URL(env.NEXT_PUBLIC_SITE_URL ?? ""); } catch { return null; }
+  if (configured.protocol !== "https:" || !configured.hostname) return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  const target = new URL(configured.origin);
+  target.pathname = url.pathname;
+  target.search = url.search;
+  target.hash = url.hash;
+  return target.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -202,6 +222,8 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const workersDevUrl = workersDevRedirectFor(request.url, env);
+    if (workersDevUrl) return new Response(null, { status: 301, headers: { Location: workersDevUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const apiResponse = await handleApiRequest(request, env);

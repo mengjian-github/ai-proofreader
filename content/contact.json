@@ -2,7 +2,7 @@
   "title": "Contact AI Proofreader",
   "description": "Write to AI Proofreader through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
   "h1": "Contact AI Proofreader",
-  "heroText": "Use the message form on this page to reach the person who runs AI Proofreader. Every message is read, and you will get a reply by email to the address you give in the form.",
+  "heroText": "Use the message form on this page to reach the person who runs AI Proofreader. Every message is read, and you will get a reply by email to the address you give in the form. You can also write directly to hello@aiproofreader.org.",
   "ctas": [
     {
       "label": "Check your paper free",
@@ -49,6 +49,7 @@
     "@graph": [
       {
         "@type": "Organization",
+        "email": "hello@aiproofreader.org",
         "name": "AI Proofreader"
       },
       {
