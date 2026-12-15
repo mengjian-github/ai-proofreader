@@ -66,9 +66,13 @@ export function protectText(text: string): ProtectedRange[] {
 }
 
 function sentenceNumberAt(sentences: Array<{ start: number }>, offset: number): number {
-  let found = 1;
-  for (let i = 0; i < sentences.length; i++) if (sentences[i].start <= offset) found = i + 1;
-  return found;
+  let lo = 0, hi = sentences.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sentences[mid].start <= offset) lo = mid + 1;
+    else hi = mid;
+  }
+  return Math.max(1, lo);
 }
 
 function sentenceRanges(text: string): Array<{ start: number; end: number; text: string }> {
@@ -104,7 +108,7 @@ export function proofread(text: string, options: RuleOptions = { spelling: true,
   for (const match of text.matchAll(/\b[A-Za-z]+(?:['’][A-Za-z]+)?\b/g)) {
     const word = match[0];
     const lower = word.toLocaleLowerCase();
-    const correction = SPELLING[lower];
+    const correction = Object.hasOwn(SPELLING, lower) ? SPELLING[lower] : undefined;
     if (!correction || localDictionary.has(lower)) continue;
     const cased = word[0] === word[0]?.toUpperCase() ? correction[0].toUpperCase() + correction.slice(1) : correction;
     add("spelling", match.index ?? 0, word.length, word, cased, `Did you mean “${cased}”? Check this spelling before accepting.`);

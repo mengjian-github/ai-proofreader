@@ -81,16 +81,16 @@
           "body": "Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Once a term is taught, no later run flags it again."
         },
         {
-          "title": "Where the AI part runs",
-          "body": "When your browser can run a language model on the device, deeper suggestions use that on-device AI. When it cannot, the tool says so plainly and stays in rule-only mode rather than pretending otherwise."
+          "title": "How the free check works",
+          "body": "Built-in rules and your personal dictionary help flag common mistakes. No language model runs on your device or in the cloud."
         },
         {
-          "title": "Cloud consent",
-          "body": "Deeper cloud editing is a paid option and never automatic. For each document you choose it, an explicit consent question appears first, and only your yes sends that text to the server, where it is deleted after the pass."
+          "title": "No automatic uploads",
+          "body": "If a check fails, your text stays in the editor. The tool never sends it to a cloud service for a second try."
         },
         {
           "title": "What rules cannot do",
-          "body": "The local mode catches surface errors: spelling, punctuation, repetition, readability. It does not rewrite awkward academic phrasing; that depth is what the paid cloud editing adds."
+          "body": "Rules catch common errors in spelling, punctuation and spacing. Review each suggestion in context. The checker cannot judge your argument or rewrite a passage."
         }
       ]
     },
@@ -103,19 +103,19 @@
   "faq": [
     {
       "question": "Where does my text go when I run a check?",
-      "answer": "Nowhere during the free local check: it stays in your browser and nothing is uploaded. The paid cloud editing is different: it runs on a document only after you agree to send it, and that text is deleted after each pass. The [privacy page](/privacy/) describes both modes."
+      "answer": "Your text stays in this browser. You can run the free check without an account. Even if a check fails, your document is never uploaded."
     },
     {
       "question": "Can it fix awkward academic phrasing, not just typos?",
-      "answer": "The free rules flag spelling, punctuation, repeated words and long sentences, but they do not rephrase your sentences. Rephrasing at academic depth is the paid cloud editing, described on the [pricing page](/pricing/)."
+      "answer": "The free check flags common spelling and punctuation mistakes, repeated words and long sentences. You decide how to rephrase them."
     },
     {
       "question": "How do I get Word tracked changes for my supervisor?",
       "answer": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes your supervisor or journal can read. The free mode gives you the on-page diff and a clean copy instead."
     },
     {
-      "question": "Does the AI part work without sending anything anywhere?",
-      "answer": "Yes, when your browser supports running a model on the device: then the deeper suggestions also stay local. Otherwise the tool labels itself rule-only, so you always know which mode produced the suggestions you see."
+      "question": "Does the free proofreader use an AI model?",
+      "answer": "No. It checks your text against rules in your browser. It does not download a language model or call a cloud service."
     },
     {
       "question": "What does it not do?",
@@ -177,7 +177,7 @@
             "name": "Where does my text go when I run a check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nowhere during the free local check: it stays in your browser and nothing is uploaded. The paid cloud editing only runs on a document after you agree to send it, and that text is deleted after each cloud pass."
+              "text": "Your text stays in this browser. You can run the free check without an account. Even if a check fails, your document is never uploaded."
             }
           },
           {
@@ -185,7 +185,7 @@
             "name": "Can it fix awkward academic phrasing, not just typos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free rules flag spelling, punctuation, repeated words and long sentences, but they do not rephrase your sentences. Rephrasing at academic depth is the paid cloud editing."
+              "text": "The free check flags common spelling and punctuation mistakes, repeated words and long sentences. You decide how to rephrase them."
             }
           },
           {
@@ -198,10 +198,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does the AI part work without sending anything anywhere?",
+            "name": "Does the free proofreader use an AI model?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, when your browser supports running a model on the device. Otherwise the tool labels itself rule-only, so you always know which mode produced the suggestions you see."
+              "text": "No. It checks your text against rules in your browser. It does not download a language model or call a cloud service."
             }
           },
           {

@@ -49,7 +49,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   const [decisions, setDecisions] = useState<Record<SuggestionId, Decision>>({});
   const [filter, setFilter] = useState<Filter>("all");
   const [view, setView] = useState<View>("clean");
-  const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState("");
   const [copied, setCopied] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -87,7 +86,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     setPhase(count > maxWords ? "error" : count ? "ready" : "idle");
     setStatus(count > maxWords ? ui.textTooLong : "");
     setCopied(false);
-    setProgress(0);
   }
 
   function chooseSample() {
@@ -122,11 +120,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     const token = ++runRef.current;
     const source = text;
     setPhase("working");
-    setProgress(18);
     setStatus(ui.progress);
-    window.setTimeout(() => {
-      if (runRef.current === token) setProgress(62);
-    }, 100);
     window.setTimeout(() => {
       if (runRef.current !== token) return;
       try {
@@ -135,15 +129,14 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
         setDecisions(Object.fromEntries(next.suggestions.map(item => [item.id, "pending"])));
         setFilter("all");
         setView("clean");
-        setProgress(100);
         setPhase("result");
         setStatus(next.suggestions.length ? ui.reviewResult : ui.noIssues);
         window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
       } catch {
         setPhase("error");
-        setStatus(ui.fileError);
+        setStatus(ui.checkError);
       }
-    }, 300);
+    }, 0);
   }
 
   function decide(id: SuggestionId, decision: Decision) {
@@ -258,11 +251,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
         >
           {phase === "working" ? ui.progress : ready ? ui.runCheck : ui.enterText}
         </button>
-        {phase === "working" ? (
-          <div className="proof-progress-track" role="progressbar" aria-label={ui.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
-            <div className="proof-progress" style={{ width: `${progress}%` }} />
-          </div>
-        ) : null}
+        <p className="proof-count">{ui.localNote}</p>
       </div>
 
       {report ? (
