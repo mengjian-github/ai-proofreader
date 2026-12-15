@@ -52,7 +52,7 @@ img, svg { display: block; max-width: 100%; }
   background: var(--ap-accent); color: #fff; font-weight: 700; text-decoration: none;
   transition: background-color 140ms ease, transform 140ms ease;
 }
-.ss-primary:hover { background: #7c1330; }
+.ss-primary:hover { background: #8e1637; }
 .ss-primary:active { background: #5e0f26; transform: translateY(2px); }
 .ss-skip {
   position: fixed; z-index: 100; top: 8px; left: 16px; padding: 10px 16px;
@@ -402,7 +402,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .proof-panel .proof-file-button { position:relative; font-size:16px; padding:8px 16px; min-height:44px; border-color:#748e8b }
 .proof-panel .proof-file-button:focus-within { outline:3px solid #146e63; outline-offset:3px }
 .proof-panel .proof-primary { grid-column:2; grid-row:4; width:100%; min-width:220px; padding-block:0; background:var(--ap-accent); color:#fff; height:52px; min-height:52px; font-size:17px; border-radius:10px }
-.proof-panel .proof-primary:hover { background:#7c1330 }
+.proof-panel .proof-primary:hover { background:#8e1637 }
 .proof-panel .proof-primary[aria-disabled=true] { opacity:1; color:#44585b; background:#e1eae8 }
 .proof-panel > .proof-count { grid-column:1; grid-row:4 }
 .proof-tool .proof-status:empty { margin:0; min-height:0 }
