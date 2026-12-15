@@ -325,7 +325,7 @@ export function uiStringsFor(_language: string): UiStrings {
     copyError: "Copy failed. Select the text and copy it manually.",
     sourceLabel: "Text to proofread",
     sourcePlaceholder: "Paste or write your academic English here…",
-    localNote: "Your text stays in this browser.",
+    localNote: "Rule-based check. Your text stays in this browser.",
     resultsTitle: "Proofreading results",
     reset: "Start over",
     pending: "pending",
