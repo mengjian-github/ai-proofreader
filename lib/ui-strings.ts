@@ -190,7 +190,7 @@ export function uiStringsFor(_language: string): UiStrings {
     checking: "Checking your text…",
     sample: "Try a sample",
     pasteLabel: "Paste your academic text",
-    pasteHint: "Up to 8,000 words · .txt files · nothing is uploaded",
+    pasteHint: "Up to 8,000 words per check · .txt files supported",
     pastePlaceholder: "Paste a paragraph, essay or thesis section here…",
     chooseHint: "Choose a plain-text file (.txt), or paste your writing below.",
     textType: "TXT",

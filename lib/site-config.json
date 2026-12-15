@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "AI Proofreader for Academic Writing — Free, In Your Browser",
-      "description": "A free AI proofreader for academic writing that runs in your browser. Fix spelling, punctuation and repeated words, and protect citations, numbers and technical terms.",
+      "title": "AI Proofreader for Essays & Academic Papers — Free in Your Browser",
+      "description": "Proofread essays and academic papers free in your browser. Fix spelling, punctuation, repeated words and readability while protecting citations and numbers.",
       "index": true,
       "canonical": "/",
       "navLabel": "AI Proofreader",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:37140f791c347d2bcafdc2de6555af6f29d871c427ec70ac2648c5e37cd88e0c",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-14"
+      "lastModified": "2026-12-15"
     },
     {
       "path": "/pricing/",
@@ -1275,6 +1275,7 @@
     }
   ],
   "footerNote": "Independent of Wordvice, Trinka, Paperpal and Writefull. Free checks run on your device; suggestions are candidates, not a guarantee of error-free writing.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

@@ -371,3 +371,211 @@ img, svg { display: block; max-width: 100%; }
 /* Full-width section bands keep the kit grid on the same content edge. */
 .ap-pricing-sections, .ap-pricing-plans, .ap-home-sections { width: 100%; }
 .ap-page-head { box-sizing: border-box; padding-inline: var(--ss-gutter); }
+
+/* The editor, header and footer share one paper edge. */
+body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accent:#991e3b; --ap-ink:#182b31; }
+.ap-header .ap-header-row,.ap-hero .ap-hero-inner,.ap-footer .ss-container { width:var(--ap-width); max-width:100%; margin-inline:auto; padding-inline:0; }
+.ap-header .ap-header-row { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:72px; position:relative }
+.ap-brand { color:var(--ap-ink); font-size:19px; font-weight:700; min-height:44px; text-decoration:none }
+.ap-header .ap-nav { margin:0; gap:32px }
+.ap-nav a,.ap-phone-nav a { display:inline-flex; align-items:center; min-height:44px; color:#435359; font-size:16px; font-weight:600; text-decoration:none }
+.ap-nav a[aria-current=page],.ap-nav a:hover,.ap-phone-nav a[aria-current=page] { color:var(--ap-accent); text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:2px }
+.ap-menu summary span { background:none; border-radius:0; width:auto; height:auto; font:22px/1 Arial,sans-serif }
+.ap-menu summary { background:#f1f5f4; color:#203a40; min-width:44px }
+.ap-menu .ap-phone-nav { top:calc(100% + 6px); right:0; left:auto; width:min(260px,calc(100vw - 32px)); padding:10px 18px; display:grid; z-index:12; background:#fff; border-radius:12px; border:1px solid #ccd8d6; box-shadow:0 10px 32px #1835341a }
+.ap-header { position:relative; z-index:10 }
+.ap-hero.ss-lines { display:block; padding:clamp(36px,5vh,64px) 0 clamp(48px,7vh,80px); background:#f2f7f6; border-bottom:1px solid #d9e5e2 }
+.ap-hero h1 { margin:0 auto 28px; color:var(--ap-ink); font-size:clamp(35px,4.1vw,56px); font-weight:550; line-height:1.12; letter-spacing:-.035em; text-align:center }
+.ap-hero .ap-tool-anchor { scroll-margin-block:22px }
+.proof-tool { min-width:0 }
+.proof-tool .proof-panel { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px 26px; padding:clamp(18px,2.1vw,30px); background:#fff; border:1px solid #cfddda; box-shadow:0 8px 26px #17383209; border-radius:16px }
+.proof-editor-head,.proof-panel .proof-editor,.proof-panel .proof-drop-row { grid-column:1/-1 }
+.proof-panel .proof-editor-head { margin:0; gap:10px; flex-wrap:wrap }
+.proof-panel .proof-label { font-size:17px; font-weight:650; color:var(--ap-ink) }
+.proof-panel .proof-count,.proof-panel .proof-helper { font:400 15px/1.5 var(--sans); color:#485c62; margin:0; font-variant-numeric:tabular-nums }
+.proof-panel .proof-editor { display:block; min-width:0; width:100%; height:clamp(220px,29vh,340px); padding:20px; font-size:19px; line-height:1.6; resize:vertical; border:1px solid #809692; background:#fcfefd; border-radius:9px }
+.proof-panel .proof-editor::placeholder { color:#596c72 }
+.proof-panel .proof-drop-row { margin:0; gap:12px 20px; flex-wrap:wrap }
+.proof-panel .proof-helper { margin-right:auto }
+.proof-panel .proof-text-action { color:#145e59; font-size:16px; font-weight:650; min-height:44px; padding:0 3px; text-decoration:underline; text-underline-offset:4px }
+.proof-panel .proof-file-button { position:relative; font-size:16px; padding:8px 16px; min-height:44px; border-color:#748e8b }
+.proof-panel .proof-file-button:focus-within { outline:3px solid #146e63; outline-offset:3px }
+.proof-panel .proof-primary { grid-column:2; grid-row:4; width:auto; min-width:220px; background:var(--ap-accent); color:#fff; min-height:52px; font-size:17px; border-radius:9px }
+.proof-panel .proof-primary:hover { background:#7c1330 }
+.proof-panel .proof-primary[aria-disabled=true] { opacity:1; color:#44585b; background:#e1eae8 }
+.proof-panel > .proof-count { grid-column:1; grid-row:4 }
+.proof-tool .proof-status:empty { margin:0; min-height:0 }
+.proof-panel:has(.proof-primary[aria-disabled=false]) { border-color:#aac8c2 }
+.proof-tool .proof-result { margin-top:24px; background:transparent; padding:0; scroll-margin-top:24px }
+.proof-result-head,.proof-result-title-row,.proof-summary,.proof-filters,.proof-suggestion-top,.proof-diff,.proof-view-tabs,.proof-export-actions,.proof-suggestion-actions,.proof-output-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.proof-result .proof-result-head { gap:12px 24px; justify-content:space-between; margin:28px 0 16px }
+.proof-result-title-row { gap:16px }
+.proof-result h3 { color:var(--ap-ink); font:600 27px/1.2 var(--serif) }
+.proof-summary { gap:6px 18px; color:#354e52; font-size:16px; font-variant-numeric:tabular-nums }
+.proof-result .proof-result-grid { gap:20px; align-items:stretch }
+.proof-result :is(.proof-suggestions,.proof-output-block) { border:1px solid #cbd9d7; border-radius:13px; min-width:0; padding:20px; display:flex; flex-direction:column; gap:16px }
+.proof-suggestion-tools { display:flex; flex-direction:column; align-items:start; gap:14px }
+.proof-result button { min-width:0; max-width:100%; min-height:42px; padding:8px 13px; font:600 15px/1.35 var(--sans); white-space:normal; overflow-wrap:anywhere; border:1px solid #718983; background:white; color:#164e49; border-radius:8px }
+.proof-result button:not(:disabled):hover { background:#e2f2ee; color:#113f3c }
+.proof-result button[aria-pressed=true],.proof-result [data-action=accept-all]:not(:disabled),.proof-result [data-action=download] { background:#125e58; color:white; border-color:#125e58 }
+.proof-result :is(.proof-filters,.proof-view-tabs) button[aria-pressed=true] { box-shadow:inset 0 -3px #7bddcc }
+.proof-result button[aria-pressed=true]:hover { color:#fff; background:#114d49 }
+.proof-result .proof-suggestion-list { min-width:0; max-height:440px; grid-template-columns:minmax(0,1fr); gap:14px; padding:3px }
+.proof-suggestion-list .proof-suggestion { padding:16px; min-width:0; overflow-wrap:anywhere; border:1px solid #dce7e5 }
+.proof-suggestion-list .proof-suggestion[data-state=accepted] { background:#e2f3ed }
+.proof-suggestion-list .proof-suggestion[data-state=rejected] { background:#fcf0f2 }
+.proof-suggestion-top { justify-content:space-between; gap:6px; font-size:16px; font-weight:700 }
+.proof-suggestion .proof-decision { min-height:0; font-size:14px; font-weight:500; text-transform:capitalize }
+.proof-suggestion-list .proof-suggestion p { margin:8px 0; font-size:16px; line-height:1.5 }
+.proof-diff { margin:14px 0; align-items:baseline; gap:8px; font:500 17px/1.5 var(--serif) }
+.proof-diff > * { min-width:0; border-radius:5px; padding-inline:6px }
+.proof-diff del { background:#ffe6eb; color:#822841 }
+.proof-diff ins { background:#d6f3e6; color:#124f41; text-decoration:none }
+.proof-diff :is(del,ins):empty { display:none }
+.proof-output-block .proof-output-head { background:transparent; padding:0; align-items:baseline; gap:12px }
+.proof-meta,.proof-analysis { font-size:15px; color:#425960; overflow-wrap:anywhere }
+.proof-output-block .proof-output { flex:1; padding:18px; max-height:480px; font:400 18px/1.65 var(--serif); background:#f6f9f8; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:8px }
+.proof-analysis { margin-top:18px; display:grid; gap:10px }
+
+/* Reading rhythm and billing */
+.ap-home-sections.ss-lines,.ap-content-sections.ss-lines { row-gap:0 }
+.ap-home-sections .ss-section,.ap-content-sections .ss-section { padding-block:clamp(32px,4vw,56px) }
+.ap-home-sections .ss-section + .ss-section,.ap-content-sections .ss-section + .ss-section { border-top:1px solid #dbe4e3 }
+.ap-home-sections .ss-section h2,.ap-page .ss-section h2 { font:560 clamp(27px,2.5vw,36px)/1.18 var(--serif); letter-spacing:-.024em; color:var(--ap-ink); margin:0 }
+.ap-home-sections .ap-reading,.ap-copy-block,.ap-copy-block :is(ol,ul) { display:grid; gap:16px; min-width:0; overflow-wrap:anywhere }
+.ap-home-sections :is(.ss-section,.ss-body,.ss-flow) { row-gap:20px }
+.ap-home-sections :is(.ap-reading,.ap-faq-list),.ap-copy-block,.ap-page .ap-lede,.ap-section-intro { max-width:74ch; line-height:1.65 }
+.ap-page .ap-reading-grid,.ap-page .ap-page-head,.ap-page .ap-pricing-plans .ss-container { width:var(--ap-width); max-width:100%; margin-inline:auto; padding-inline:0; display:grid; gap:18px; justify-content:stretch }
+.ap-page .ap-reading-grid { max-width:min(100%,840px) }
+.ap-page-head h1,.ap-page-head .ap-lede,.ap-section-intro { margin:0 }
+.ap-page .ap-page-head { padding-block:clamp(40px,4vw,64px) 26px }
+.ap-legal-page .ap-page-head { background:none }
+.ap-reading-list { display:grid; gap:16px; margin:4px 0 0; padding:0; list-style:none }
+.ap-reading-list li { display:grid; grid-template-columns:minmax(140px,1fr) minmax(0,2.3fr); align-items:baseline; gap:8px 24px; padding-top:16px; border-top:1px solid #dbe4e3 }
+.ap-reading-list strong,.ap-copy-block strong { color:#19524d }
+.ap-faq-list summary { padding:16px 0; font-weight:650; cursor:pointer }
+.ap-faq-list details { border-bottom:1px solid #d5dfde }
+.ap-faq-list p { margin-bottom:20px }
+.ap-return { margin-top:24px }
+.ap-page .ap-pricing-plans { padding-block:12px 56px }
+.ap-pricing-plans .ss-plan-periods { display:inline-flex; width:fit-content; gap:5px; align-self:center; justify-self:center; padding:4px; border:1px solid #8ca7a2; background:white; border-radius:100px }
+.ap-pricing-plans .ss-plan-periods label { display:flex; align-items:center; padding:8px 20px; min-height:44px; font-weight:650; font-size:16px; color:#224641; border-radius:100px }
+.ap-pricing-plans .ss-plan-periods label:has(input:checked) { color:white; background:#155c55 }
+.ap-pricing-plans .ss-plan-periods label:focus-within { outline:2px solid #8b1e35; outline-offset:2px }
+.ap-pricing-plans .ss-plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:stretch }
+.ap-pricing-plans .ss-plan { min-width:0; background:white; color:var(--ap-ink); border:1px solid #c5d5d2; border-radius:14px; gap:14px; padding:clamp(18px,2vw,28px) }
+.ap-pricing-plans .ss-plan[data-featured] { background:#f0f8f6; border:2px solid #136259 }
+.ap-pricing-plans .ss-plan-name { font-size:23px; font-weight:650; letter-spacing:-.02em }
+.ap-pricing-plans .ss-plan-amount { font:600 clamp(34px,3vw,44px)/1.2 var(--serif) }
+.ap-pricing-plans :is(.ss-plan-terms,.ss-plan-period,.ss-plan-features) { color:#42565b; font-size:16px; line-height:1.55; margin:0 }
+.ap-pricing-plans .ss-plan-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px }
+.ap-pricing-plans .ap-plan-unavailable,.ap-pricing-plans .ss-secondary { margin-top:auto; padding:12px; border-radius:8px; line-height:1.5; font-size:16px; display:flex; justify-content:center; align-items:center; min-height:48px }
+.ap-pricing-plans .ap-plan-unavailable { color:#475f5c; background:#dee9e6; font-weight:600 }
+.ap-pricing-plans .ss-secondary { background:#145a52; color:white }
+.ap-footer.ss-footer { padding:48px 0 24px; background:#142d34; color:#ecf4f3 }
+.ap-footer .ap-footer-grid { display:grid; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)); gap:32px; align-items:start }
+.ap-footer .ap-footer-brand { max-width:42ch; font-size:16px; font-weight:400; color:#cbdad8 }
+.ap-footer .ap-brand { color:white; margin-bottom:12px }
+.ap-footer .ap-footer-group { display:grid; gap:4px; justify-items:start }
+.ap-footer .ap-footer-group h2 { font:700 17px/1.5 var(--sans); margin:8px 0 }
+.ap-footer .ap-footer-group a { min-height:36px }
+.ap-footer .ap-footer-small { display:flex; flex-flow:row wrap; justify-content:space-between; gap:12px; margin-top:32px; padding-top:20px; font-size:15px; color:#c7dad7; border-top:1px solid #547277 }
+@media(max-width:960px) {
+  .proof-result .proof-result-grid,.ap-pricing-plans .ss-plans { grid-template-columns:minmax(0,1fr) }
+  .proof-panel .proof-helper { width:100% }
+  .proof-result .proof-suggestion-list { max-height:none }
+  .ap-footer .ap-footer-grid { grid-template-columns:1fr 1fr }
+  .ap-footer .ap-footer-brand { grid-column:1/-1 }
+}
+@media(max-width:720px) {
+  .ap-header .ap-header-row { min-height:62px; gap:10px }
+  .ap-header .ap-nav { display:none }
+  .ap-header .ap-menu { display:block }
+  .ap-hero.ss-lines { padding-block:28px 36px }
+  .ap-hero h1 { margin-bottom:20px }
+  .proof-tool .proof-panel { grid-template-columns:minmax(0,1fr); gap:14px; padding:16px }
+  .proof-panel .proof-editor { height:clamp(166px,26vh,232px); padding:14px; font-size:17px }
+  .proof-panel .proof-drop-row { gap:10px; justify-content:space-between }
+  .proof-panel .proof-drop-row .proof-helper { font-size:14px }
+  .proof-panel .proof-primary,.proof-panel > .proof-count { width:100%; grid-column:1; grid-row:auto; text-align:center; min-width:0 }
+  .proof-panel > .proof-count { font-size:14px }
+  .proof-result :is(.proof-suggestions,.proof-output-block) { padding:12px }
+  .proof-suggestion-list .proof-suggestion { padding:12px }
+  .proof-result button { min-height:44px; padding:8px 10px }
+  .proof-result .proof-export-actions button,.proof-suggestion-actions button { flex:1 1 auto }
+  .proof-suggestion-actions [data-action=dictionary] { flex-basis:100% }
+  .proof-summary { font-size:15px; gap:6px 14px }
+  .ap-reading-list li { grid-template-columns:minmax(0,1fr) }
+  .ap-footer .ap-footer-grid { gap:18px 14px }
+  .ap-footer .ap-footer-group a { min-height:40px; overflow-wrap:anywhere; font-size:16px }
+}
+@media(max-width:380px) {
+  .proof-panel .proof-text-action,.proof-panel .proof-file-button { padding-inline:6px; font-size:15px }
+  .ap-footer .ap-footer-grid { grid-template-columns:1fr }
+}.ap-home-sections.ss-lines,.ap-content-sections.ss-lines { display:block }
+.ap-home-sections .ss-section,.ap-content-sections .ss-section,.ap-page .ap-simple-closing,.ap-page:not(.ap-pricing-page) .ap-page-head { width:min(var(--ap-width),840px); margin-inline:auto; display:block; padding-inline:0 }
+.ap-home-sections .ss-section > .ss-container,.ap-content-sections .ss-section > .ap-reading-grid,.ap-page .ap-simple-closing .ss-container { width:100%; max-width:none; padding:0; gap:18px; margin:0 }
+.ap-page .ss-container.ap-page-head { background:transparent; display:grid; gap:20px }
+.ap-page .ap-page-head h1 { font-weight:550; font-size:clamp(34px,4.1vw,54px) }
+.ap-page .ap-page-head .ap-lede { margin:0 }
+.ap-page .ap-pricing-head,.ap-page .ap-pricing-plans .ss-container { text-align:center }
+.ap-page .ap-pricing-head > *,.ap-page .ap-pricing-plans :is(h2,.ap-section-intro) { margin-inline:auto }
+.ap-pricing-plans .ss-plan { text-align:start }
+.ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { border:1px solid #b2c6c2; box-shadow:none }
+.ap-section-layout > .ap-inline-link { display:inline-flex; align-items:center; min-height:44px; margin-top:14px; color:#165c56; text-decoration:underline; text-underline-offset:4px; font-weight:650 }
+.ap-copy-block li p { margin-top:6px }
+.ap-page .ap-contact-form .ss-primary { justify-self:start; width:auto; min-width:min(210px,100%) }
+@media(max-width:400px){.proof-panel .proof-editor-head { gap:4px }.proof-panel .proof-label { font-size:16px }.proof-panel .proof-editor-head .proof-count { font-size:13px }}
+
+.ap-footer-group .ap-footer-links { display:grid; gap:4px; justify-items:start }
+.proof-panel .proof-file-button { min-height:48px; min-width:min(180px,100%); background:#f5f9f8 }
+.ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { min-width:min(208px,100%); padding:10px 16px; font-size:16px; font-weight:600; color:#435958; background:#edf2f1; border-color:#e1e9e6 }
+@media(max-width:720px){
+  .proof-panel .proof-file-button { flex:1; min-width:min(148px,100%) }
+  .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { justify-self:center; width:auto; min-width:0; min-height:46px }
+}
+.proof-panel .proof-text-action { border:0; background:transparent; padding:6px 2px }
+@media(max-width:370px) {
+  .ap-hero.ss-lines { padding-top:20px }
+  .ap-hero h1 { font-size:32px; margin-bottom:16px }
+  .proof-tool .proof-panel { padding:14px; gap:10px }
+  .proof-panel .proof-file-button { min-width:0; padding:8px 5px; font-size:14px }
+  .proof-panel .proof-text-action { font-size:14px }
+  .proof-panel .proof-editor { height:clamp(156px,25vh,200px); min-height:156px }
+  .proof-panel .proof-drop-row .proof-helper { font-size:14px }
+}
+
+.ap-hero h1 {text-wrap:balance}
+.ap-hero h1 > span {display:block;margin:9px auto 0;max-width:45ch;color:#445c5b;font-family:var(--font-sans,system-ui,sans-serif);font-size:clamp(17px,1.52vw,22px);font-weight:500;line-height:1.32;letter-spacing:0}
+@media(max-width:480px){.ap-hero h1 > span {font-size:16px;margin-top:7px}}
+
+
+
+
+/* Keep the plan switch and prices on the same axis as the page title. */
+.ap-pricing-page .ap-pricing-head .ap-lede,
+.ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-inline:auto; justify-self:center; text-wrap:balance }
+.ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-top:10px; max-width:68ch; color:#435958 }
+.ap-pricing-page .ap-pricing-head.ap-page-head { padding-block:clamp(28px,4vw,58px) 14px; gap:14px }
+.ap-pricing-page .ap-pricing-plans .ss-plan-periods { margin-top:0 }
+.ap-content-sections .ap-faq-list { margin-top:6px; max-width:100%; min-width:0 }
+.ap-content-sections .ap-faq-list p { max-width:70ch; color:#2d484b; line-height:1.65 }
+.ap-content-sections .ap-faq-list summary { line-height:1.45; text-wrap:pretty }
+.ap-pricing-sections .ap-copy-block,.ap-pricing-sections .ss-scroll { min-width:0; max-width:100% }
+.ap-pricing-sections .ss-scroll table { width:100%; margin-top:18px; border-collapse:collapse }
+.ap-pricing-sections .ss-scroll table :is(td,th) { min-width:0; padding:14px; vertical-align:top; background:white; border-bottom:1px solid #cfddda }
+.ap-pricing-sections .ss-scroll table th { background:#e9f3f1; text-align:left }
+.ap-pricing-sections .ss-scroll table td:first-child { font-weight:600 }
+@media(max-width:760px) {
+  .ap-pricing-page .ap-pricing-head .ap-lede { font-size:17px; line-height:1.5 }
+  .ap-pricing-page .ap-pricing-plans .ss-plans { margin-top:20px }
+  .ap-pricing-sections .ss-scroll > table,.ap-pricing-sections .ss-scroll tbody { display:block; min-width:0; width:100% }
+  .ap-pricing-sections .ss-scroll thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .ap-pricing-sections .ss-scroll tr { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:16px; border-radius:10px; overflow:hidden; border:1px solid #d5e1dd }
+  .ap-pricing-sections .ss-scroll > table tbody td { min-width:0; width:auto; padding:12px; font-size:16px; line-height:1.45; white-space:normal; overflow-wrap:anywhere }
+  .ap-pricing-sections .ss-scroll tbody td:first-child { display:block; background:#e9f3f1 }
+  .ap-pricing-sections .ss-scroll tbody td:not(:first-child) { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); gap:10px }
+  .ap-pricing-sections td:not(:first-child)::before { content:attr(data-column); font-weight:600; color:#245951 }
+  .ap-pricing-sections .ss-scroll tbody td:last-child { border-bottom:0 }
+}
+

@@ -36,7 +36,7 @@ function SectionBody({ section }: { section: ContentSection }) {
           <div className="ss-scroll" tabIndex={0} role="region" aria-label={`${section.title} table`}>
             <table>
               <thead><tr>{section.table.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-              <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => <td key={cellIndex}>{renderCopy(cell)}</td>)}</tr>)}</tbody>
+              <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => <td key={cellIndex} data-column={section.table?.columns[cellIndex]}>{renderCopy(cell)}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </>
@@ -46,6 +46,9 @@ function SectionBody({ section }: { section: ContentSection }) {
 }
 
 export default function ContentSections({ content, page }: { content: PageContent; page: string }) {
+  const answers = content.faq?.length ? <div className="ap-faq-list">{content.faq.map(q => (
+    <details key={q.question}><summary>{q.question}</summary><p>{renderCopy(q.answer)}</p></details>
+  ))}</div> : null;
   return (
     <div className={`ap-content-sections ap-${page}-sections ss-lines`}>
       {content.sections.map(section => (
@@ -53,9 +56,11 @@ export default function ContentSections({ content, page }: { content: PageConten
           <div className="ss-container ap-reading-grid">
             <h2 id={`${page}-${section.id}`}>{section.title}</h2>
             <SectionBody section={section as ContentSection} />
+            {section.id === "faq" ? answers : null}
           </div>
         </section>
       ))}
+      {answers && !content.sections.some(section => section.id === "faq") ? <section className="ss-section" id="faq"><div className="ss-container ap-reading-grid"><h2>Frequently asked questions</h2>{answers}</div></section> : null}
     </div>
   );
 }

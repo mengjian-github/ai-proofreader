@@ -219,7 +219,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           spellCheck={false}
         />
         <div className="proof-drop-row">
-          <p className="proof-helper" id="proofreader-helper">{ui.pasteHint} {ui.privacy}</p>
+          <p className="proof-helper" id="proofreader-helper">{ui.pasteHint}</p>
           <button type="button" className="proof-text-action" data-action="sample" onClick={chooseSample}>{ui.sample}</button>
           <label className={`proof-file-button${dragging ? " is-dragging" : ""}`}>
             {ui.fileButton}
