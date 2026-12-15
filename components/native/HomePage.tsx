@@ -13,6 +13,30 @@ const guidance: Record<string, string> = {
   "Punctuation slips": "The checker flags double spaces between words and stray spaces before punctuation."
 };
 
+function sectionTable(section: PageContent["sections"][number]) {
+  const table = section.table;
+  if (!table) return null;
+  return (
+    <div className="ss-scroll ap-compare-table">
+      <table>
+        {table.caption ? <caption className="ss-visually-hidden">{table.caption}</caption> : null}
+        <thead>
+          <tr>{table.columns.map((column, index) => <th key={index} scope="col">{column}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, index) => (
+            <tr key={index}>
+              {row.cells.map((cell, cellIndex) => (
+                <td key={cellIndex} data-column={table.columns[cellIndex]}>{renderCopy(cell)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function answerBody(section: PageContent["sections"][number]) {
   const paragraphs = section.body.split(/\n\s*\n/).filter(Boolean);
   const numbered = section.id === "how-it-works";
@@ -26,10 +50,18 @@ function answerBody(section: PageContent["sections"][number]) {
       {section.items?.length ? <ul className="ap-reading-list">{section.items.map(item => <li key={item.title}><strong>{item.title}</strong><span>{renderCopy(guidance[item.title] ?? item.body)}</span></li>)}</ul> : null}
       {section.id === "local-processing" ? (
         <aside className="ap-privacy-facts" aria-label="Local processing facts">
-          <div><strong>8,000</strong><span>words in one free check</span></div>
           <div><strong>0</strong><span>text uploads on the free path</span></div>
+          <div><strong>1</strong><span>browser tab holds the whole draft</span></div>
           <div><strong>You</strong><span>decide every accepted change</span></div>
         </aside>
+      ) : null}
+      {sectionTable(section)}
+      {section.image ? (
+        <figure className="ap-section-figure">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={section.image.src} alt={section.image.alt} loading="lazy" width={1200} height={430} />
+          {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+        </figure>
       ) : null}
     </div>
   );

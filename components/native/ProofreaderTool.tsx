@@ -273,12 +273,15 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
               <section className="proof-suggestions" aria-label={ui.resultTitle}>
                 <div className="proof-suggestion-tools">
                   <button type="button" className="ss-secondary" data-action="accept-all" onClick={acceptAll}>{ui.acceptAll}</button>
-                  <div className="proof-filters" role="group" aria-label={ui.filterAll}>
-                    <button type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{ui.filterAll}</button>
-                    <button type="button" data-filter="spelling" aria-pressed={filter === "spelling"} onClick={() => setFilter("spelling")}>{ui.spelling}</button>
-                    <button type="button" data-filter="grammar" aria-pressed={filter === "grammar"} onClick={() => setFilter("grammar")}>{ui.mechanics}</button>
-                    <button type="button" data-filter="style" aria-pressed={filter === "style"} onClick={() => setFilter("style")}>{ui.readability}</button>
-                  </div>
+                  <details className="proof-more-options">
+                    <summary>{ui.moreOptions}</summary>
+                    <div className="proof-filters" role="group" aria-label={ui.filterAll}>
+                      <button type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{ui.filterAll}</button>
+                      <button type="button" data-filter="spelling" aria-pressed={filter === "spelling"} onClick={() => setFilter("spelling")}>{ui.spelling}</button>
+                      <button type="button" data-filter="grammar" aria-pressed={filter === "grammar"} onClick={() => setFilter("grammar")}>{ui.mechanics}</button>
+                      <button type="button" data-filter="style" aria-pressed={filter === "style"} onClick={() => setFilter("style")}>{ui.readability}</button>
+                    </div>
+                  </details>
                 </div>
                 <ol className="proof-suggestion-list">
                   {visible.length ? visible.map(item => {

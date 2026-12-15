@@ -17,13 +17,8 @@
   ],
   "sections": [
     {
-      "body": "The editor below is the whole tool, and it works the moment the page loads. Paste your paragraph or your whole draft, run the check, and review each suggested change side by side before you take it.",
-      "id": "tool",
-      "title": "The editor"
-    },
-    {
-      "body": "It is built for authors who write academic English as an additional language and would rather not upload an unpublished manuscript to do a language check. The academic proofreading runs as rules and a local spelling dictionary inside your browser, and the free allowance covers documents up to 8,000 words, thirty of them each month.",
-      "id": "answer",
+      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes. It is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser. Documents up to 8,000 words are covered, thirty of them each month, and no account is needed.\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it.",
+      "id": "ai-proofreader",
       "items": [
         {
           "body": "Your pasted text only. Nothing is uploaded, no analytics payload is sent, and no server sees a single sentence during the local check.",
@@ -38,52 +33,15 @@
           "title": "What you decide"
         }
       ],
-      "title": "What this AI proofreader does"
+      "title": "AI proofreader: the direct answer"
     },
     {
-      "body": "Use the essay proofreader on a draft you have already written. It checks the language and presentation; it does not write the essay, judge your argument or check your sources.",
-      "id": "essay-steps",
-      "items": [
-        {
-          "body": "Paste your essay or academic paper into the editor. You can check up to 8,000 words at once, and the text remains in this browser tab.",
-          "title": "1. Add your draft"
-        },
-        {
-          "body": "Run the check to find repeated words, common spelling errors, punctuation and spacing slips, and sentences that may be hard to read.",
-          "title": "2. Review the findings"
-        },
-        {
-          "body": "Read each suggestion with its reason. Accept the changes that preserve your meaning and reject the rest; nothing is applied without your choice.",
-          "title": "3. Accept or reject"
-        },
-        {
-          "body": "Copy the reviewed text back into your document. Do your own final read for argument, evidence, referencing style and any requirements from your school or journal.",
-          "title": "4. Finish in your editor"
-        }
-      ],
-      "title": "How to proofread an essay"
+      "body": "The editor below is the whole tool, and it works the moment the page loads: no setup, no account, no upload. Paste your paragraph or your whole draft, run the check, and review each suggested change side by side before you take it. The sections that follow explain what the check reads, what it protects and where it honestly stops. The editor itself stays right here at the top of the page.",
+      "id": "tool",
+      "title": "The editor stays on your first screen"
     },
     {
-      "body": "This example uses the same local rules as the editor. It shows the limited, reviewable changes the free essay proofreader can make—not a rewrite of your work.",
-      "id": "essay-example",
-      "items": [
-        {
-          "body": "“The data was was processed , and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”",
-          "title": "Before"
-        },
-        {
-          "body": "“The data was processed, and I definitely need to receive the final figures. Following Silva et al. (2019), the p < 0.05 result and the number 3.14 stay exactly as written through every later revision.”",
-          "title": "After accepting the suggestions"
-        },
-        {
-          "body": "The repeated “was” is reduced to one, “definately” becomes “definitely”, “recieve” becomes “receive”, and the space before the comma is removed. The citation, statistic and number stay unchanged.",
-          "title": "Exactly what changed"
-        }
-      ],
-      "title": "Essay proofreading example: before and after"
-    },
-    {
-      "body": "These are the kinds of changes the local check marks in a typical manuscript paragraph. Each one is shown to you with its reason before anything is applied.",
+      "body": "A paper proofreader can only be trusted if you can see what it looks for. These are the kinds of changes the local check marks in a typical academic manuscript paragraph. Each one is shown to you with its reason before anything is applied.",
       "id": "examples",
       "items": [
         {
@@ -101,45 +59,140 @@
         {
           "body": "A sentence that carries six clauses is not wrong, but reviewers stumble on it. The check points out where it runs long so you can split it if you agree.",
           "title": "Readability"
-        },
-        {
-          "body": "\"(Silva et al., 2019)\", \"p < 0.05\" and \"n = 42\" pass through unchanged. Citation strings and numbers are protected, never edited.",
-          "title": "What it does not touch"
         }
       ],
-      "title": "What the check catches"
+      "title": "What paper proofreading checks"
     },
     {
-      "body": "A proofreader you cannot trust near your results section is worse than none. These rules say what stays untouched, what runs where, and what the free mode will not attempt.",
-      "id": "protection-and-limits",
+      "body": "This example uses the same local rules as the editor. It shows the limited, reviewable changes the free academic proofreader can make—not a rewrite of your work.",
+      "id": "essay-example",
       "items": [
         {
-          "body": "Reference strings, statistics, units and equations are protected ranges: the check reads around them and never edits inside them, so a protected value cannot come back changed.",
-          "title": "Citations, numbers, equations"
+          "body": "“The data was was processed , and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”",
+          "title": "Before"
         },
         {
-          "body": "Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Once a term is taught, no later run flags it again.",
-          "title": "Technical terms"
+          "body": "“The data was processed, and I definitely need to receive the final figures. Following Silva et al. (2019), the p < 0.05 result and the number 3.14 stay exactly as written through every later revision.”",
+          "title": "After accepting the suggestions"
         },
         {
-          "body": "Built-in rules and your personal dictionary help flag common mistakes. No language model runs on your device or in the cloud.",
-          "title": "How the free check works"
-        },
-        {
-          "body": "If a check fails, your text stays in the editor. The tool never sends it to a cloud service for a second try.",
-          "title": "No automatic uploads"
-        },
-        {
-          "body": "Rules catch common errors in spelling, punctuation and spacing. Review each suggestion in context. The checker cannot judge your argument or rewrite a passage.",
-          "title": "What rules cannot do"
+          "body": "The repeated “was” is reduced to one, “definately” becomes “definitely”, “recieve” becomes “receive”, and the space before the comma is removed. The citation, statistic and number stay unchanged.",
+          "title": "Exactly what changed"
         }
       ],
-      "title": "Protection and honest limits"
+      "title": "Original academic paragraph: before and after"
     },
     {
-      "body": "Scroll back to the editor, paste your paragraph, and take or leave each change as you read it.",
+      "body": "Every flagged span becomes one card in the results: your original sentence, the proposed fix, and the reason the rule fired. You accept it, reject it, or leave it pending. **A rejected or pending suggestion always keeps your original sentence exactly as written**, on screen and in the text you copy or download. If the check flags a field term or a name, teach it to your dictionary instead of arguing with the suggestion.",
+      "id": "suggestions-reasons",
+      "items": [
+        {
+          "body": "The fix is applied to the working copy, and the diff shows the old and the new wording side by side.",
+          "title": "Accept"
+        },
+        {
+          "body": "The suggestion is dropped and your sentence keeps its original wording everywhere, including the exported clean text.",
+          "title": "Reject"
+        },
+        {
+          "body": "Pending suggestions stay visible until you decide; the clean copy keeps your original wording for anything undecided.",
+          "title": "Leave it pending"
+        },
+        {
+          "body": "A surname or a method name flagged once can be added to your local dictionary, and no later run flags it again.",
+          "title": "Add to dictionary"
+        }
+      ],
+      "title": "Suggestion by suggestion, with reasons and protections"
+    },
+    {
+      "body": "The check is a set of language rules plus your personal spelling dictionary, running in this browser tab. Your text is never uploaded, no analytics payload carries your sentences, and if a check fails the draft simply stays in the editor—there is no cloud second try. Free use needs no account, and closing the tab clears the draft.",
+      "id": "local-processing",
+      "title": "Local processing and manuscript privacy"
+    },
+    {
+      "body": "Citation strings, statistics, units and equations are protected ranges: the check reads around them and never edits inside them, so \"(Silva et al., 2019)\", \"p < 0.05\" and \"n = 42\" come back exactly as written. Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Citation style itself remains your job: the check cannot verify a reference against your bibliography, so keep your style guide at hand—[Purdue OWL's free citation guides](https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_style_introduction.html) are a solid reference.",
+      "id": "protected-elements",
+      "title": "How citations, numbers and terms are protected",
+      "image": {
+        "src": "/images/protected-proof-brackets.png",
+        "alt": "A sentence from an academic paragraph with the citation (Silva et al., 2019) and the statistics p < 0.05 and n = 42 bracketed as protected ranges, beside one spelling suggestion awaiting acceptance.",
+        "caption": "Protected ranges are read but never edited; suggested fixes wait for your accept or reject."
+      }
+    },
+    {
+      "body": "The check is deliberately narrow, and it says so. Rules catch common errors in spelling, punctuation, spacing and sentence length, and review each one in context. Where a task needs judgement, argument or outside knowledge, the honest answer is that the tool stops.",
+      "id": "can-and-cannot",
+      "title": "What it can and cannot check",
+      "table": {
+        "caption": "What the check can and cannot do",
+        "columns": ["The check can", "The check cannot"],
+        "rows": [
+          {
+            "cells": ["Flag spelling errors and repeated words, and explain why each one fired", "Judge the strength of your argument or your evidence"]
+          },
+          {
+            "cells": ["Mark punctuation slips, double spaces and overlong sentences for your review", "Rewrite a passage in better academic style for you"]
+          },
+          {
+            "cells": ["Protect citations, statistics and equations from any edit", "Verify that a citation exists or matches your reference list"]
+          },
+          {
+            "cells": ["Run entirely in your browser with nothing uploaded", "Replace a human read-through or your supervisor's feedback"]
+          }
+        ]
+      }
+    },
+    {
+      "body": "A deep rewriting tool has its place, but not at the proofreading stage. This essay proofreader is deliberately small: it finds surface errors and hands every decision back to you, so the voice in the paper stays yours. If a paragraph needs restructuring, no honest proofreader will do it—that work stays with you and your supervisor.",
+      "id": "vs-rewriting",
+      "title": "How this differs from deep rewriting tools",
+      "table": {
+        "caption": "Proofreading versus deep rewriting",
+        "columns": ["This AI proofreader", "A deep rewriting tool"],
+        "rows": [
+          {
+            "cells": ["Suggests the smallest fix that resolves the flagged error", "Regenerates whole sentences in its own voice"]
+          },
+          {
+            "cells": ["Shows a reason and waits for your accept or reject", "Returns rewritten text you must diff by hand"]
+          },
+          {
+            "cells": ["Rejected and pending suggestions keep your original wording", "May paraphrase meaning you never agreed to change"]
+          },
+          {
+            "cells": ["Protected ranges: citations and numbers are never edited", "May normalise or drop technical notation"]
+          }
+        ]
+      }
+    },
+    {
+      "body": "Use the essay proofreader on a draft you have already written. It checks the language and presentation; it does not write the essay, judge your argument or check your sources.",
+      "id": "essay-steps",
+      "items": [
+        {
+          "body": "Paste your essay or academic paper into the editor, or open a .txt file. The text remains in this browser tab from start to finish.",
+          "title": "1. Add your draft"
+        },
+        {
+          "body": "Run the check to find repeated words, common spelling errors, punctuation and spacing slips, and sentences that may be hard to read.",
+          "title": "2. Review the findings"
+        },
+        {
+          "body": "Read each suggestion with its reason. Accept the changes that preserve your meaning and reject the rest; nothing is applied without your choice.",
+          "title": "3. Accept or reject"
+        },
+        {
+          "body": "Copy the reviewed text back into your document. Do your own final read for argument, evidence, referencing style and any requirements from your school or journal.",
+          "title": "4. Finish in your editor"
+        }
+      ],
+      "title": "Steps to proofread a paper for free"
+    },
+    {
+      "body": "Scroll back to the editor at the top, paste your paragraph or your whole draft, and take or leave each change as you read it.",
       "id": "start",
-      "title": "Start proofreading"
+      "title": "Back to the tool to finish your check"
     }
   ],
   "faq": [
@@ -148,7 +201,7 @@
       "question": "Where does my text go when I run a check?"
     },
     {
-      "answer": "Yes. Paste an essay of up to 8,000 words into the editor and run the local check. It flags common spelling and punctuation mistakes, repeated words, spacing problems and long sentences. You review every suggestion before copying the final text. The free allowance covers thirty documents each month.",
+      "answer": "Yes. Paste your draft into the editor and run the local check. It flags common spelling and punctuation mistakes, repeated words, spacing problems and long sentences, and you review every suggestion before copying the final text. The word limit and monthly allowance are stated in the direct answer above.",
       "question": "Can I use this as an essay proofreader?"
     },
     {
@@ -156,7 +209,7 @@
       "question": "Can it fix awkward academic phrasing, not just typos?"
     },
     {
-      "answer": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes your supervisor or journal can read. The free mode gives you the on-page diff and a clean copy instead.",
+      "answer": "Copy the reviewed text from the editor back into your document and turn on your word processor's own tracked changes before you share it. Your supervisor then sees your accepted wording with your edits marked. On this page the free check shows the diff itself and gives you a clean copy to paste.",
       "question": "How do I get Word tracked changes for my supervisor?"
     },
     {
@@ -228,6 +281,14 @@
           },
           {
             "@type": "Question",
+            "name": "Can I use this as an essay proofreader?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste your draft into the editor and run the local check. It flags common spelling and punctuation mistakes, repeated words, spacing problems and long sentences, and you review every suggestion before copying the final text."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Can it fix awkward academic phrasing, not just typos?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -239,7 +300,7 @@
             "name": "How do I get Word tracked changes for my supervisor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes. The free mode gives you the on-page diff and a clean copy instead."
+              "text": "Copy the reviewed text from the editor back into your document and turn on your word processor's own tracked changes before you share it. On this page the free check shows the diff itself and gives you a clean copy to paste."
             }
           },
           {
@@ -255,7 +316,7 @@
             "name": "What does it not do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only."
+              "text": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only, and it tells you why it flags each change."
             }
           }
         ]
