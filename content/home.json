@@ -68,11 +68,11 @@
       "id": "essay-example",
       "items": [
         {
-          "body": "“The data was was processed , and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.”",
+          "body": "“The data was was processed , and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”",
           "title": "Before"
         },
         {
-          "body": "“The data was processed, and I definitely need to receive the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.”",
+          "body": "“The data was processed, and I definitely need to receive the final figures. Following Silva et al. (2019), the p < 0.05 result and the number 3.14 stay exactly as written through every later revision.”",
           "title": "After accepting the suggestions"
         },
         {
@@ -152,7 +152,7 @@
       "question": "Can I use this as an essay proofreader?"
     },
     {
-      "answer": "The free check flags common spelling and punctuation mistakes, repeated words and long sentences. You decide how to rephrase them.",
+      "answer": "It marks the sentences that run long or read awkwardly and leaves the rephrasing to you. Every suggestion comes with a reason, and nothing is applied without your choice.",
       "question": "Can it fix awkward academic phrasing, not just typos?"
     },
     {
@@ -231,7 +231,7 @@
             "name": "Can it fix awkward academic phrasing, not just typos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free check flags common spelling and punctuation mistakes, repeated words and long sentences. You decide how to rephrase them."
+              "text": "It marks the sentences that run long or read awkwardly and leaves the rephrasing to you. Every suggestion comes with a reason, and nothing is applied without your choice."
             }
           },
           {

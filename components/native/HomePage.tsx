@@ -70,6 +70,7 @@ export default async function HomePage() {
         <section className="ap-hero ss-lines" aria-labelledby="home-title">
           <div className="ap-hero-inner ss-container">
             <h1 id="home-title">{content.h1.startsWith("AI Proofreader for ") ? <>AI Proofreader{" "}<span>{content.h1.slice("AI Proofreader ".length)}</span></> : content.h1}</h1>
+            <p className="ap-updated">Last updated <time dateTime="2026-12-14">14 December 2026</time></p>
             <div id="proofreader" className="ap-tool-anchor"><ProofreaderTool strings={ui} /></div>
           </div>
         </section>

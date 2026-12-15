@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { SiteEvents } from "../SiteEvents";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
@@ -11,7 +12,10 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
   const nav = config.nav ?? [];
   const links = nav.map(item => <a key={item.href} href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>);
   return (
-    <header className="ss-header ap-header">
+    <>
+      <a className="ss-skip ap-skip" href="#main">Skip to main content</a>
+      <SiteEvents />
+      <header className="ss-header ap-header">
       <div className="ss-container ap-header-row">
         <a className="ap-brand" href="/" aria-label="AI Proofreader home">
           <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width="34" height="34" />
@@ -24,6 +28,7 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
         </details>
       </div>
     </header>
+    </>
   );
 }
 
