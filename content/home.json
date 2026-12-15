@@ -1,8 +1,8 @@
 {
-  "title": "AI Proofreader for Academic Writing — Free, In Your Browser",
-  "description": "A free AI proofreader for academic writing that runs in your browser. Fix spelling, punctuation and repeated words, and protect citations, numbers and technical terms.",
-  "h1": "AI Proofreader",
-  "heroText": "Proofread an academic paper without sending it anywhere. This free AI proofreader checks spelling, punctuation, repeated words and readability on your own device: no account, no sign-up, and no text leaves your browser. Every suggestion comes with a reason and an accept or reject choice, so your paper stays yours. Citations, numbers, equations and technical terms are protected and left untouched. Paste your text below, or try a sample first to see how the check reads a paragraph.",
+  "title": "AI Proofreader for Essays & Academic Papers — Free in Your Browser",
+  "description": "Proofread essays and academic papers free in your browser. Fix spelling, punctuation, repeated words and readability while protecting citations and numbers.",
+  "h1": "AI Proofreader for Essays & Academic Papers",
+  "heroText": "Proofread an essay or academic paper without sending it anywhere. This free AI proofreader checks spelling, punctuation, repeated words and readability on your own device: no account, no sign-up, and no text leaves your browser. Every suggestion comes with a reason and an accept or reject choice, so your paper stays yours. Citations, numbers, equations and technical terms are protected and left untouched. Paste your text below, or try a sample first to see how the check reads a paragraph.",
   "ctas": [
     {
       "label": "Proofread my paper",
@@ -17,109 +17,155 @@
   ],
   "sections": [
     {
+      "body": "The editor below is the whole tool, and it works the moment the page loads. Paste your paragraph or your whole draft, run the check, and review each suggested change side by side before you take it.",
       "id": "tool",
-      "title": "The editor",
-      "body": "The editor below is the whole tool, and it works the moment the page loads. Paste your paragraph or your whole draft, run the check, and review each suggested change side by side before you take it."
+      "title": "The editor"
     },
     {
-      "id": "answer",
-      "title": "What this AI proofreader does",
       "body": "It is built for authors who write academic English as an additional language and would rather not upload an unpublished manuscript to do a language check. The academic proofreading runs as rules and a local spelling dictionary inside your browser, and the free allowance covers documents up to 8,000 words, thirty of them each month.",
+      "id": "answer",
       "items": [
         {
-          "title": "What it reads",
-          "body": "Your pasted text only. Nothing is uploaded, no analytics payload is sent, and no server sees a single sentence during the local check."
+          "body": "Your pasted text only. Nothing is uploaded, no analytics payload is sent, and no server sees a single sentence during the local check.",
+          "title": "What it reads"
         },
         {
-          "title": "What it returns",
-          "body": "A list of suggested changes, each with the original wording, the fix and the reason, plus a readability note on sentences that run long."
+          "body": "A list of suggested changes, each with the original wording, the fix and the reason, plus a readability note on sentences that run long.",
+          "title": "What it returns"
         },
         {
-          "title": "What you decide",
-          "body": "Everything. You accept or reject each change one by one, so a suggestion that misses your meaning never reaches the paper."
+          "body": "Everything. You accept or reject each change one by one, so a suggestion that misses your meaning never reaches the paper.",
+          "title": "What you decide"
         }
-      ]
+      ],
+      "title": "What this AI proofreader does"
     },
     {
-      "id": "examples",
-      "title": "What the check catches",
+      "body": "Use the essay proofreader on a draft you have already written. It checks the language and presentation; it does not write the essay, judge your argument or check your sources.",
+      "id": "essay-steps",
+      "items": [
+        {
+          "body": "Paste your essay or academic paper into the editor. You can check up to 8,000 words at once, and the text remains in this browser tab.",
+          "title": "1. Add your draft"
+        },
+        {
+          "body": "Run the check to find repeated words, common spelling errors, punctuation and spacing slips, and sentences that may be hard to read.",
+          "title": "2. Review the findings"
+        },
+        {
+          "body": "Read each suggestion with its reason. Accept the changes that preserve your meaning and reject the rest; nothing is applied without your choice.",
+          "title": "3. Accept or reject"
+        },
+        {
+          "body": "Copy the reviewed text back into your document. Do your own final read for argument, evidence, referencing style and any requirements from your school or journal.",
+          "title": "4. Finish in your editor"
+        }
+      ],
+      "title": "How to proofread an essay"
+    },
+    {
+      "body": "This example uses the same local rules as the editor. It shows the limited, reviewable changes the free essay proofreader can make—not a rewrite of your work.",
+      "id": "essay-example",
+      "items": [
+        {
+          "body": "“The data was was processed , and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.”",
+          "title": "Before"
+        },
+        {
+          "body": "“The data was processed, and I definitely need to receive the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.”",
+          "title": "After accepting the suggestions"
+        },
+        {
+          "body": "The repeated “was” is reduced to one, “definately” becomes “definitely”, “recieve” becomes “receive”, and the space before the comma is removed. The citation, statistic and number stay unchanged.",
+          "title": "Exactly what changed"
+        }
+      ],
+      "title": "Essay proofreading example: before and after"
+    },
+    {
       "body": "These are the kinds of changes the local check marks in a typical manuscript paragraph. Each one is shown to you with its reason before anything is applied.",
+      "id": "examples",
       "items": [
         {
-          "title": "Repeated words",
-          "body": "A doubling like \"that that\" or \"the the\" survives a tired read-through. The check marks the duplicate and suggests dropping one."
+          "body": "A doubling like \"that that\" or \"the the\" survives a tired read-through. The check marks the duplicate and suggests dropping one.",
+          "title": "Repeated words"
         },
         {
-          "title": "Words your field uses",
-          "body": "A method name or an author surname that is not in any dictionary gets flagged once. Add it to your local spelling dictionary and it stays accepted on every later run."
+          "body": "A method name or an author surname that is not in any dictionary gets flagged once. Add it to your local spelling dictionary and it stays accepted on every later run.",
+          "title": "Words your field uses"
         },
         {
-          "title": "Punctuation slips",
-          "body": "Missing commas around an inserting clause, a double space, or a full stop outside a quotation are marked with the corrected form."
+          "body": "Missing commas around an inserting clause, a double space, or a full stop outside a quotation are marked with the corrected form.",
+          "title": "Punctuation slips"
         },
         {
-          "title": "Readability",
-          "body": "A sentence that carries six clauses is not wrong, but reviewers stumble on it. The check points out where it runs long so you can split it if you agree."
+          "body": "A sentence that carries six clauses is not wrong, but reviewers stumble on it. The check points out where it runs long so you can split it if you agree.",
+          "title": "Readability"
         },
         {
-          "title": "What it does not touch",
-          "body": "\"(Silva et al., 2019)\", \"p < 0.05\" and \"n = 42\" pass through unchanged. Citation strings and numbers are protected, never edited."
+          "body": "\"(Silva et al., 2019)\", \"p < 0.05\" and \"n = 42\" pass through unchanged. Citation strings and numbers are protected, never edited.",
+          "title": "What it does not touch"
         }
-      ]
+      ],
+      "title": "What the check catches"
     },
     {
-      "id": "protection-and-limits",
-      "title": "Protection and honest limits",
       "body": "A proofreader you cannot trust near your results section is worse than none. These rules say what stays untouched, what runs where, and what the free mode will not attempt.",
+      "id": "protection-and-limits",
       "items": [
         {
-          "title": "Citations, numbers, equations",
-          "body": "Reference strings, statistics, units and equations are protected ranges: the check reads around them and never edits inside them, so a protected value cannot come back changed."
+          "body": "Reference strings, statistics, units and equations are protected ranges: the check reads around them and never edits inside them, so a protected value cannot come back changed.",
+          "title": "Citations, numbers, equations"
         },
         {
-          "title": "Technical terms",
-          "body": "Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Once a term is taught, no later run flags it again."
+          "body": "Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Once a term is taught, no later run flags it again.",
+          "title": "Technical terms"
         },
         {
-          "title": "How the free check works",
-          "body": "Built-in rules and your personal dictionary help flag common mistakes. No language model runs on your device or in the cloud."
+          "body": "Built-in rules and your personal dictionary help flag common mistakes. No language model runs on your device or in the cloud.",
+          "title": "How the free check works"
         },
         {
-          "title": "No automatic uploads",
-          "body": "If a check fails, your text stays in the editor. The tool never sends it to a cloud service for a second try."
+          "body": "If a check fails, your text stays in the editor. The tool never sends it to a cloud service for a second try.",
+          "title": "No automatic uploads"
         },
         {
-          "title": "What rules cannot do",
-          "body": "Rules catch common errors in spelling, punctuation and spacing. Review each suggestion in context. The checker cannot judge your argument or rewrite a passage."
+          "body": "Rules catch common errors in spelling, punctuation and spacing. Review each suggestion in context. The checker cannot judge your argument or rewrite a passage.",
+          "title": "What rules cannot do"
         }
-      ]
+      ],
+      "title": "Protection and honest limits"
     },
     {
+      "body": "Scroll back to the editor, paste your paragraph, and take or leave each change as you read it.",
       "id": "start",
-      "title": "Start proofreading",
-      "body": "Scroll back to the editor, paste your paragraph, and take or leave each change as you read it."
+      "title": "Start proofreading"
     }
   ],
   "faq": [
     {
-      "question": "Where does my text go when I run a check?",
-      "answer": "Your text stays in this browser. You can run the free check without an account. Even if a check fails, your document is never uploaded."
+      "answer": "Your text stays in this browser. You can run the free check without an account. Even if a check fails, your document is never uploaded.",
+      "question": "Where does my text go when I run a check?"
     },
     {
-      "question": "Can it fix awkward academic phrasing, not just typos?",
-      "answer": "The free check flags common spelling and punctuation mistakes, repeated words and long sentences. You decide how to rephrase them."
+      "answer": "Yes. Paste an essay of up to 8,000 words into the editor and run the local check. It flags common spelling and punctuation mistakes, repeated words, spacing problems and long sentences. You review every suggestion before copying the final text. The free allowance covers thirty documents each month.",
+      "question": "Can I use this as an essay proofreader?"
     },
     {
-      "question": "How do I get Word tracked changes for my supervisor?",
-      "answer": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes your supervisor or journal can read. The free mode gives you the on-page diff and a clean copy instead."
+      "answer": "The free check flags common spelling and punctuation mistakes, repeated words and long sentences. You decide how to rephrase them.",
+      "question": "Can it fix awkward academic phrasing, not just typos?"
     },
     {
-      "question": "Does the free proofreader use an AI model?",
-      "answer": "No. It checks your text against rules in your browser. It does not download a language model or call a cloud service."
+      "answer": "Pro and the Thesis Pass export your reviewed document as a Word file with tracked changes your supervisor or journal can read. The free mode gives you the on-page diff and a clean copy instead.",
+      "question": "How do I get Word tracked changes for my supervisor?"
     },
     {
-      "question": "What does it not do?",
-      "answer": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only, and it tells you why it flags each change. If a suggestion looks wrong, you can [report it to us](/contact/) and read [who runs this site](/about/)."
+      "answer": "No. It checks your text against rules in your browser. It does not download a language model or call a cloud service.",
+      "question": "Does the free proofreader use an AI model?"
+    },
+    {
+      "answer": "It does not judge your content, check facts, generate citations, or compare your text against other sources. It is a language check only, and it tells you why it flags each change. If a suggestion looks wrong, you can [report it to us](/contact/) and read [who runs this site](/about/).",
+      "question": "What does it not do?"
     }
   ],
   "schema": {

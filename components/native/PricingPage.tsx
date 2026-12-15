@@ -22,18 +22,17 @@ export default async function PricingPage() {
     <SiteHeader config={siteConfig} currentPath="/pricing/" />
     <main id="main" className="ap-page ap-pricing-page">
       <header className="ss-container ap-page-head ap-pricing-head">
-        <h1>{content.h1}</h1><p className="ap-lede">{renderCopy(content.heroText)}</p>
+        <h1>{content.h1}</h1><p className="ap-lede">Check your writing free in this browser. Compare cloud editing and Word export below.</p>
       </header>
-      <section id={planSection?.id} className="ss-section ap-pricing-plans" aria-labelledby="plans-heading">
+      <section id={planSection?.id} className="ss-section ap-pricing-plans" aria-label={planSection?.title ?? "Plans"}>
         <div className="ss-container">
-          <h2 id="plans-heading">{planSection?.title}</h2>
-          <p className="ap-section-intro">{planSection?.body}</p>
           {free && pro && annual && thesis ? <Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
-            <PlanCard name={pro.name} price={pro.price} features={pro.features} featured billing="month" terms="Launch offer for new customers.">{unavailable}</PlanCard>
-            <PlanCard name={thesis.name} price={thesis.price} features={thesis.features}>{unavailable}</PlanCard>
-            <PlanCard billing="year" name={annual.name} price={annual.price} features={annual.features} featured terms="Billed $99.50 yearly. Save 17%.">{unavailable}</PlanCard>
+            <PlanCard billing="month" name={pro.name} price={pro.price.split(" ")[0]} period={pro.price.split(" ").slice(1).join(" ")} features={pro.features.map(t => t.replace(/^Launch offer for new customers: .*?\/mo\.\s*/, ""))} featured terms="New customers pay $1 for their first month, then $9.95/mo.">{unavailable}</PlanCard>
+            <PlanCard billing="year" name={annual.name} price={annual.price.split("/")[0]} period="/mo equivalent" features={annual.features.map(t => t.replace(/^Same Pro features,.*?yearly\.\s*/, ""))} featured terms="Billed $99.50 yearly. Save 17%.">{unavailable}</PlanCard>
+            <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{unavailable}</PlanCard>
           </Plans> : null}
+          <p className="ap-section-intro">{planSection?.body}</p>
         </div>
       </section>
       <ContentSections page="pricing" content={{ ...content, sections: content.sections.filter((section) => section.id !== "plans") }} />

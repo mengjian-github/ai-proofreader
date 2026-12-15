@@ -7,6 +7,12 @@ import { ProofreaderTool } from "./ProofreaderTool";
 
 type PageContent = Awaited<ReturnType<typeof loadPageContent>>;
 
+const guidance: Record<string, string> = {
+  "What it reads": "Only the text you paste or open from a .txt file. The local check runs in your browser.",
+  "Words your field uses": "If a spelling suggestion flags a name or term you use, add it to your browser dictionary to ignore that spelling in later checks.",
+  "Punctuation slips": "The checker flags double spaces between words and stray spaces before punctuation."
+};
+
 function answerBody(section: PageContent["sections"][number]) {
   const paragraphs = section.body.split(/\n\s*\n/).filter(Boolean);
   const numbered = section.id === "how-it-works";
@@ -15,8 +21,9 @@ function answerBody(section: PageContent["sections"][number]) {
     <div className="ap-reading">
       {paragraphs.map((paragraph, index) => {
         const step = numbered ? paragraph.match(match) : null;
-        return <p key={index}>{step ? <><strong className="ap-step-title">{step[1]}</strong>{step[2]}</> : paragraph}</p>;
+        return <p key={index}>{step ? <><strong className="ap-step-title">{step[1]}</strong>{step[2]}</> : renderCopy(paragraph.replace(/^The editor below is/, "The editor above is"))}</p>;
       })}
+      {section.items?.length ? <ul className="ap-reading-list">{section.items.map(item => <li key={item.title}><strong>{item.title}</strong><span>{renderCopy(guidance[item.title] ?? item.body)}</span></li>)}</ul> : null}
       {section.id === "local-processing" ? (
         <aside className="ap-privacy-facts" aria-label="Local processing facts">
           <div><strong>8,000</strong><span>words in one free check</span></div>
@@ -36,7 +43,7 @@ export function HomeSections({ content, showTitle = true }: { content: PageConte
         <Section key={section.id} id={section.id} title={showTitle ? section.title : undefined}>
           <div className="ap-section-layout">
             {answerBody(section)}
-            {section.id === "how-it-works" ? <a className="ap-inline-link" href="#proofreader">Open the free proofreader</a> : null}
+            {section.id === "start" || section.id === "how-it-works" ? <a className="ap-inline-link" href="#proofreader">Open the free proofreader</a> : null}
           </div>
         </Section>
       ))}
@@ -62,8 +69,8 @@ export default async function HomePage() {
       <main id="main">
         <section className="ap-hero ss-lines" aria-labelledby="home-title">
           <div className="ap-hero-inner ss-container">
-            <h1 id="home-title">{content.h1}</h1>
-            <div className="ap-tool-anchor"><ProofreaderTool strings={ui} /></div>
+            <h1 id="home-title">{content.h1.startsWith("AI Proofreader for ") ? <>AI Proofreader{" "}<span>{content.h1.slice("AI Proofreader ".length)}</span></> : content.h1}</h1>
+            <div id="proofreader" className="ap-tool-anchor"><ProofreaderTool strings={ui} /></div>
           </div>
         </section>
         <div className="ap-home-sections ss-lines"><HomeSections content={content} /></div>
