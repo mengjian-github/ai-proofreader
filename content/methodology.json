@@ -105,9 +105,101 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "Worked example: scoring one test run (illustrative numbers — not this tool's results)",
+      "body": "The seeded error test is easiest to trust once you have watched someone score it. The run below is a **worked example with illustrative numbers only: it is not this tool's result and not a published score for any tool.** Imagine a proofreader that returned nine suggestions on the seeded paragraph. Matching those nine suggestions against the eight standard answers gives this score sheet:\nRecomputing the totals by hand: hits 4 + 5 + 6 + 7 = 6 of the 8 seeds, so 2 seeds are misses (seeds 3 and 8). Three suggestions matched no seed at all, so they are false positives. That is a recall of 6 / 8 = 75% and a precision of 6 / 9 ≈ 67%. Any two people scoring the same run against the same answers must arrive at these same numbers — that is what makes the method reproducible.",
+      "table": {
+        "caption": "Worked example: nine illustrative suggestions scored against the eight answers",
+        "columns": ["Seed (the standard answers)", "What the example run suggested", "Verdict"],
+        "rows": [
+          { "cells": ["1. \"reserch\" → \"research\"", "Flagged \"reserch\"", "Hit"] },
+          { "cells": ["2. \"submited\" → \"submitted\"", "Flagged \"submited\"", "Hit"] },
+          { "cells": ["3. Comma after \"collected\"", "No suggestion on this comma", "Miss"] },
+          { "cells": ["4. \"wether\" → \"whether\"", "Flagged \"wether\"", "Hit"] },
+          { "cells": ["5. Repeated \"and and\"", "Flagged the duplicate", "Hit"] },
+          { "cells": ["6. \"procedue\" → \"procedure\"", "Flagged \"procedue\"", "Hit"] },
+          { "cells": ["7. Comma after \"promptly\"", "Flagged the missing comma", "Hit"] },
+          { "cells": ["8. \"acccepted\" → \"accepted\"", "No suggestion on this spelling", "Miss"] },
+          { "cells": ["— (no seed)", "Suggested deleting the correct comma after \"March\"", "False positive"] },
+          { "cells": ["— (no seed)", "Suggested \"was adequate\" → \"were adequate\"", "False positive"] },
+          { "cells": ["— (no seed)", "Suggested \"in September\" → \"by September\"", "False positive"] },
+          { "cells": ["Totals", "9 suggestions in total", "Hits 6 · Misses 2 · False positives 3"] }
+        ]
+      }
+    },
+    {
+      "id": "second-material",
+      "title": "A second test passage: a punctuation-dense academic paragraph with answers",
+      "body": "One paragraph is a thin sample, so this proofreading test with answers ships a second passage. It is written to be punctuation-dense — the kind of comma, apostrophe and semicolon traffic a real methods paragraph carries — and it carries exactly eight seed errors, all of them punctuation faults, so the two passages test different layers of the check. Copy it as-is into the same run.",
+      "items": [
+        {
+          "title": "Copy this paragraph",
+          "body": "\"After six weeks of trials the team measured recall, retention and transfer though the authors had planned to report only the first two measures. Because the second cohort, was larger than the first, the results were weighted accordingly before analysis began. The procedure followed the protocol approved on May 3 2024, and each participant gave written consent before the first session. Scores were entered twice checked once and then archived in the projects folder where they remained untouched until the review. The sample was small however the effect was consistent across every cohort.\""
+        },
+        {
+          "title": "1. Comma after the introductory phrase",
+          "body": "Seed type: punctuation — \"After six weeks of trials, the team measured\"."
+        },
+        {
+          "title": "2. Comma before the concessive \"though\"",
+          "body": "Seed type: punctuation — \"and transfer, though the authors had planned\"."
+        },
+        {
+          "title": "3. Stray comma after the subject",
+          "body": "Seed type: punctuation — delete the comma in \"the second cohort, was larger\"."
+        },
+        {
+          "title": "4. Missing comma in the date",
+          "body": "Seed type: punctuation — \"on May 3, 2024, and each participant\"."
+        },
+        {
+          "title": "5. Missing comma in the series",
+          "body": "Seed type: punctuation — \"entered twice, checked once, and then archived\"."
+        },
+        {
+          "title": "6. Missing apostrophe",
+          "body": "Seed type: punctuation — \"the projects folder\" → \"the project's folder\"."
+        },
+        {
+          "title": "7. Comma before the nonrestrictive \"where\"",
+          "body": "Seed type: punctuation — \"in the projects folder, where they remained untouched\"."
+        },
+        {
+          "title": "8. Missing semicolon before \"however\"",
+          "body": "Seed type: punctuation — \"The sample was small; however, the effect was consistent\"."
+        }
+      ]
+    },
+    {
+      "id": "score-sheet",
+      "title": "A printable proofreading score sheet (hits / misses / false positives)",
+      "body": "The proofreading score sheet below is for your own runs, on this tool or any other. Tick one column per suggestion: a suggestion that matches a seed is a hit, a seed that draws no suggestion is a miss, and a suggestion on text that was clean is a false positive. Print the page or copy the table, add rows for any extra suggestions beyond seed 8, and fill in the totals line last.",
+      "table": {
+        "caption": "Score sheet: one row per seed, three tick columns",
+        "columns": ["Seed", "Expected error (from the answers)", "Hit", "Miss", "False positive"],
+        "rows": [
+          { "cells": ["1", "reserch → research", "☐", "☐", "☐"] },
+          { "cells": ["2", "submited → submitted", "☐", "☐", "☐"] },
+          { "cells": ["3", "comma after \"collected\"", "☐", "☐", "☐"] },
+          { "cells": ["4", "wether → whether", "☐", "☐", "☐"] },
+          { "cells": ["5", "repeated \"and and\"", "☐", "☐", "☐"] },
+          { "cells": ["6", "procedue → procedure", "☐", "☐", "☐"] },
+          { "cells": ["7", "comma after \"promptly\"", "☐", "☐", "☐"] },
+          { "cells": ["8", "acccepted → accepted", "☐", "☐", "☐"] },
+          { "cells": ["9+", "extra suggestions on clean text", "☐", "☐", "☐"] },
+          { "cells": ["Totals", "hits ___ · misses ___ · false positives ___", "", "", ""] }
+        ]
+      }
+    },
+    {
       "id": "limits",
       "title": "What this method does not test",
       "body": "Rule checks do not judge grammar in context, argument or style, so the method cannot score those. Citations, numbers, equations and technical terms are skipped by design as protected content, so a seeded error there is out of scope — it is not scored as a miss. The test measures the layer of spelling, punctuation and repeated words, and says nothing about anything above it."
+    },
+    {
+      "id": "faq",
+      "title": "Questions about running the test",
+      "body": "Short answers to what people ask before their first seeded run."
     }
   ],
   "faq": [
