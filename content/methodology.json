@@ -1,0 +1,131 @@
+{
+  "title": "Proofreading Test Methodology: Seeded Errors & Answers",
+  "description": "A reproducible proofreading test: one seeded paragraph, eight errors with standard answers, and clear rules for hits, misses and false positives.",
+  "h1": "Proofreading Test Methodology: Seeded Errors With Answers",
+  "heroText": "Any proofreading test has to answer three questions: what does the tool catch, what does it miss, and what does it flag wrongly? A vendor accuracy number answers none of them — it compresses everything into one figure you cannot recompute. This page gives you a method you can run yourself, on this tool or any other, and the standard answers to score it against.",
+  "ctas": [
+    {
+      "label": "Run the test in the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "title": "The seeded-error method",
+      "body": "The method is a seeded-error comparison: start with a clean paragraph, plant a known list of errors in it, run a proofreading tool, and match every suggestion the tool makes against the planted list. Nothing is left to judgment — a suggestion either corresponds to a seed or it does not. The seeds are limited to what rule-based checks are designed to catch: spelling, punctuation and repeated words. That limit is deliberate, because it keeps the scoring mechanical."
+    },
+    {
+      "id": "paragraph",
+      "title": "The seeded paragraph",
+      "body": "The paragraph below carries exactly eight seed errors — four spellings, three punctuation faults and one repeated word. Copy it as-is.",
+      "items": [
+        {
+          "title": "Copy this paragraph",
+          "body": "\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned wether the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September.\""
+        }
+      ]
+    },
+    {
+      "id": "answers",
+      "title": "The standard answers",
+      "body": "These eight changes are the reference contract for scoring. They say what a correct pass should flag — not what any particular tool scored, so no result is published here. Your own run produces your own numbers.",
+      "items": [
+        {
+          "title": "1. \"reserch\" → \"research\"",
+          "body": "Seed type: spelling."
+        },
+        {
+          "title": "2. \"submited\" → \"submitted\"",
+          "body": "Seed type: spelling."
+        },
+        {
+          "title": "3. Missing comma after \"collected\"",
+          "body": "Seed type: punctuation — \"collected, analyzed and reviewed\"."
+        },
+        {
+          "title": "4. \"wether\" → \"whether\"",
+          "body": "Seed type: spelling."
+        },
+        {
+          "title": "5. Repeated \"and and\"",
+          "body": "Seed type: repeated word — delete one \"and\"."
+        },
+        {
+          "title": "6. \"procedue\" → \"procedure\"",
+          "body": "Seed type: spelling."
+        },
+        {
+          "title": "7. Missing comma after \"promptly\"",
+          "body": "Seed type: punctuation — \"replied promptly, and the paper\"."
+        },
+        {
+          "title": "8. \"acccepted\" → \"accepted\"",
+          "body": "Seed type: spelling."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "How to test a proofreader yourself",
+      "body": "Three steps, the same for any tool.",
+      "items": [
+        {
+          "title": "1. Copy the seeded paragraph",
+          "body": "Copy the paragraph above exactly, including the seeded errors. Do not fix anything as you go."
+        },
+        {
+          "title": "2. Paste it into a proofreader",
+          "body": "For this site, paste it into the in-browser proofreading tool on the homepage — no account needed. The same paragraph works unchanged on any other tool you want to compare."
+        },
+        {
+          "title": "3. Match suggestions against the answers",
+          "body": "Go through every suggestion the tool makes and check it against the eight standard answers. Note each suggestion as a hit, a miss or a false positive, using the definitions below."
+        }
+      ]
+    },
+    {
+      "id": "scoring",
+      "title": "Scoring: hits, misses and false positives",
+      "body": "The scoring criteria are strict so that two people running the test get the same numbers.",
+      "items": [
+        {
+          "title": "Hit",
+          "body": "A suggestion that identifies one of the eight seed errors as the answers describe it."
+        },
+        {
+          "title": "Miss",
+          "body": "A seed error the tool does not flag at all."
+        },
+        {
+          "title": "False positive",
+          "body": "A suggested change on text that was clean in the seeded paragraph."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this method does not test",
+      "body": "Rule checks do not judge grammar in context, argument or style, so the method cannot score those. Citations, numbers, equations and technical terms are skipped by design as protected content, so a seeded error there is out of scope — it is not scored as a miss. The test measures the layer of spelling, punctuation and repeated words, and says nothing about anything above it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many seed errors make a fair proofreading accuracy test?",
+      "answer": "Enough of each seed type to say something about it, and few enough that you score every suggestion by hand. Eight errors across three types — as on this page — is a workable minimum; doubling the paragraph with fresh seeds strengthens the result."
+    },
+    {
+      "question": "Can I use the same paragraph to test other tools?",
+      "answer": "Yes. The paragraph and the answers are tool-neutral. Run it unchanged on any proofreader, score against the same eight answers, and the numbers are comparable."
+    },
+    {
+      "question": "What does it mean if a tool edits protected content?",
+      "answer": "If a tool changes a citation, number, equation or technical term, it is failing the protection layer, not scoring a hit or a miss. Treat it as a reason to distrust the tool on academic text, and record it separately from your hit count."
+    },
+    {
+      "question": "When should a miss matter to an author?",
+      "answer": "When it is the kind of error a reviewer would notice. A miss on a visible surface error in an abstract or a results paragraph costs more than one buried mid-sentence, so weigh misses by where your draft carries them."
+    }
+  ]
+}

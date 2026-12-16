@@ -267,6 +267,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "Proofreading Test Methodology: Seeded Errors & Answers",
+      "description": "A reproducible proofreading test: one seeded paragraph, eight errors with standard answers, and clear rules for hits, misses and false positives.",
+      "index": true,
+      "navLabel": "Methodology",
+      "lastModified": "2026-12-16",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -277,6 +288,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Methodology",
+      "href": "/methodology/"
     }
   ],
   "navGroups": [],
@@ -1242,6 +1257,10 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
         },
         {
           "label": "Contact",

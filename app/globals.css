@@ -524,6 +524,8 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-pricing-plans .ss-plan { text-align:start }
 .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { border:1px solid #b2c6c2; box-shadow:none }
 .ap-section-layout > .ap-inline-link { display:inline-flex; align-items:center; min-height:44px; margin-top:14px; color:#165c56; text-decoration:underline; text-underline-offset:4px; font-weight:650 }
+.ap-inline-links { margin:0 }
+.ap-inline-links a { color:#165c56; text-decoration:underline; text-underline-offset:4px; font-weight:650 }
 .ap-copy-block li p { margin-top:6px }
 .ap-page .ap-contact-form .ss-primary { justify-self:start; width:auto; min-width:min(210px,100%) }
 @media(max-width:400px){.proof-panel .proof-editor-head { gap:4px }.proof-panel .proof-label { font-size:16px }.proof-panel .proof-editor-head .proof-count { font-size:13px }}

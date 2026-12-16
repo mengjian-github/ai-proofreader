@@ -20,6 +20,7 @@ export default async function AboutPage() {
             <h2>Put the local checker to work</h2>
             <p>Paste a paragraph or choose a plain-text file. Nothing is uploaded for the free check.</p>
             <a className="ss-primary" href="/#proofreader">Check your writing</a>
+            <p className="ap-inline-links">Want to test it yourself? See <a href="/methodology/">our seeded-error test method</a> with the answers to score against.</p>
           </div>
         </section>
       </main>
