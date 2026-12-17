@@ -26,7 +26,7 @@ export default async function PricingPage() {
     <main id="main" className="ap-page ap-pricing-page">
       <header className="ss-container ap-page-head ap-pricing-head">
         <h1>{content.h1}</h1><p className="ap-lede">Check your writing free in this browser. Compare cloud editing and Word export below.</p>
-        {updatedAt ? <p className="ap-pricing-updated">Last updated {new Date(`${updatedAt}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</p> : null}
+        {updatedAt ? <p className="ap-pricing-updated">Last updated <time dateTime={updatedAt}>{new Date(`${updatedAt}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p> : null}
       </header>
       <section id={planSection?.id} className="ss-section ap-pricing-plans" aria-label={planSection?.title ?? "Plans"}>
         <div className="ss-container">

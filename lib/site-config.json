@@ -1302,5 +1302,10 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-QRCZ8ZLPTS",
+    "clarity": "zt7b0mdwzg",
+    "gtm": "GTM-54HT6QWD"
   }
 }

@@ -197,7 +197,7 @@
   ],
   "faq": [
     {
-      "answer": "Your text stays in this browser. You can run the free check without an account. Even if a check fails, your document is never uploaded.",
+      "answer": "You can run the free check without an account. Even if a check fails, your document is never uploaded.",
       "question": "Where does my text go when I run a check?"
     },
     {
@@ -276,7 +276,7 @@
             "name": "Where does my text go when I run a check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your text stays in this browser. You can run the free check without an account. Even if a check fails, your document is never uploaded."
+              "text": "You can run the free check without an account. Even if a check fails, your document is never uploaded."
             }
           },
           {

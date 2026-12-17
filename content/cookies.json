@@ -1,8 +1,8 @@
 {
-  "title": "Cookie Policy",
-  "description": "AI Proofreader uses no tracking cookies. Your check preferences are stored locally in your browser, and nothing about your text is collected.",
+  "title": "Cookie Policy — AI Proofreader",
+  "description": "Cookie Policy for AI Proofreader: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Short version: this site sets no advertising or tracking cookies. What it stores is listed below.",
+  "heroText": "This page states the cookie policy for AI Proofreader. Practices change only after this page is updated.",
   "ctas": [
     {
       "label": "Check your paper free",
@@ -38,24 +38,7 @@
   "schema": {
     "@context": "https://schema.org",
     "dateModified": "2026-12-14",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Cookies",
-            "item": "https://site.example/cookies/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy"
   }
 }
