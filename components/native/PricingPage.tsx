@@ -42,7 +42,7 @@ export default async function PricingPage() {
           {free && pro && annual && thesis ? <Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
             <PlanCard billing="month" name={pro.name} price={pro.price.split(" ")[0]} period={pro.price.split(" ").slice(1).join(" ")} features={pro.features.map(t => t.replace(/^Launch offer for new customers: .*?\/mo\.\s*/, ""))} featured terms="New customers pay $1 for their first month, then $9.95/mo.">{checkout("pro", "Get Pro monthly")}</PlanCard>
-            <PlanCard billing="year" name={annual.name} price={annual.price.split("/")[0]} period="/mo equivalent" features={annual.features.map(t => t.replace(/^Same Pro features,.*?yearly\.\s*/, ""))} featured terms="Billed $99.50 yearly. Save 17%.">{checkout("pro-annual", "Get Pro yearly")}</PlanCard>
+            <PlanCard billing="year" name={annual.name} price={annual.price.split("/")[0]} period="/mo equivalent" features={annual.features.map(t => t.replace(/^Same Pro features,.*?yearly\.\s*/, ""))} featured terms="Billed $99.50 yearly. Save $10.95 vs. $110.45 for year one on monthly Pro ($1 + 11 × $9.95).">{checkout("pro-annual", "Get Pro yearly")}</PlanCard>
             <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{checkout("thesis-pass", "Buy Thesis Pass")}</PlanCard>
           </Plans> : null}
           <p className="ap-section-intro">{planSection?.body}</p>

@@ -139,8 +139,8 @@ async function siteEvent(request, env) {
     }
     if (request.headers.get("x-shipsite-probe") === "1" || request.headers.has("x-shipsite-qa-visit") || props.probe || /bot\b|crawler|spider|HeadlessChrome/i.test(request.headers.get("user-agent") || "")) props.probe = 1;
     const id = "evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
-    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(id, name, path, JSON.stringify(props), new Date().toISOString()).run();
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, name, path, JSON.stringify(props), new Date().toISOString(), typeof event.sid === "string" && /^[0-9a-f]{16}$/.test(event.sid) ? event.sid : "").run();
     return json({ accepted: true }, 202);
   } catch {
     return json({ accepted: false }, 400);

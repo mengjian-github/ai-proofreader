@@ -16,7 +16,7 @@ export async function loadContent(key: string, path: `/${string}`): Promise<Page
 function SectionBody({ section }: { section: ContentSection }) {
   const checkedAt = section.lastCheckedAt ?? section.table?.lastCheckedAt;
   return (
-    <div className="ap-copy-block">
+    <div className="ap-copy-block ss-flow">
       {section.body.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
         <p key={index}>{renderCopy(paragraph)}</p>
       ))}

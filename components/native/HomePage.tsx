@@ -71,11 +71,19 @@ export function HomeSections({ content, showTitle = true }: { content: PageConte
   const ui = uiStringsFor(siteConfig.language);
   return (
     <>
-      {content.sections.map(section => (
+      {content.sections.map(section => ["tool", "suggestions-reasons", "local-processing", "protected-elements", "vs-rewriting", "essay-steps", "start"].includes(section.id) ? (
+        <div className="ss-container ap-faq-list" key={section.id}>
+          <details id={section.id}>
+            <summary>{section.title}</summary>
+            {answerBody(section)}
+            {section.id === "start" ? <a className="ap-inline-link" href="#proofreader">Open the free proofreader</a> : null}
+          </details>
+        </div>
+      ) : (
         <Section key={section.id} id={section.id} title={showTitle ? section.title : undefined}>
           <div className="ap-section-layout">
             {answerBody(section)}
-            {section.id === "start" || section.id === "how-it-works" ? <a className="ap-inline-link" href="#proofreader">Open the free proofreader</a> : null}
+            {section.id === "how-it-works" ? <a className="ap-inline-link" href="#proofreader">Open the free proofreader</a> : null}
           </div>
         </Section>
       ))}

@@ -448,7 +448,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-home-sections .ss-section h2,.ap-page .ss-section h2 { font:560 clamp(27px,2.5vw,36px)/1.18 var(--serif); letter-spacing:-.024em; color:var(--ap-ink); margin:0 }
 .ap-home-sections .ap-reading,.ap-copy-block,.ap-copy-block :is(ol,ul) { display:grid; gap:16px; min-width:0; overflow-wrap:anywhere }
 .ap-home-sections :is(.ss-section,.ss-body,.ss-flow) { row-gap:20px }
-.ap-home-sections :is(.ap-reading,.ap-faq-list),.ap-copy-block,.ap-page .ap-lede,.ap-section-intro { max-width:74ch; line-height:1.65 }
+.ap-home-sections :is(.ap-reading,.ap-faq-list), .ap-copy-block, .ap-copy-block > p,.ap-page .ap-lede,.ap-section-intro { max-width:74ch; line-height:1.65 }
 .ap-page .ap-reading-grid,.ap-page .ap-page-head,.ap-page .ap-pricing-plans .ss-container { width:var(--ap-width); max-width:100%; margin-inline:auto; padding-inline:0; display:grid; gap:18px; justify-content:stretch }
 .ap-page .ap-reading-grid { max-width:min(100%,840px) }
 .ap-page-head h1,.ap-page-head .ap-lede,.ap-section-intro { margin:0 }
@@ -613,6 +613,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 /* Primary action: solid, legible and shape-stable in every state. */
 .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { min-width:0; padding:10px 22px; font-size:17px; font-weight:650; color:#ffffff; background:#5b6f72; border:1px solid #5b6f72; box-shadow:none }
 @media(max-width:720px) {
-  .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { justify-self:stretch; width:100%; min-width:0; min-height:52px }
+  .proof-panel:has(.proof-primary[aria-disabled=true]) .proof-file-button { background:#075953; color:white; border-color:#075953; font-weight:650 }
+  .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { justify-self:center; width:auto; min-width:0; min-height:44px; font-size:16px; background:#edf4f1; color:#49615f; border-color:#b6c9c6 }
 }
 
