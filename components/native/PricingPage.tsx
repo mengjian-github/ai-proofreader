@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { PlanCard, Plans } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ContentSections, { loadContent } from "./ContentSections";
+import { RealResultsCount } from "./RealResultsCount";
 
 import { siteConfig } from "@/lib/site-config";
 type PlanItem = { title: string; body: string };
@@ -12,6 +14,7 @@ function parts(item: PlanItem) {
 
 export default async function PricingPage() {
   const content = await loadContent("pricing", "/pricing/");
+  const updatedAt = siteConfig.routes.find(route => route.path === "/pricing/")?.lastModified;
   const ui = uiStringsFor("en");
   const planSection = content.sections.find((section) => section.id === "plans");
   const items = (planSection?.items ?? []) as PlanItem[];
@@ -23,9 +26,18 @@ export default async function PricingPage() {
     <main id="main" className="ap-page ap-pricing-page">
       <header className="ss-container ap-page-head ap-pricing-head">
         <h1>{content.h1}</h1><p className="ap-lede">Check your writing free in this browser. Compare cloud editing and Word export below.</p>
+        {updatedAt ? <p className="ap-pricing-updated">Last updated {new Date(`${updatedAt}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</p> : null}
       </header>
       <section id={planSection?.id} className="ss-section ap-pricing-plans" aria-label={planSection?.title ?? "Plans"}>
         <div className="ss-container">
+          <aside className="ap-pricing-notice ap-offer-trust" aria-label="Real results and offer terms">
+            <RealResultsCount />
+            <div>
+              <h2>Refunds and cancellation</h2>
+              <p>Cancel Pro before renewal to keep access through the paid period without another charge. If you haven’t meaningfully used Pro, request a refund within 14 days of your first payment. Renewals qualify only for service failures. Thesis Pass never renews.</p>
+              <Link href="/refunds/" data-prose-link="">Read the refund and cancellation policy</Link>
+            </div>
+          </aside>
           {free && pro && annual && thesis ? <Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
             <PlanCard billing="month" name={pro.name} price={pro.price.split(" ")[0]} period={pro.price.split(" ").slice(1).join(" ")} features={pro.features.map(t => t.replace(/^Launch offer for new customers: .*?\/mo\.\s*/, ""))} featured terms="New customers pay $1 for their first month, then $9.95/mo.">{unavailable}</PlanCard>

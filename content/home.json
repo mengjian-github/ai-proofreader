@@ -21,7 +21,7 @@
       "id": "ai-proofreader",
       "items": [
         {
-          "body": "Your pasted text only. Nothing is uploaded, no analytics payload is sent, and no server sees a single sentence during the local check.",
+          "body": "Your pasted text only. Your writing stays on this device. Anonymous usage counts never include your sentences.",
           "title": "What it reads"
         },
         {

@@ -127,16 +127,18 @@ async function siteEvent(request, env) {
   try {
     const event = await request.json();
     const name = String(event.name || "").slice(0, 80);
-    const path = String(event.path || "/").slice(0, 240);
-    if (!/^[a-z][a-z0-9_]{1,79}$/.test(name)) return json({ accepted: false }, 400);
+    const path = String(event.path || "/").split(/[?#]/)[0].slice(0, 240);
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json({ accepted: false }, 400);
     const rawProps = event.props && typeof event.props === "object" && !Array.isArray(event.props) ? event.props : {};
     const props = {};
     for (const [key, value] of Object.entries(rawProps).slice(0, 40)) {
       if (["sid", "attempt_id", "checkout_reference", "email"].includes(key)) continue;
       if (["string", "number", "boolean"].includes(typeof value)) props[String(key).slice(0, 60)] = typeof value === "string" ? value.slice(0, 500) : value;
     }
-    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(randomToken(16), name, path, JSON.stringify(props), new Date().toISOString()).run();
+    if (request.headers.get("x-shipsite-probe") === "1" || request.headers.has("x-shipsite-qa-visit") || props.probe || /bot\b|crawler|spider|HeadlessChrome/i.test(request.headers.get("user-agent") || "")) props.probe = 1;
+    const id = "evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, name, path, JSON.stringify(props), new Date().toISOString()).run();
     return json({ accepted: true }, 202);
   } catch {
     return json({ accepted: false }, 400);
@@ -150,6 +152,19 @@ export async function handleApiRequest(request, env) {
   const method = request.method;
 
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
+  if (path === "/api/_site/stats" && method === "GET") {
+    const now = Date.now();
+    try {
+      const row = await env.DB.prepare(`SELECT COUNT(*) AS total FROM shipsite_events
+        WHERE name = 'task_complete' AND path = '/' AND occurred_at > ? AND occurred_at <= ?
+        AND COALESCE(json_extract(props, '$.probe'), 0) = 0
+        AND COALESCE(json_extract(props, '$.sample'), 0) = 0`)
+        .bind(new Date(now - 7 * 86400000).toISOString(), new Date(now).toISOString()).first();
+      return json({ resultsLast7Days: row.total, windowDays: 7 });
+    } catch {
+      return json({ error: "stats_unavailable" }, 503);
+    }
+  }
   if (path === "/api/_site/events" && method === "POST") return siteEvent(request, env);
   if (path === "/api/auth/config" && method === "GET") return json({ signInAvailable: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB), provider: "google" });
   if (path === "/api/auth/google/start" && method === "GET") return googleStart(request, env);

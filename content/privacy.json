@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "No accounts needed for the free check",
-          "body": "The free check needs no sign-in and keeps no count. Everything it reads stays in your browser tab and disappears when you close it."
+          "body": "The free check needs no sign-in. We count page visits and completed checks without a visitor ID. These events record the page, action and time, never your draft. Your text stays in this browser tab."
         },
         {
           "title": "Protected content",

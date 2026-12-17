@@ -26,7 +26,7 @@
     {
       "id": "no-tracking",
       "title": "No tracking",
-      "body": "There are no analytics scripts on the tool, no advertising cookies, and no cross-site identifiers. Paid checkout runs on Stripe's own pages, which have their own cookie notice."
+      "body": "We count page visits and completed checks without advertising cookies, visitor identifiers or the text you check. Paid checkout runs on Stripe's own pages, which have their own cookie notice."
     },
     {
       "id": "questions-cookies",

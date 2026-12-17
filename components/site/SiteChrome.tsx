@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
-import { SiteEvents } from "../SiteEvents";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
@@ -14,7 +13,6 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
   return (
     <>
       <a className="ss-skip ap-skip" href="#main">Skip to main content</a>
-      <SiteEvents />
       <header className="ss-header ap-header">
       <div className="ss-container ap-header-row">
         <a className="ap-brand" href="/" aria-label="AI Proofreader home">

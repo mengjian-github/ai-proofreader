@@ -11,6 +11,8 @@ import {
 } from "@/lib/proofreader";
 import type { UiStrings } from "@/lib/ui-strings";
 
+const SAMPLE_TEXT = "The samples was was  processed , but I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.";
+
 type Phase = "idle" | "ready" | "working" | "result" | "error";
 type Decision = "pending" | "accepted" | "rejected";
 type Filter = "all" | "spelling" | "grammar" | "style";
@@ -89,7 +91,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   }
 
   function chooseSample() {
-    editText("The samples was was  processed , but I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged during every later revision.");
+    editText(SAMPLE_TEXT);
     inputRef.current?.focus();
   }
 
@@ -197,7 +199,8 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
       className="proof-tool"
       data-capability="local-academic-proofreader"
       data-operation="tool-spec"
-      data-state={phase}
+      data-state={phase === "ready" ? "idle" : phase}
+      data-shipsite-sample={text.trim() === SAMPLE_TEXT ? "" : undefined}
       data-error={phase === "error" ? "input" : undefined}
       data-task-reason={phase === "error" ? "input" : undefined}
     >
