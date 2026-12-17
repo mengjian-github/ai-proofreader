@@ -51,15 +51,29 @@ export default function ContentSections({ content, page }: { content: PageConten
   ))}</div> : null;
   return (
     <div className={`ap-content-sections ap-${page}-sections ss-lines`}>
-      {content.sections.map(section => (
-        <section className="ss-section" id={section.id} aria-labelledby={`${page}-${section.id}`} key={section.id}>
-          <div className="ss-container ap-reading-grid">
-            <h2 id={`${page}-${section.id}`}>{section.title}</h2>
-            <SectionBody section={section as ContentSection} />
-            {section.id === "faq" ? answers : null}
-          </div>
-        </section>
-      ))}
+      {content.sections.map(section => {
+        const expandable = page === "methodology" && ["worked-example", "second-material", "score-sheet"].includes(section.id);
+        const filePolicy = page === "privacy" && section.id === "your-files";
+        const heading = <h2 id={`${page}-${section.id}`}>{section.title}</h2>;
+        const body = <SectionBody section={section as ContentSection} />;
+        return (
+          <section className="ss-section" id={section.id} aria-labelledby={`${page}-${section.id}`} key={section.id}>
+            <div className="ss-container ap-reading-grid">
+              {expandable ? (
+                <div className="ap-faq-list">
+                  <details>
+                    <summary>{heading}</summary>
+                    {body}
+                  </details>
+                </div>
+              ) : filePolicy ? (
+                <div className="ss-sidebar">{heading}<div>{body}</div></div>
+              ) : <>{heading}{body}</>}
+              {section.id === "faq" ? answers : null}
+            </div>
+          </section>
+        );
+      })}
       {answers && !content.sections.some(section => section.id === "faq") ? <section className="ss-section" id="faq"><div className="ss-container ap-reading-grid"><h2>Frequently asked questions</h2>{answers}</div></section> : null}
     </div>
   );
