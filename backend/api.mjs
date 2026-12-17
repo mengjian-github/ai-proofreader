@@ -1,3 +1,4 @@
+import {billing} from "./billing.mjs";
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
 function json(body, status = 200, extra = {}) {
@@ -38,7 +39,7 @@ async function currentUser(request, env) {
   const token = sessionToken(request);
   if (!token || !env.DB) return null;
   return env.DB.prepare(`SELECT u.id, u.email, u.display_name, s.expires_at,
-      COALESCE((SELECT tier_id FROM subscriptions sub WHERE sub.user_id = u.id AND sub.status IN ('active','trialing') ORDER BY sub.updated_at DESC LIMIT 1), 'free') AS tier
+      COALESCE((SELECT tier_id FROM subscriptions sub WHERE sub.user_id = u.id AND sub.status IN ('active','trialing') AND sub.current_period_end > unixepoch() ORDER BY sub.updated_at DESC LIMIT 1), 'free') AS tier
     FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?`)
     .bind(token, Math.floor(Date.now() / 1000)).first();
 }
@@ -58,7 +59,7 @@ async function googleStart(request, env) {
     state,
     prompt: "select_account",
   }).toString();
-  return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": cookie("ap_oauth_state", state, request, 600), "Cache-Control": "no-store" } });
+  return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": cookie("ap_oauth_state", state + "." + (new URL(request.url).searchParams.get("plan") || "").replace(/[^a-z-]/g, "").slice(0,16), request, 600), "Cache-Control": "no-store" } });
 }
 
 async function googleCallback(request, env) {
@@ -86,9 +87,10 @@ async function googleCallback(request, env) {
     await env.DB.prepare(`INSERT INTO users (id, google_sub, email, display_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)
       ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, display_name = excluded.display_name, updated_at = excluded.updated_at`)
       .bind(userId, profile.sub, profile.email, profile.name || profile.email, now, now).run();
+    const plan = (request.headers.get('Cookie') || '').match(/ap_oauth_state=[a-f0-9]{48}\.(pro-annual|pro|thesis-pass|portal)(?:;|$)/)?.[1];
     const token = randomToken(32);
     await env.DB.prepare("INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)").bind(token, userId, now + 30 * 86400, now).run();
-    return new Response(null, { status: 302, headers: { Location: "/?signed-in=1", "Set-Cookie": cookie("ap_session", token, request, 30 * 86400), "Cache-Control": "no-store" } });
+    return new Response(null, { status: 302, headers: { Location: plan === "portal" ? "/api/pay/portal" : plan ? `/api/pay/checkout?plan=${plan}` : "/?signed-in=1", "Set-Cookie": cookie("ap_session", token, request, 30 * 86400), "Cache-Control": "no-store" } });
   } catch {
     return html("<h1>Sign-in could not be completed</h1><p>Google did not complete this sign-in. Please return and try again. You can keep proofreading without an account.</p>", 502);
   }
@@ -178,15 +180,9 @@ export async function handleApiRequest(request, env) {
     if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
     return json({ ok: true }, 200, { "Set-Cookie": cookie("ap_session", "", request, 0) });
   }
-  if (path === "/api/pay/plan" && method === "GET") {
-    const user = await currentUser(request, env);
-    return json({ current: user?.tier || "free", plans: [], publicSales: false, billingRequired: false });
+  if (path.startsWith('/api/pay/') && method === (path.endsWith('/webhook') ? 'POST' : 'GET')) {
+    return billing(request, env, await currentUser(request, env), json);
   }
-  if (path === "/api/pay/status" && method === "GET") return json({ keysBound: false, mode: "test", project: env.SHIPSITE_PROJECT_ID || "", products: [], publicSales: false });
-  if (path === "/api/pay/checkout" && method === "GET") return unavailable(request, "Paid plans are coming soon", "Checkout is not open. Every local proofreading feature remains free.", 503, "public_sales_disabled");
-  if (path === "/api/pay/return" && method === "GET") return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
-  if (path === "/api/pay/portal" && method === "GET") return unavailable(request, "Billing portal is not open", "There is no paid subscription to manage. The local proofreader is free.", 503, "billing_unavailable");
-  if (path === "/api/pay/webhook" && method === "POST") return json({ received: false, error: "public_sales_disabled" }, 503);
   if (path === "/api/cloud/edit" && method === "POST") return json({ error: "cloud_editing_unavailable", message: "Cloud editing is not connected. Local proofreading remains available." }, 503);
   if (/^\/api\/cloud\/edit\/[A-Za-z0-9_-]+$/.test(path) && method === "GET") return json({ error: "cloud_edit_not_found" }, 404);
   if (path.startsWith("/api/")) return json({ error: "not_found" }, 404);

@@ -19,7 +19,7 @@ export default async function PricingPage() {
   const planSection = content.sections.find((section) => section.id === "plans");
   const items = (planSection?.items ?? []) as PlanItem[];
   const [free, pro, annual, thesis] = items.map(parts);
-  const unavailable = <span className="ap-plan-unavailable">{ui.comingSoon}</span>;
+  const checkout = (tier: string, label: string) => <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}>{label}</a>;
   const freeAction = <a className="ss-secondary" href="/#proofreader">{content.h1 === "AI Proofreader pricing" ? "Proofread free" : ui.runCheck}</a>;
   return <>
     <SiteHeader config={siteConfig} currentPath="/pricing/" />
@@ -40,9 +40,9 @@ export default async function PricingPage() {
           </aside>
           {free && pro && annual && thesis ? <Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
-            <PlanCard billing="month" name={pro.name} price={pro.price.split(" ")[0]} period={pro.price.split(" ").slice(1).join(" ")} features={pro.features.map(t => t.replace(/^Launch offer for new customers: .*?\/mo\.\s*/, ""))} featured terms="New customers pay $1 for their first month, then $9.95/mo.">{unavailable}</PlanCard>
-            <PlanCard billing="year" name={annual.name} price={annual.price.split("/")[0]} period="/mo equivalent" features={annual.features.map(t => t.replace(/^Same Pro features,.*?yearly\.\s*/, ""))} featured terms="Billed $99.50 yearly. Save 17%.">{unavailable}</PlanCard>
-            <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{unavailable}</PlanCard>
+            <PlanCard billing="month" name={pro.name} price={pro.price.split(" ")[0]} period={pro.price.split(" ").slice(1).join(" ")} features={pro.features.map(t => t.replace(/^Launch offer for new customers: .*?\/mo\.\s*/, ""))} featured terms="New customers pay $1 for their first month, then $9.95/mo.">{checkout("pro", "Get Pro monthly")}</PlanCard>
+            <PlanCard billing="year" name={annual.name} price={annual.price.split("/")[0]} period="/mo equivalent" features={annual.features.map(t => t.replace(/^Same Pro features,.*?yearly\.\s*/, ""))} featured terms="Billed $99.50 yearly. Save 17%.">{checkout("pro-annual", "Get Pro yearly")}</PlanCard>
+            <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{checkout("thesis-pass", "Buy Thesis Pass")}</PlanCard>
           </Plans> : null}
           <p className="ap-section-intro">{planSection?.body}</p>
         </div>

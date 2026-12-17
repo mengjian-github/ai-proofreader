@@ -1144,9 +1144,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": true
@@ -1296,13 +1296,6 @@
   ],
   "footerNote": "Independent of Wordvice, Trinka, Paperpal and Writefull. Free checks run on your device; suggestions are candidates, not a guarantee of error-free writing.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-QRCZ8ZLPTS",
     "clarity": "zt7b0mdwzg",

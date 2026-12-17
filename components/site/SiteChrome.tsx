@@ -24,6 +24,7 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
           <summary aria-label="Open navigation"><span aria-hidden="true">☰</span></summary>
           <nav id="site-menu" className="ap-phone-nav" aria-label="Mobile navigation">{links}</nav>
         </details>
+        <a className="ss-secondary" data-shipsite-google-login href="/api/auth/google/start">Sign in with Google</a>
       </div>
     </header>
     </>
