@@ -180,7 +180,10 @@ export async function handleApiRequest(request, env) {
     if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
     return json({ ok: true }, 200, { "Set-Cookie": cookie("ap_session", "", request, 0) });
   }
-  if (path.startsWith('/api/pay/') && method === (path.endsWith('/webhook') ? 'POST' : 'GET')) {
+  if (path === '/api/pay/relay' || path === '/api/pay/webhook') {
+    return method === 'POST' ? billing(request, env, null, json) : json({error:'method_not_allowed'},405);
+  }
+  if (path.startsWith('/api/pay/') && method === 'GET') {
     return billing(request, env, await currentUser(request, env), json);
   }
   if (path === "/api/cloud/edit" && method === "POST") return json({ error: "cloud_editing_unavailable", message: "Cloud editing is not connected. Local proofreading remains available." }, 503);
