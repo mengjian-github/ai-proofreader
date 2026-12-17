@@ -35,6 +35,7 @@ export default async function PricingPage() {
             <div>
               <h2>Refunds and cancellation</h2>
               <p>Cancel Pro before renewal to keep access through the paid period without another charge. If you haven’t meaningfully used Pro, request a refund within 14 days of your first payment. Renewals qualify only for service failures. Thesis Pass never renews.</p>
+              <p><a href="/api/pay/portal" data-shipsite-billing-portal="" data-prose-link="">Manage subscription</a></p>
               <Link href="/refunds/" data-prose-link="">Read the refund and cancellation policy</Link>
             </div>
           </aside>

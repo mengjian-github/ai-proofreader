@@ -41,7 +41,7 @@
     {
       "id": "billing",
       "title": "Billing and charges",
-      "body": "Paid plans are charged through Stripe at the prices shown on the pricing page. Nothing is charged automatically and no card is stored by this site. Cancellation and refunds follow the refunds page."
+      "body": "Paid plans are charged through Stripe at the prices shown on the pricing page. Pro renews monthly or yearly until you cancel. To cancel, sign in and select Manage subscription on the pricing page. The Thesis Pass does not renew. This site does not store your card. Cancellation and refunds follow the refunds page."
     },
     {
       "id": "changes",

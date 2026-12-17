@@ -1,5 +1,7 @@
 import catalog from './catalog.mjs';
 const plans = {free:{chunks:0},pro:{chunks:40,monthlyChunks:40},'pro-annual':{chunks:40,monthlyChunks:40},'thesis-pass':{chunks:60,days:31}};
+const offerEnd = '2027-01-08T23:59:59.000Z';
+const offerActive = () => Date.now() <= Date.parse(offerEnd);
 const now = () => Math.floor(Date.now()/1000);
 async function valid(request,raw,secret){
  const parts=(request.headers.get('stripe-signature')||'').split(',');
@@ -71,7 +73,7 @@ export async function billing(request,env,user,json){
   }
   const row=user&&await db.prepare(`SELECT * FROM subscriptions WHERE user_id=? AND status IN ('active','trialing') AND current_period_end>? ORDER BY updated_at DESC LIMIT 1`).bind(user.id,now()).first();
   if(path==='plan'){
-   const tier=row?.tier_id||'free';return json({current:tier,tier,paid:!!row,limits:plans[tier],plans,publicSales:true,billingRequired:true});
+   const tier=row?.tier_id||'free';return json({offers:[{plan:'pro',ends_at:offerEnd,active:offerActive()}],current:tier,tier,paid:!!row,limits:plans[tier],plans,publicSales:true,billingRequired:true});
   }
   if(!['checkout','portal'].includes(path))return json({error:'not_found'},404);
   const tier=url.searchParams.get('plan');
@@ -90,7 +92,7 @@ export async function billing(request,env,user,json){
    params[`metadata[${k}]`]=v;
    params[`${pass?'payment_intent_data':'subscription_data'}[metadata][${k}]`]=v;
   }
-  if(tier==='pro'&&Date.now()<Date.parse('2027-01-09T00:00:00Z')&&!await db.prepare('SELECT id FROM subscriptions WHERE user_id=? LIMIT 1').bind(user.id).first())params['discounts[0][coupon]']=products.pro.coupon;
+  if(tier==='pro'&&offerActive()&&!await db.prepare('SELECT id FROM subscriptions WHERE user_id=? LIMIT 1').bind(user.id).first())params['discounts[0][coupon]']=products.pro.coupon;
   const checkout=await stripe('checkout/sessions',params,`${project}:${user.id}:${tier}:${Math.floor(now()/1800)}:${!!params['discounts[0][coupon]']}`);
   return redirect(checkout.url);
  }catch{return json({error:'billing_unavailable'},503)}

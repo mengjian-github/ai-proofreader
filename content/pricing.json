@@ -93,7 +93,7 @@
   "faq": [
     {
       "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime from your account. You keep Pro until the end of the period you have paid for, and nothing renews after that. Cancelling does not delete anything you produced."
+      "answer": "Yes. Sign in with the account you used to subscribe and select Manage subscription on the pricing page. You keep Pro until the end of the period you have paid for, and nothing renews after that. Cancelling does not delete anything you produced."
     },
     {
       "question": "What is a cloud editing chunk?",
@@ -177,7 +177,7 @@
             "name": "Can I cancel Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. You keep Pro until the end of the period you have paid for, and nothing renews after that."
+              "text": "Yes. Select Manage subscription on the pricing page. You keep Pro until the end of the period you have paid for, and nothing renews after that."
             }
           },
           {
