@@ -19,11 +19,11 @@
     {
       "id": "paragraph",
       "title": "The seeded paragraph",
-      "body": "The paragraph below carries exactly eight seed errors — four spellings, three punctuation faults and one repeated word. Copy it as-is.",
+      "body": "The paragraph below carries exactly eight seed errors — five spelling errors, two punctuation faults and one repeated word. Copy it as-is.",
       "items": [
         {
           "title": "Copy this paragraph",
-          "body": "\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned wether the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September.\""
+          "body": "\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September\""
         }
       ]
     },
@@ -45,7 +45,7 @@
           "body": "Seed type: punctuation — \"collected, analyzed and reviewed\"."
         },
         {
-          "title": "4. \"wether\" → \"whether\"",
+          "title": "4. \"whehter\" → \"whether\"",
           "body": "Seed type: spelling."
         },
         {
@@ -57,8 +57,8 @@
           "body": "Seed type: spelling."
         },
         {
-          "title": "7. Missing comma after \"promptly\"",
-          "body": "Seed type: punctuation — \"replied promptly, and the paper\"."
+          "title": "7. \"September\" → \"September.\"",
+          "body": "Seed type: punctuation — restore the final period after \"September\"."
         },
         {
           "title": "8. \"acccepted\" → \"accepted\"",
@@ -107,7 +107,7 @@
     {
       "id": "worked-example",
       "title": "Worked example: scoring one test run (illustrative numbers — not this tool's results)",
-      "body": "The seeded error test is easiest to trust once you have watched someone score it. The run below is a **worked example with illustrative numbers only: it is not this tool's result and not a published score for any tool.** Imagine a proofreader that returned nine suggestions on the seeded paragraph. Matching those nine suggestions against the eight standard answers gives this score sheet:\nRecomputing the totals by hand: hits 4 + 5 + 6 + 7 = 6 of the 8 seeds, so 2 seeds are misses (seeds 3 and 8). Three suggestions matched no seed at all, so they are false positives. That is a recall of 6 / 8 = 75% and a precision of 6 / 9 ≈ 67%. Any two people scoring the same run against the same answers must arrive at these same numbers — that is what makes the method reproducible.",
+      "body": "The seeded error test is easiest to trust once you have watched someone score it. The run below is a **worked example with illustrative numbers only: it is not this tool's result and not a published score for any tool.** Imagine a proofreader that returned nine suggestions on the seeded paragraph. Matching those nine suggestions against the eight standard answers gives this score sheet:\n\nRecomputing the totals by hand: seeds 1, 2, 4, 5, 6 and 7 are hits (6 of the 8 seeds), so 2 seeds are misses (seeds 3 and 8). Three suggestions matched no seed at all, so they are false positives. That is a recall of 6 / 8 = 75% and a precision of 6 / 9 ≈ 67%. Any two people scoring the same run against the same answers must arrive at these same numbers — that is what makes the method reproducible.",
       "table": {
         "caption": "Worked example: nine illustrative suggestions scored against the eight answers",
         "columns": ["Seed (the standard answers)", "What the example run suggested", "Verdict"],
@@ -115,10 +115,10 @@
           { "cells": ["1. \"reserch\" → \"research\"", "Flagged \"reserch\"", "Hit"] },
           { "cells": ["2. \"submited\" → \"submitted\"", "Flagged \"submited\"", "Hit"] },
           { "cells": ["3. Comma after \"collected\"", "No suggestion on this comma", "Miss"] },
-          { "cells": ["4. \"wether\" → \"whether\"", "Flagged \"wether\"", "Hit"] },
+          { "cells": ["4. \"whehter\" → \"whether\"", "Flagged \"whehter\"", "Hit"] },
           { "cells": ["5. Repeated \"and and\"", "Flagged the duplicate", "Hit"] },
           { "cells": ["6. \"procedue\" → \"procedure\"", "Flagged \"procedue\"", "Hit"] },
-          { "cells": ["7. Comma after \"promptly\"", "Flagged the missing comma", "Hit"] },
+          { "cells": ["7. Period after \"September\"", "Flagged the missing period", "Hit"] },
           { "cells": ["8. \"acccepted\" → \"accepted\"", "No suggestion on this spelling", "Miss"] },
           { "cells": ["— (no seed)", "Suggested deleting the correct comma after \"March\"", "False positive"] },
           { "cells": ["— (no seed)", "Suggested \"was adequate\" → \"were adequate\"", "False positive"] },
@@ -181,13 +181,13 @@
           { "cells": ["1", "reserch → research", "☐", "☐", "☐"] },
           { "cells": ["2", "submited → submitted", "☐", "☐", "☐"] },
           { "cells": ["3", "comma after \"collected\"", "☐", "☐", "☐"] },
-          { "cells": ["4", "wether → whether", "☐", "☐", "☐"] },
+          { "cells": ["4", "whehter → whether", "☐", "☐", "☐"] },
           { "cells": ["5", "repeated \"and and\"", "☐", "☐", "☐"] },
           { "cells": ["6", "procedue → procedure", "☐", "☐", "☐"] },
-          { "cells": ["7", "comma after \"promptly\"", "☐", "☐", "☐"] },
+          { "cells": ["7", "period after \"September\"", "☐", "☐", "☐"] },
           { "cells": ["8", "acccepted → accepted", "☐", "☐", "☐"] },
           { "cells": ["9+", "extra suggestions on clean text", "☐", "☐", "☐"] },
-          { "cells": ["Totals", "hits ___ · misses ___ · false positives ___", "", "", ""] }
+          { "cells": ["Totals", "**hits** ___ · **misses** ___ · **false positives** ___", "", "", ""] }
         ]
       }
     },
