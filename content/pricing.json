@@ -12,15 +12,15 @@
       "items": [
         {
           "title": "Free — $0",
-          "body": "Full local proofreading: spelling, punctuation, repeated words, readability. Accept or reject every change, citations and numbers protected, no account needed. Documents up to 8,000 words, thirty a month."
+          "body": "Check spelling, punctuation, repetition and readability locally. Accept or reject edits. Citations and numbers are protected. No account needed. Up to 30 documents/month, 8,000 words each."
         },
         {
-          "title": "Pro — $1 for your first month",
-          "body": "Launch offer for new customers: $9.95 struck through, then $9.95/mo. 40 cloud editing chunks a month, Word tracked-changes export, and your text is deleted after each cloud pass."
+          "title": "Pro — $9.95 /month",
+          "body": "40 cloud editing chunks a month, Word tracked-changes export, and your text is deleted after each cloud pass."
         },
         {
           "title": "Pro yearly — $8.29/mo equivalent",
-          "body": "Same Pro features, save $10.95 versus the introductory monthly year ($110.45), billed $99.50 yearly. Includes 40 cloud editing chunks a month and everything Pro includes."
+          "body": "40 cloud editing chunks a month and Word tracked-changes export. Billed yearly, not monthly."
         },
         {
           "title": "Thesis Pass — $14.95 once",
@@ -37,7 +37,7 @@
         "columns": [
           "Feature",
           "Free",
-          "Pro (monthly or yearly)",
+          "Pro",
           "Thesis Pass"
         ],
         "rows": [
@@ -75,7 +75,7 @@
             "cells": [
               "Billing",
               "nothing to pay",
-              "$1 first month, then $9.95 monthly; or $99.50 yearly",
+              "$9.95 monthly or $99.50 yearly",
               "$14.95 once"
             ],
             "status": "working",
@@ -105,7 +105,7 @@
     },
     {
       "question": "Does the $1 first month apply every month?",
-      "answer": "No. It is a launch offer for new customers on their first purchase, and it ends on 8 January 2027. From the second month, or after it ends, Pro is $9.95 a month."
+      "answer": "No. Only first purchases of monthly Pro by new customers through January 8, 2027 (UTC) qualify. After the first month or outside that offer, the price is $9.95/month."
     },
     {
       "question": "What happens when my cloud chunks run out?",

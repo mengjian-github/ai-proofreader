@@ -20,7 +20,7 @@ export async function billing(request,env,user,json){
   return res.json();
  }
  try{
-  if(path==='status')return json({keysBound,mode,project,products:Object.values(products).map(p=>p.product),publicSales:true});
+  if(path==='status')return json({keysBound,ready:keysBound && !!project && (!live || (!!env.OWNER_RELAY_SECRET && env.PAYMENT_RELAY_VERIFIED==='true')),mode,project,products:Object.values(products).map(p=>p.product),publicSales:true});
   if(path==='webhook'||path==='relay')return await deliver(request,env,json,stripe,products,live,path==='relay');
   if(path==='return')return redirect('/?checkout=success');
   const row=user&&await db.prepare(`SELECT * FROM subscriptions WHERE user_id=? AND status IN ('active','trialing') AND current_period_end>? ORDER BY updated_at DESC LIMIT 1`).bind(user.id,now()).first();
