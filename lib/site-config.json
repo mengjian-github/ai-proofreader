@@ -273,7 +273,7 @@
       "contentKey": "methodology",
       "role": "guide",
       "title": "Proofreading Test Methodology: Seeded Errors & Answers",
-      "description": "A reproducible proofreading test: one seeded paragraph, eight errors with standard answers, and clear rules for hits, misses and false positives.",
+      "description": "Try two proofreading passages, each with an answer key. The basic passage has eight errors in spelling, punctuation and word repetition. The second tests punctuation.",
       "index": true,
       "navLabel": "Methodology",
       "lastModified": "2026-12-16",

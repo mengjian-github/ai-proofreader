@@ -27,7 +27,10 @@ function SectionBody({ section }: { section: ContentSection }) {
       ) : null}
       {section.items?.length ? (
         <ul className="ap-copy-points">
-          {section.items.map((item, index) => <li key={`${item.title}-${index}`}><strong>{item.title}</strong><p>{renderCopy(item.body)}</p></li>)}
+          {section.items.map((item, index) => <li key={`${item.title}-${index}`}
+            id={index === 0 && section.id === "paragraph" ? "basic-passage" :
+              index === 0 && section.id === "second-material" ? "punctuation-passage" : undefined}>
+            <strong>{item.title}</strong><p>{renderCopy(item.body)}</p></li>)}
         </ul>
       ) : null}
       {section.table ? (

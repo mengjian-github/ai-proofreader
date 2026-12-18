@@ -1,12 +1,12 @@
 {
   "title": "Proofreading Test Methodology: Seeded Errors & Answers",
-  "description": "A reproducible proofreading test: one seeded paragraph, eight errors with standard answers, and clear rules for hits, misses and false positives.",
+  "description": "Try two proofreading passages, each with an answer key. The basic passage has eight errors in spelling, punctuation and word repetition. The second tests punctuation.",
   "h1": "Proofreading Test Methodology: Seeded Errors With Answers",
-  "heroText": "Any proofreading test has to answer three questions: what does the tool catch, what does it miss, and what does it flag wrongly? A vendor accuracy number answers none of them — it compresses everything into one figure you cannot recompute. This page gives you a method you can run yourself, on this tool or any other, and the standard answers to score it against.",
+  "heroText": "Choose the [basic passage](#basic-passage) or the [punctuation passage](#punctuation-passage). Copy the original unchanged and paste it into the homepage tool. It checks spelling, punctuation and repeated words locally in your browser. Return here to the matching answer key and count correct suggestions, missed errors and false positives.",
   "ctas": [
     {
       "label": "Run the test in the tool",
-      "href": "/",
+      "href": "/#proofreader",
       "primary": true
     }
   ],
