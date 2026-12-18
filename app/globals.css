@@ -402,7 +402,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .proof-panel .proof-drop-row { margin:0; gap:12px 20px; flex-wrap:wrap }
 .proof-panel .proof-helper { margin-right:auto }
 .proof-panel .proof-text-action { color:#145e59; font-size:16px; font-weight:650; min-height:44px; padding:0 3px; text-decoration:underline; text-underline-offset:4px }
-.proof-panel .proof-file-button { position:relative; font-size:16px; padding:8px 16px; min-height:44px; border-color:#748e8b }
+.proof-panel .proof-file-button { position:relative; cursor:pointer; font-size:16px; padding:8px 16px; min-height:44px; border-color:#748e8b }
 .proof-panel .proof-file-button:focus-within { outline:3px solid #146e63; outline-offset:3px }
 .proof-panel .proof-primary { grid-column:2; grid-row:4; width:100%; min-width:220px; padding-block:0; background:var(--ap-accent); color:#fff; height:52px; min-height:52px; font-size:17px; border-radius:10px }
 .proof-panel .proof-primary:hover { background:#8e1637 }
@@ -614,6 +614,8 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { min-width:0; padding:10px 22px; font-size:17px; font-weight:650; color:#ffffff; background:#5b6f72; border:1px solid #5b6f72; box-shadow:none }
 @media(max-width:720px) {
   .proof-panel:has(.proof-primary[aria-disabled=true]) .proof-file-button { background:#075953; color:white; border-color:#075953; font-weight:650 }
-  .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { justify-self:center; width:auto; min-width:0; min-height:44px; font-size:16px; background:#edf4f1; color:#49615f; border-color:#b6c9c6 }
+  .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { font-size:16px; background:#edf4f1; color:#49615f; border-color:#b6c9c6 }
 }
 
+
+@media(max-width:460px){.ap-header .ap-header-row .ap-brand{min-width:0;gap:6px;font-size:clamp(14px,4.375vw,17px)}.ap-header .ap-header-row .ap-brand img{width:30px;height:30px}.ap-header .ap-header-row > a.ss-secondary{padding-inline:3px;font-size:14px;line-height:18px;width:96px;flex:none;text-align:center;min-height:44px;text-wrap:balance}.ap-header .ap-header-row{gap:6px;padding-block:8px}}

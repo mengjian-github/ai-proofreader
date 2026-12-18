@@ -1299,6 +1299,11 @@
   "analyticsTags": {
     "ga4": "G-QRCZ8ZLPTS",
     "clarity": "zt7b0mdwzg",
-    "gtm": "GTM-54HT6QWD"
+    "cloudflare": "badae1f2edf14ddbbc8ab9a0e331c3dc",
+    "gtm": "GTM-54HT6QWD",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aiproofreader.org"
+    }
   }
 }
