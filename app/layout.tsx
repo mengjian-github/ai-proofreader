@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { Analytics } from "@/components/Analytics";
 import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
@@ -15,5 +16,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<>{children}<SiteEvents /></>);
+  return (<>{children}<SiteEvents /><Analytics /></>);
 }
