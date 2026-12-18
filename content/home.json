@@ -64,23 +64,23 @@
       "title": "What paper proofreading checks"
     },
     {
-      "body": "This example uses the same local rules as the editor. It shows the limited, reviewable changes the free academic proofreader can make—not a rewrite of your work.",
+      "body": "Paste the first paragraph into the editor above. Compare the suggestions with these three edits, then check that the second sentence stays identical.",
       "id": "essay-example",
       "items": [
         {
-          "body": "“The data was was processed , and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”",
-          "title": "Before"
+          "title": "Before",
+          "body": "“The data was was processed, and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”"
         },
         {
-          "body": "“The data was processed, and I definitely need to receive the final figures. Following Silva et al. (2019), the p < 0.05 result and the number 3.14 stay exactly as written through every later revision.”",
-          "title": "After accepting the suggestions"
+          "title": "After these three edits",
+          "body": "“The data was processed, and I definitely need to receive the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”"
         },
         {
-          "body": "The repeated “was” is reduced to one, “definately” becomes “definitely”, “recieve” becomes “receive”, and the space before the comma is removed. The citation, statistic and number stay unchanged.",
-          "title": "Exactly what changed"
+          "title": "What to check",
+          "body": "Remove the extra “was”, change “definately” to “definitely” and “recieve” to “receive”. The comma was already correct. Keep the citation, p < 0.05 and 3.14 exactly as written."
         }
       ],
-      "title": "Original academic paragraph: before and after"
+      "title": "Academic proofreading example: three fixes, no rewrite"
     },
     {
       "body": "Every flagged span becomes one card in the results: your original sentence, the proposed fix, and the reason the rule fired. You accept it, reject it, or leave it pending. **A rejected or pending suggestion always keeps your original sentence exactly as written**, on screen and in the text you copy or download. If the check flags a field term or a name, teach it to your dictionary instead of arguing with the suggestion.",
@@ -126,19 +126,34 @@
       "title": "What it can and cannot check",
       "table": {
         "caption": "What the check can and cannot do",
-        "columns": ["The check can", "The check cannot"],
+        "columns": [
+          "The check can",
+          "The check cannot"
+        ],
         "rows": [
           {
-            "cells": ["Flag spelling errors and repeated words, and explain why each one fired", "Judge the strength of your argument or your evidence"]
+            "cells": [
+              "Flag spelling errors and repeated words, and explain why each one fired",
+              "Judge the strength of your argument or your evidence"
+            ]
           },
           {
-            "cells": ["Mark punctuation slips, double spaces and overlong sentences for your review", "Rewrite a passage in better academic style for you"]
+            "cells": [
+              "Mark punctuation slips, double spaces and overlong sentences for your review",
+              "Rewrite a passage in better academic style for you"
+            ]
           },
           {
-            "cells": ["Protect citations, statistics and equations from any edit", "Verify that a citation exists or matches your reference list"]
+            "cells": [
+              "Protect citations, statistics and equations from any edit",
+              "Verify that a citation exists or matches your reference list"
+            ]
           },
           {
-            "cells": ["Run entirely in your browser with nothing uploaded", "Replace a human read-through or your supervisor's feedback"]
+            "cells": [
+              "Run entirely in your browser with nothing uploaded",
+              "Replace a human read-through or your supervisor's feedback"
+            ]
           }
         ]
       }
@@ -149,19 +164,34 @@
       "title": "How this differs from deep rewriting tools",
       "table": {
         "caption": "Proofreading versus deep rewriting",
-        "columns": ["This AI proofreader", "A deep rewriting tool"],
+        "columns": [
+          "This AI proofreader",
+          "A deep rewriting tool"
+        ],
         "rows": [
           {
-            "cells": ["Suggests the smallest fix that resolves the flagged error", "Regenerates whole sentences in its own voice"]
+            "cells": [
+              "Suggests the smallest fix that resolves the flagged error",
+              "Regenerates whole sentences in its own voice"
+            ]
           },
           {
-            "cells": ["Shows a reason and waits for your accept or reject", "Returns rewritten text you must diff by hand"]
+            "cells": [
+              "Shows a reason and waits for your accept or reject",
+              "Returns rewritten text you must diff by hand"
+            ]
           },
           {
-            "cells": ["Rejected and pending suggestions keep your original wording", "May paraphrase meaning you never agreed to change"]
+            "cells": [
+              "Rejected and pending suggestions keep your original wording",
+              "May paraphrase meaning you never agreed to change"
+            ]
           },
           {
-            "cells": ["Protected ranges: citations and numbers are never edited", "May normalise or drop technical notation"]
+            "cells": [
+              "Protected ranges: citations and numbers are never edited",
+              "May normalise or drop technical notation"
+            ]
           }
         ]
       }
