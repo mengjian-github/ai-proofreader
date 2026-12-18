@@ -1,4 +1,4 @@
-import CheckoutLink from "./CheckoutLink";
+import CheckoutLink, { MonthlyOffer, OfferProvider } from "./CheckoutLink";
 import Link from "next/link";
 import { PlanCard, Plans } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
@@ -40,12 +40,12 @@ export default async function PricingPage() {
               <Link href="/refunds/" data-prose-link="">Read the refund and cancellation policy</Link>
             </div>
           </aside>
-          {free && pro && annual && thesis ? <Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
+          {free && pro && annual && thesis ? <OfferProvider><Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
-            <PlanCard billing="month" name={pro.name} price={pro.price.split(" ")[0]} period={pro.price.split(" ").slice(1).join(" ")} features={pro.features} featured terms="First purchase by January 8, 2027 (UTC): $1 for month one for new customers only. Otherwise $9.95 from day one. Renews automatically at $9.95/month. Cancel via Manage subscription before renewal.">{checkout("pro", "Get Pro monthly")}</PlanCard>
+            <PlanCard billing="month" name={pro.name} price={<MonthlyOffer part="amount" />} period={<MonthlyOffer part="period" />} features={pro.features} featured terms={<MonthlyOffer part="terms" />}>{checkout("pro", "Get Pro monthly")}</PlanCard>
             <PlanCard billing="year" name={annual.name} price="$99.50" period="/year" features={annual.features} featured terms="Renews automatically at $99.50 each year ($8.29/month equivalent). No introductory discount. Cancel via Manage subscription before renewal.">{checkout("pro-annual", "Get Pro yearly")}</PlanCard>
             <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{checkout("thesis-pass", "Buy Thesis Pass")}</PlanCard>
-          </Plans> : null}
+          </Plans></OfferProvider> : null}
           <p className="ap-section-intro">{planSection?.body}</p>
         </div>
       </section>

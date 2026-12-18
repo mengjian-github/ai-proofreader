@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
+const Availability = createContext<{ready: boolean | null; intro: boolean}>({ready:null, intro:false});
+
+export function OfferProvider({children}: {children: ReactNode}) {
   const [ready, setReady] = useState<boolean | null>(null);
   useEffect(() => {
     let active = true;
@@ -15,8 +17,31 @@ export default function CheckoutLink({ tier, label }: { tier: string; label: str
       .catch(() => { if (active) setReady(false); });
     return () => { active = false; };
   }, []);
+
+  const [intro, setIntro] = useState(false);
+  useEffect(() => {
+    const update = () => setIntro(Date.now() <= Date.parse('2027-01-08T23:59:59.000Z'));
+    update();
+    const timer = setInterval(update, 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return <Availability.Provider value={{ready, intro}}>{children}</Availability.Provider>;
+}
+
+export function MonthlyOffer({ part }: { part: 'amount' | 'period' | 'terms' | 'result' }) {
+  const {ready, intro} = useContext(Availability);
+  const eligibleWindow = ready && intro;
+  if (part === 'amount') return eligibleWindow ? '$1' : '$9.95';
+  if (part === 'period') return eligibleWindow ? <><s>$9.95</s> first month</> : '/month';
+  const terms = <>{eligibleWindow && <>New customers only: $1 for the first month if purchased by January 8, 2027 (UTC). Otherwise $9.95 from day one. </>}Renews automatically at $9.95/month. Cancel via Pricing → Manage subscription before renewal.</>;
+  if (part === 'terms') return <>{ready === false && <strong>Coming soon. </strong>}{terms}</>;
+  return <p>{ready === false && 'Checkout is currently unavailable. '}Monthly Pro includes 40 cloud editing chunks per month and Word tracked-changes export. {terms} <a href="/pricing/">Compare paid plans</a>.</p>;
+}
+
+export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
+  const {ready} = useContext(Availability);
   return <a className="ss-primary" href={ready ? `/api/pay/checkout?plan=${tier}` : undefined}
     aria-disabled={!ready} data-shipsite-checkout data-product={tier}>
-    {ready ? label : ready === null ? "Checking availability…" : "Checkout unavailable"}
+    {ready ? label : ready === null ? "Checking availability…" : "Coming soon"}
   </a>;
 }

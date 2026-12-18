@@ -1,5 +1,6 @@
 "use client";
 
+import { MonthlyOffer, OfferProvider } from "./CheckoutLink";
 import { useMemo, useRef, useState } from "react";
 import {
   applyAccepted,
@@ -334,7 +335,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           )}
 
           <div className="proof-analysis">
-            <p>Cloud editing and Word export are currently unavailable. <a href="/pricing/">Compare paid plans</a>. Pro includes 40 cloud chunks per month. First-time customers pay $1 for the first month on monthly Pro through January 8, 2027 (UTC). Otherwise $9.95/month. Renews at $9.95/month until canceled via Pricing → Manage subscription.</p>
+            <OfferProvider><MonthlyOffer part="result" /></OfferProvider>
             <p><strong>{ui.readability}</strong> {report.words} {ui.words}, {report.sentences} {ui.sentences}, {report.suggestions.filter(item => item.kind === "sentence").length} {ui.longSentences}.</p>
             {protectedText.length ? <p><strong>{ui.protectedTitle}</strong> {protectedText.join(" ")}</p> : null}
           </div>
