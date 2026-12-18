@@ -195,6 +195,31 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     inputRef.current?.focus();
   }
 
+  const sourceOptions = (
+    <div className="proof-drop-row">
+      <p className="proof-helper" id="proofreader-helper">{ui.pasteHint}</p>
+      <button type="button" className="proof-text-action" data-action="sample" onClick={chooseSample}>{ui.sample}</button>
+      <label className={`proof-file-button${dragging ? " is-dragging" : ""}`}>
+        {ui.fileButton}
+        <input
+          className="proof-file-input"
+          type="file"
+          accept=".txt,text/plain"
+          aria-label={ui.fileButton}
+          onChange={event => void readFile(event.target.files?.[0])}
+          onDragEnter={event => { event.preventDefault(); setDragging(true); }}
+          onDragOver={event => event.preventDefault()}
+          onDragLeave={() => setDragging(false)}
+          onDrop={event => {
+            event.preventDefault();
+            setDragging(false);
+            void readFile(event.dataTransfer.files[0]);
+          }}
+        />
+      </label>
+    </div>
+  );
+
   return (
     <div
       className="proof-tool"
@@ -222,28 +247,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           rows={6}
           spellCheck={false}
         />
-        <div className="proof-drop-row">
-          <p className="proof-helper" id="proofreader-helper">{ui.pasteHint}</p>
-          <button type="button" className="proof-text-action" data-action="sample" onClick={chooseSample}>{ui.sample}</button>
-          <label className={`proof-file-button${dragging ? " is-dragging" : ""}`}>
-            {ui.fileButton}
-            <input
-              className="proof-file-input"
-              type="file"
-              accept=".txt,text/plain"
-              aria-label={ui.fileButton}
-              onChange={event => void readFile(event.target.files?.[0])}
-              onDragEnter={event => { event.preventDefault(); setDragging(true); }}
-              onDragOver={event => event.preventDefault()}
-              onDragLeave={() => setDragging(false)}
-              onDrop={event => {
-                event.preventDefault();
-                setDragging(false);
-                void readFile(event.dataTransfer.files[0]);
-              }}
-            />
-          </label>
-        </div>
+        {!report && sourceOptions}
         <button
           className="ss-primary proof-primary"
           type="button"
@@ -263,7 +267,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           <div className="proof-result-head">
             <div className="proof-result-title-row">
               <h3>{ui.resultTitle}</h3>
-              <button className="ss-secondary" type="button" data-action="reset" onClick={reset}>{ui.startOver}</button>
             </div>
             <div role="group" className="proof-summary" aria-label={ui.decisionLabel}>
               <span>{accepted} {ui.statusAccepted}</span>
@@ -272,21 +275,35 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
             </div>
           </div>
 
+          <details className="proof-more-options">
+            <summary>{ui.moreOptions}</summary>
+            {sourceOptions}
+            <div className="proof-suggestion-tools">
+              <button className="ss-secondary" type="button" data-action="reset" onClick={reset}>{ui.startOver}</button>
+              {report.suggestions.length > 0 && (
+                <button type="button" className="ss-secondary" data-action="accept-all" onClick={acceptAll}>{ui.acceptAll}</button>
+              )}
+            </div>
+            {report.suggestions.length > 0 && (
+              <>
+                <div className="proof-filters" role="group" aria-label={ui.filterAll}>
+                  <button type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{ui.filterAll}</button>
+                  <button type="button" data-filter="spelling" aria-pressed={filter === "spelling"} onClick={() => setFilter("spelling")}>{ui.spelling}</button>
+                  <button type="button" data-filter="grammar" aria-pressed={filter === "grammar"} onClick={() => setFilter("grammar")}>{ui.mechanics}</button>
+                  <button type="button" data-filter="style" aria-pressed={filter === "style"} onClick={() => setFilter("style")}>{ui.readability}</button>
+                </div>
+                <div className="proof-view-tabs" role="group" aria-label={ui.previewLabel}>
+                  <button type="button" data-view="clean" aria-pressed={view === "clean"} onClick={() => setView("clean")}>{ui.statusAcceptedView}</button>
+                  <button type="button" data-view="original" aria-pressed={view === "original"} onClick={() => setView("original")}>{ui.originalView}</button>
+                </div>
+              </>
+            )}
+            <OfferProvider><MonthlyOffer part="result" /></OfferProvider>
+          </details>
+
           {report.suggestions.length ? (
             <div className="proof-result-grid">
               <section className="proof-suggestions" aria-label={ui.resultTitle}>
-                <div className="proof-suggestion-tools">
-                  <button type="button" className="ss-secondary" data-action="accept-all" onClick={acceptAll}>{ui.acceptAll}</button>
-                  <details className="proof-more-options">
-                    <summary>{ui.moreOptions}</summary>
-                    <div className="proof-filters" role="group" aria-label={ui.filterAll}>
-                      <button type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{ui.filterAll}</button>
-                      <button type="button" data-filter="spelling" aria-pressed={filter === "spelling"} onClick={() => setFilter("spelling")}>{ui.spelling}</button>
-                      <button type="button" data-filter="grammar" aria-pressed={filter === "grammar"} onClick={() => setFilter("grammar")}>{ui.mechanics}</button>
-                      <button type="button" data-filter="style" aria-pressed={filter === "style"} onClick={() => setFilter("style")}>{ui.readability}</button>
-                    </div>
-                  </details>
-                </div>
                 <ol className="proof-suggestion-list">
                   {visible.length ? visible.map(item => {
                     const decision = decisions[item.id] ?? "pending";
@@ -311,10 +328,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
 
               <section className="proof-output-block" aria-label={ui.previewLabel}>
                 <div className="proof-output-head">
-                  <div className="proof-view-tabs" role="group" aria-label={ui.previewLabel}>
-                    <button type="button" data-view="clean" aria-pressed={view === "clean"} onClick={() => setView("clean")}>{ui.statusAcceptedView}</button>
-                    <button type="button" data-view="original" aria-pressed={view === "original"} onClick={() => setView("original")}>{ui.originalView}</button>
-                  </div>
+                  <strong>{view === "clean" ? ui.statusAcceptedView : ui.originalView}</strong>
                   <span className="proof-meta">{ui.previewHint}</span>
                 </div>
                 <pre className="proof-output" data-export-text>{view === "clean" ? cleanText : text}</pre>
@@ -335,7 +349,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           )}
 
           <div className="proof-analysis">
-            <OfferProvider><MonthlyOffer part="result" /></OfferProvider>
             <p><strong>{ui.readability}</strong> {report.words} {ui.words}, {report.sentences} {ui.sentences}, {report.suggestions.filter(item => item.kind === "sentence").length} {ui.longSentences}.</p>
             {protectedText.length ? <p><strong>{ui.protectedTitle}</strong> {protectedText.join(" ")}</p> : null}
           </div>
