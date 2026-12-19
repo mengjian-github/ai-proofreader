@@ -9,10 +9,9 @@ const Availability = createContext<{phase: Phase; intro: boolean; retry: () => v
 
 async function checkStatus(signal: AbortSignal): Promise<Phase> {
   const response = await fetch('/api/pay/status', {cache: 'no-store', signal});
-  if (!response.ok) return 'error';
   const status = await response.json();
-  if (status?.ready === false || status?.checkoutReady === false || status?.checkout_ready === false || status?.keysBound === false || status?.publicSales === false || status?.mode === 'setup') return 'closed';
-  if (status?.ready === true && status.keysBound === true &&
+  if (status?.ready === false || status?.checkoutReady === false || status?.checkout_ready === false || status?.keysBound === false || status?.publicSalesAllowed === false || status?.checkoutUnavailable === 'merchant_not_approved' || status?.publicSales === false || status?.mode === 'setup') return 'closed';
+  if (response.ok && status?.ready === true && status.keysBound === true &&
       (status.publicSales === undefined || status.publicSales === true) &&
       (status.mode === 'test' || status.mode === 'live')) return 'available';
   return 'error';
@@ -29,7 +28,7 @@ export function OfferProvider({children}: {children: ReactNode}) {
     const timer = setTimeout(() => {
       finish('error');
       controller.abort();
-    }, 5000);
+    }, 2500);
     function stop() {
       clearTimeout(timer);
       cancel.current = null;
@@ -73,18 +72,24 @@ export function MonthlyOffer({ part }: { part: 'amount' | 'period' | 'terms' | '
 function CheckFailure() {
   const {retry} = useContext(Availability);
   return <span className="ss-stack ap-check-failure">
-    <span role="status">We couldn’t confirm availability.</span>{' '}
+    <span role="alert">We couldn’t confirm checkout availability.</span>{' '}
     <button type="button" className="ss-secondary" onClick={retry}>Retry availability check</button>
   </span>;
 }
 
-export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
+export function CheckoutStatus() {
   const {phase} = useContext(Availability);
   if (phase === 'error') return <CheckFailure />;
-  if (phase !== 'available') return <span role="status" aria-busy={phase === 'checking'}>
-    {phase === 'checking' ? 'Checking availability…' : 'Coming soon'}
-  </span>;
+  return <div role="status">
+    {phase === 'checking' && 'Checking checkout availability…'}
+    {phase === 'closed' && 'Checkout is currently unavailable.'}
+  </div>;
+}
+
+export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
+  const {phase} = useContext(Availability);
+  if (phase === 'closed') return <span>Coming soon</span>;
   return <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`}
-    data-shipsite-checkout data-product={tier} data-shipsite-cta data-shipsite-moment="page"
+    data-shipsite-checkout="" data-product={tier} data-shipsite-cta data-shipsite-moment="page"
     data-shipsite-offer={tier} data-shipsite-paywall>{label}</a>;
 }

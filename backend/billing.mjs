@@ -13,6 +13,20 @@ export async function billing(request,env,user,json){
  const keysBound=!!key&&live===(mode==='live');
  const redirect=location=>Response.redirect(new URL(location,url),302);
  const db=env.DB;
+ const ready=keysBound && !!project && (!live || (!!env.OWNER_RELAY_SECRET && env.PAYMENT_RELAY_VERIFIED==='true'));
+ const {attribution,suffix}=checkoutTags(url);
+ async function record(name,props,session){
+  if(path!=='checkout')return;
+  try{
+   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(session||crypto.randomUUID())));
+   const id='evs_'+Array.from(digest.slice(0,8),n=>n.toString(16).padStart(2,'0')).join('');
+   if(session)props.order_id=btoa(String.fromCharCode(...digest)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+   if(request.headers.get('x-shipsite-probe')==='1')props.probe=1;
+   if(mode==='test')props.test=true;
+   await db.prepare(`INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,'/pricing/',?,?) ON CONFLICT(id) DO NOTHING`)
+    .bind(id,name,JSON.stringify(props),new Date().toISOString()).run();
+  }catch{console.warn('Could not record checkout event');}
+ }
  async function stripe(endpoint,params,idempotency){
   if(!keysBound||!project)throw Error('keys');
   const res=await fetch(`https://api.stripe.com/v1/${endpoint}`,{method:params?'POST':'GET',headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2024-06-20',...(idempotency?{'Idempotency-Key':idempotency}:{})},body:params?new URLSearchParams(params):undefined});
@@ -20,7 +34,7 @@ export async function billing(request,env,user,json){
   return res.json();
  }
  try{
-  if(path==='status')return json({keysBound,ready:keysBound && !!project && (!live || (!!env.OWNER_RELAY_SECRET && env.PAYMENT_RELAY_VERIFIED==='true')),mode,project,products:Object.values(products).map(p=>p.product),publicSales:true});
+  if(path==='status')return json({keysBound,ready,mode,project,products:Object.values(products).map(p=>p.product),publicSales:true});
   if(path==='webhook'||path==='relay')return await deliver(request,env,json,stripe,products,live,path==='relay');
   if(path==='return')return redirect('/?checkout=success');
   const row=user&&await db.prepare(`SELECT * FROM subscriptions WHERE user_id=? AND status IN ('active','trialing') AND current_period_end>? ORDER BY updated_at DESC LIMIT 1`).bind(user.id,now()).first();
@@ -29,9 +43,14 @@ export async function billing(request,env,user,json){
   }
   if(!['checkout','portal'].includes(path))return json({error:'not_found'},404);
   const tier=url.searchParams.get('plan');
-  if(path==='checkout'&&!Object.hasOwn(products,tier))return json({error:'invalid_plan'},400);
+  if(path==='checkout'&&!Object.hasOwn(products,tier)){
+   await record('checkout_error',{reason:'invalid_plan'});
+   return json({error:'invalid_plan'},400);
+  }
+  if(path==='checkout'&&!ready)throw Error('closed');
+  if(!user)await record('login_requested',{plan_id:tier,...attribution});
   if(!user&&request.headers.get('sec-fetch-mode')!=='navigate'&&!request.headers.get('accept')?.includes('text/html'))return json({error:'sign_in_required'},401);
-  if(!user)return redirect('/api/auth/google/start?plan='+encodeURIComponent(tier||'portal'));
+  if(!user)return redirect('/api/auth/google/start?plan='+(path==='portal'?'portal':tier+suffix));
   if(path==='portal'||row?.provider_subscription_id){
    if(!row)return redirect('/pricing/');
    return redirect((await stripe('billing_portal/sessions',{customer:row.provider_customer_id,return_url:url.origin+'/pricing/'})).url);
@@ -45,6 +64,8 @@ export async function billing(request,env,user,json){
   const metadata={shipsite_order_id:order,order_id:order,price_id:products[tier].price,shipsite_project_id:project,shipsite_tier_id:tier,user_id:user.id};
   const params={mode:pass?'payment':'subscription',customer_email:user.email,client_reference_id:user.id,'line_items[0][price]':products[tier].price,'line_items[0][quantity]':1,success_url:url.origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',cancel_url:url.origin+'/pricing/'};
   if(pass)params.customer_creation='always';
+  metadata.shipsite_plan=tier;
+  for(const [key,value] of Object.entries(attribution))metadata['shipsite_'+(key==='offer_id'?'offer':key)]=value;
   for(const [k,v] of Object.entries(metadata)){
    params[`metadata[${k}]`]=v;
    params[`${pass?'payment_intent_data':'subscription_data'}[metadata][${k}]`]=v;
@@ -56,6 +77,23 @@ export async function billing(request,env,user,json){
     VALUES(?,?,?,?,?,?,'usd',?) ON CONFLICT(id) DO UPDATE SET session=excluded.session WHERE session=excluded.session RETURNING id`)
     .bind(order,project,user.id,tier,products[tier].price,cents,checkout.id).first();
   if(!saved)throw Error('order');
+  await record('checkout_started',{plan_id:tier,provider:'stripe',...attribution},checkout.id);
   return redirect(checkout.url);
- }catch{return json({error:'billing_unavailable'},503)}
+ }catch(error){
+  await record('checkout_error',{reason:['TimeoutError','AbortError','TypeError'].includes(error?.name)?'timeout_or_network':'other'});
+  return json({error:'billing_unavailable'},503);
+ }
+}
+
+export function checkoutTags(url){
+ const attribution={}, tags=new URLSearchParams();
+ for(const [key,name] of Object.entries({sfr:'ref',offer:'offer_id',variant:'variant',moment:'moment'})){
+  const value=url.searchParams.get(key);
+  if(!value||!/^[a-z0-9][a-z0-9_.-]{0,39}$/.test(value))continue;
+  if(key==='sfr'&&!/^[a-f0-9]{16}$/.test(value))continue;
+  if(key==='moment'&&!['wait','limit','result','export','return','page'].includes(value))continue;
+  attribution[name]=value;
+  tags.set(key,value);
+ }
+ return {attribution,suffix:tags.size?'&'+tags.toString():''};
 }

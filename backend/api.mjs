@@ -1,4 +1,4 @@
-import {billing} from "./billing.mjs";
+import {billing, checkoutTags} from "./billing.mjs";
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
 function json(body, status = 200, extra = {}) {
@@ -49,6 +49,9 @@ async function googleStart(request, env) {
     return unavailable(request, "Sign-in is not connected", "Google sign-in is not available yet. The proofreader works without an account.", 503, "auth_not_configured");
   }
   if (!env.DB) return unavailable(request, "Sign-in is unavailable", "Account storage is not available right now.", 503, "database_unavailable");
+  const source = new URL(request.url);
+  const plan = source.searchParams.get('plan');
+  const resume = ['pro','pro-annual','thesis-pass','portal'].includes(plan) ? plan + checkoutTags(source).suffix : '';
   const state = randomToken(24);
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.search = new URLSearchParams({
@@ -59,7 +62,7 @@ async function googleStart(request, env) {
     state,
     prompt: "select_account",
   }).toString();
-  return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": cookie("ap_oauth_state", state + "." + (new URL(request.url).searchParams.get("plan") || "").replace(/[^a-z-]/g, "").slice(0,16), request, 600), "Cache-Control": "no-store" } });
+  return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": cookie("ap_oauth_state", state + "." + resume, request, 600), "Cache-Control": "no-store" } });
 }
 
 async function googleCallback(request, env) {
@@ -87,10 +90,12 @@ async function googleCallback(request, env) {
     await env.DB.prepare(`INSERT INTO users (id, google_sub, email, display_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)
       ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, display_name = excluded.display_name, updated_at = excluded.updated_at`)
       .bind(userId, profile.sub, profile.email, profile.name || profile.email, now, now).run();
-    const plan = (request.headers.get('Cookie') || '').match(/ap_oauth_state=[a-f0-9]{48}\.(pro-annual|pro|thesis-pass|portal)(?:;|$)/)?.[1];
+    const resume = (request.headers.get('Cookie') || '').match(/ap_oauth_state=[a-f0-9]{48}\.(pro-annual|pro|thesis-pass|portal)((?:&[a-z]+=[a-z0-9_.-]{1,40}){0,4})(?:;|$)/);
+    const plan = resume?.[1];
+    const tags = checkoutTags(new URL('/?' + (resume?.[2] || ''), url)).suffix;
     const token = randomToken(32);
     await env.DB.prepare("INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)").bind(token, userId, now + 30 * 86400, now).run();
-    return new Response(null, { status: 302, headers: { Location: plan === "portal" ? "/api/pay/portal" : plan ? `/api/pay/checkout?plan=${plan}` : "/?signed-in=1", "Set-Cookie": cookie("ap_session", token, request, 30 * 86400), "Cache-Control": "no-store" } });
+    return new Response(null, { status: 302, headers: { Location: plan === "portal" ? "/api/pay/portal" : plan ? `/api/pay/checkout?plan=${plan}${tags}` : "/?signed-in=1", "Set-Cookie": cookie("ap_session", token, request, 30 * 86400), "Cache-Control": "no-store" } });
   } catch {
     return html("<h1>Sign-in could not be completed</h1><p>Google did not complete this sign-in. Please return and try again. You can keep proofreading without an account.</p>", 502);
   }
