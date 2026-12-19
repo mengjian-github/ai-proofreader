@@ -10,8 +10,12 @@ const Availability = createContext<{phase: Phase; intro: boolean; retry: () => v
 async function checkStatus(signal: AbortSignal): Promise<Phase> {
   const response = await fetch('/api/pay/status', {cache: 'no-store', signal});
   const status = await response.json();
-  if (status?.ready === false || status?.checkoutReady === false || status?.checkout_ready === false || status?.keysBound === false || status?.publicSalesAllowed === false || status?.checkoutUnavailable === 'merchant_not_approved' || status?.publicSales === false || status?.mode === 'setup') return 'closed';
-  if (response.ok && status?.ready === true && status.keysBound === true &&
+  if (status?.publicSalesAllowed === false || status?.publicSales === false ||
+      status?.checkoutUnavailable === 'merchant_not_approved' || status?.mode === 'setup') return 'closed';
+  if (!response.ok) return 'error';
+  if (status?.ready === false || status?.checkoutReady === false ||
+      status?.checkout_ready === false || status?.keysBound === false) return 'closed';
+  if (status?.ready === true && status.keysBound === true &&
       (status.publicSales === undefined || status.publicSales === true) &&
       (status.mode === 'test' || status.mode === 'live')) return 'available';
   return 'error';
@@ -89,6 +93,9 @@ export function CheckoutStatus() {
 export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
   const {phase} = useContext(Availability);
   if (phase === 'closed') return <span>Coming soon</span>;
+  if (phase !== 'available') return <span style={{cursor: 'default'}}>
+    {phase === 'checking' ? 'Checking availability…' : 'Checkout not confirmed. Retry above the plan cards.'}
+  </span>;
   return <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`}
     data-shipsite-checkout="" data-product={tier} data-shipsite-cta data-shipsite-moment="page"
     data-shipsite-offer={tier} data-shipsite-paywall>{label}</a>;
