@@ -92,11 +92,15 @@ export function CheckoutStatus() {
 
 export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
   const {phase} = useContext(Availability);
-  if (phase === 'closed') return <span>Coming soon</span>;
-  if (phase !== 'available') return <span style={{cursor: 'default'}}>
-    {phase === 'checking' ? 'Checking availability…' : 'Checkout not confirmed. Retry above the plan cards.'}
-  </span>;
-  return <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`}
-    data-shipsite-checkout="" data-product={tier} data-shipsite-cta data-shipsite-moment="page"
-    data-shipsite-offer={tier} data-shipsite-paywall>{label}</a>;
+  const available = phase === 'available';
+  return <>
+    <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`}
+      hidden={!available} style={available ? undefined : {display: 'none'}}
+      tabIndex={available ? undefined : -1}
+      data-shipsite-checkout="" data-product={tier} data-shipsite-cta data-shipsite-moment="page"
+      data-shipsite-offer={tier} data-shipsite-paywall>{label}</a>
+    {phase === 'closed' && <span>Coming soon</span>}
+    {phase === 'checking' && <span style={{cursor: 'default'}}>Checking availability…</span>}
+    {phase === 'error' && <span style={{cursor: 'default'}}>Checkout not confirmed. Retry above the plan cards.</span>}
+  </>;
 }
