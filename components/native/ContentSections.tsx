@@ -27,12 +27,24 @@ function SectionBody({ section }: { section: ContentSection }) {
         </ol>
       ) : null}
       {section.items?.length ? (
-        <ul className="ap-copy-points">
-          {section.items.map((item, index) => <li key={`${item.title}-${index}`}
-            id={index === 0 && section.id === "paragraph" ? "basic-passage" :
-              index === 0 && section.id === "second-material" ? "punctuation-passage" : undefined}>
-            <strong>{item.title}</strong><p>{renderCopy(item.body)}</p></li>)}
-        </ul>
+        ["not-do", "what-to-write-about", "paragraph", "answers", "how-to", "scoring"].includes(section.id) ? (
+          <div className="ss-scroll" role="region" aria-label={section.title} tabIndex={0}>
+            <table aria-label={section.title}>
+              <tbody>{section.items.map((item, index) => (
+                <tr key={index} id={section.id === "paragraph" && index === 0 ? "basic-passage" : undefined}>
+                  <th scope="row">{item.title}</th>
+                  <td>{renderCopy(item.body)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        ) : (
+          <ul className="ap-copy-points">
+            {section.items.map((item, index) => <li key={`${item.title}-${index}`}
+              id={index === 0 && section.id === "second-material" ? "punctuation-passage" : undefined}>
+              <strong>{item.title}</strong><p>{renderCopy(item.body)}</p></li>)}
+          </ul>
+        )
       ) : null}
       {section.table ? (
         <>
@@ -57,7 +69,6 @@ export default function ContentSections({ content, page }: { content: PageConten
     <div className={`ap-content-sections ap-${page}-sections ss-lines`}>
       {content.sections.map(section => {
         const expandable = page === "methodology" && ["worked-example", "second-material", "score-sheet"].includes(section.id);
-        const filePolicy = page === "privacy" && section.id === "your-files";
         const heading = <h2 id={`${page}-${section.id}`}>{section.title}</h2>;
         const body = <SectionBody section={section as ContentSection} />;
         return (
@@ -70,8 +81,8 @@ export default function ContentSections({ content, page }: { content: PageConten
                     {body}
                   </details>
                 </div>
-              ) : filePolicy ? (
-                <div className="ss-sidebar">{heading}<div>{body}</div></div>
+              ) : page === "about" || page === "refunds" ? (
+                <div className="ss-flow max-w-content md:px-group text-small w-full mx-auto">{heading}<div className="text-0">{body}</div></div>
               ) : <>{heading}{body}</>}
               {section.id === "faq" ? answers : null}
             </div>

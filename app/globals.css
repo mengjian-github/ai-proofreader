@@ -40,7 +40,7 @@ button, a { touch-action: manipulation; }
 button, summary, label[for], select { cursor: pointer; }
 a { color: inherit; }
 p { text-wrap: pretty; }
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3, .ap-privacy-page .ap-lede { text-wrap: balance; }
 img, svg { display: block; max-width: 100%; }
 ::selection { background: var(--seafoam-strong); color: var(--ink); }
 :focus-visible { outline: 3px solid #0a766a; outline-offset: 3px; }
@@ -597,7 +597,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
   .ap-content-sections .ss-scroll tr { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:14px; border-radius:10px; overflow:hidden; border:1px solid #d5e1dd }
   .ap-content-sections .ss-scroll > table tbody td { min-width:0; width:auto; padding:12px; font-size:16px; line-height:1.45; white-space:normal; overflow-wrap:anywhere }
   .ap-content-sections .ss-scroll tbody td:first-child { display:block; background:#e9f3f1 }
-  .ap-content-sections .ss-scroll tbody td:not(:first-child) { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); gap:10px }
+  .ap-content-sections .ss-scroll tbody td[data-column]:not(:first-child) { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); gap:10px }
 }
 .ap-section-figure { margin:18px 0 0 }
 .ap-section-figure img { width:100%; max-width:840px; height:auto; border-radius:12px; border:1px solid #d5e1dd; display:block }
