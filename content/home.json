@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes. It is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser. Documents up to 8,000 words are covered, thirty of them each month, and no account is needed.\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it.",
+      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes.\n\nIt is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser.\n\nDocuments up to 8,000 words are covered, thirty of them each month, and no account is needed.\n\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it.",
       "id": "ai-proofreader",
       "items": [
         {
@@ -73,7 +73,7 @@
         },
         {
           "title": "After these three edits",
-          "body": "“The data was processed, and I definitely need to receive the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”"
+          "body": "“The data was processed, and I definitely need to receive the final figures.”"
         },
         {
           "title": "What to check",

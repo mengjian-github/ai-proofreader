@@ -60,7 +60,7 @@ function RepeatedWords({ body }: { body: string }) {
 }
 
 function answerBody(section: PageContent["sections"][number]) {
-  const paragraphs = section.body.split(/\n\s*\n/).filter(Boolean);
+  const paragraphs = section.body.split(section.id === "ai-proofreader" ? /(?<=\.)\s+(?=[A-Z])/ : /\n\s*\n/).filter(Boolean);
   const numbered = section.id === "how-it-works";
   const match = /^(Step \d+: [^.]+\.)([\s\S]*)$/;
   return (
@@ -69,9 +69,16 @@ function answerBody(section: PageContent["sections"][number]) {
         const step = numbered ? paragraph.match(match) : null;
         return <p key={index}>{step ? <><strong className="ap-step-title">{step[1]}</strong>{step[2]}</> : renderCopy(paragraph.replace(/^The editor below is/, "The editor above is"))}</p>;
       })}
-      {section.items?.length ? <ul className="ap-reading-list">{section.items.map(item => <li key={item.title}><strong>{item.title}</strong>{section.id === "examples" && item.title === "Repeated words" ? (
-        <RepeatedWords body={item.body} />
-      ) : <span>{renderCopy(guidance[item.title] ?? item.body)}</span>}</li>)}</ul> : null}
+      {section.items?.length && ["ai-proofreader", "examples", "essay-example"].includes(section.id) ? (
+        <div className="ss-scroll" role="region" aria-label={section.title} tabIndex={0}>
+          <table><tbody>{section.items.map(item => (
+            <tr key={item.title}>
+              <th scope="row">{item.title}</th>
+              <td>{item.title === "Repeated words" ? <RepeatedWords body={item.body} /> : renderCopy(guidance[item.title] ?? item.body)}</td>
+            </tr>
+          ))}</tbody></table>
+        </div>
+      ) : section.items?.length ? <ul className="ap-reading-list">{section.items.map(item => <li key={item.title}><strong>{item.title}</strong><span>{renderCopy(guidance[item.title] ?? item.body)}</span></li>)}</ul> : null}
       {section.id === "local-processing" ? (
         <aside className="ap-privacy-facts" aria-label="Local processing facts">
           <div><strong>0</strong><span>text uploads on the free path</span></div>
@@ -105,7 +112,7 @@ export function HomeSections({ content, showTitle = true }: { content: PageConte
         </div>
       ) : (
         <Section key={section.id} id={section.id} title={showTitle ? section.title : undefined}>
-          <div className="ap-section-layout">
+          <div className="ap-section-layout" id={section.id === "ai-proofreader" ? "answer" : section.id === "can-and-cannot" ? "protection-and-limits" : undefined}>
             {answerBody(section)}
             {section.id === "how-it-works" ? <a className="ap-inline-link" href="#proofreader">Open the free proofreader</a> : null}
           </div>

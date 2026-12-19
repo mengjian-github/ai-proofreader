@@ -29,6 +29,11 @@
       "body": "We count page visits and completed checks without advertising cookies, visitor identifiers or the text you check. Paid checkout runs on Stripe's own pages, which have their own cookie notice."
     },
     {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "The tool is independent and not affiliated with the commercial academic tools or publishers it may be compared with; their names are used only to describe the category."
+    },
+    {
       "id": "questions-cookies",
       "title": "Questions",
       "body": "Write through the contact form if anything here is unclear. The fuller picture of how your text is handled is on the privacy page."

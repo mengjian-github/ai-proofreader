@@ -162,7 +162,7 @@
         },
         {
           "title": "7. Comma before the nonrestrictive \"where\"",
-          "body": "Seed type: punctuation — \"in the projects folder, where they remained untouched\"."
+          "body": "Insert a comma before \"where they remained untouched\" because the clause adds nonessential detail."
         },
         {
           "title": "8. Missing semicolon before \"however\"",
@@ -187,7 +187,7 @@
           { "cells": ["7", "period after \"September\"", "☐", "☐", "☐"] },
           { "cells": ["8", "acccepted → accepted", "☐", "☐", "☐"] },
           { "cells": ["9+", "extra suggestions on clean text", "☐", "☐", "☐"] },
-          { "cells": ["Totals", "**hits** ___ · **misses** ___ · **false positives** ___", "", "", ""] }
+          { "cells": ["Totals", "**hits** —— · **misses** —— · **false positives** ——", "", "", ""] }
         ]
       }
     },
