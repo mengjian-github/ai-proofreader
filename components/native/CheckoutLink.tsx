@@ -1,22 +1,53 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-const Availability = createContext<{ready: boolean | null; intro: boolean}>({ready:null, intro:false});
+type Phase = 'checking' | 'available' | 'closed' | 'error';
+const Availability = createContext<{phase: Phase; intro: boolean; retry: () => void}>({
+  phase: 'checking', intro: false, retry: () => {},
+});
+
+async function checkStatus(signal: AbortSignal): Promise<Phase> {
+  const response = await fetch('/api/pay/status', {cache: 'no-store', signal});
+  if (!response.ok) return 'error';
+  const status = await response.json();
+  if (status?.ready === false || status?.checkoutReady === false || status?.checkout_ready === false || status?.keysBound === false || status?.publicSales === false || status?.mode === 'setup') return 'closed';
+  if (status?.ready === true && status.keysBound === true &&
+      (status.publicSales === undefined || status.publicSales === true) &&
+      (status.mode === 'test' || status.mode === 'live')) return 'available';
+  return 'error';
+}
 
 export function OfferProvider({children}: {children: ReactNode}) {
-  const [ready, setReady] = useState<boolean | null>(null);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/pay/status", { cache: "no-store", signal: AbortSignal.timeout(5000) })
-      .then(response => response.ok ? response.json() : null)
-      .then(status => {
-        if (active) setReady(status?.ready === true && status.keysBound === true &&
-          status.publicSales !== false && ["live", "test"].includes(status.mode));
-      })
-      .catch(() => { if (active) setReady(false); });
-    return () => { active = false; };
+  const [phase, setPhase] = useState<Phase>('checking');
+  const cancel = useRef<(() => void) | null>(null);
+  const retry = useCallback(() => {
+    if (cancel.current) return;
+    setPhase('checking');
+    const controller = new AbortController();
+    // Settle the UI independently of abort support in fetch and body readers.
+    const timer = setTimeout(() => {
+      finish('error');
+      controller.abort();
+    }, 5000);
+    function stop() {
+      clearTimeout(timer);
+      cancel.current = null;
+      controller.abort();
+    }
+    function finish(next: Phase) {
+      if (cancel.current !== stop) return;
+      clearTimeout(timer);
+      cancel.current = null;
+      setPhase(next);
+    }
+    cancel.current = stop;
+    checkStatus(controller.signal).then(finish, () => finish('error'));
   }, []);
+  useEffect(() => {
+    retry();
+    return () => cancel.current?.();
+  }, [retry]);
 
   const [intro, setIntro] = useState(false);
   useEffect(() => {
@@ -25,23 +56,35 @@ export function OfferProvider({children}: {children: ReactNode}) {
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, []);
-  return <Availability.Provider value={{ready, intro}}>{children}</Availability.Provider>;
+  return <Availability.Provider value={{phase, intro, retry}}>{children}</Availability.Provider>;
 }
 
 export function MonthlyOffer({ part }: { part: 'amount' | 'period' | 'terms' | 'result' }) {
-  const {ready, intro} = useContext(Availability);
-  const eligibleWindow = intro && (part !== 'result' || ready);
+  const {phase, intro} = useContext(Availability);
+  const eligibleWindow = intro && (part !== 'result' || phase === 'available');
   if (part === 'amount') return eligibleWindow ? '$1' : '$9.95';
   if (part === 'period') return eligibleWindow ? <><s>$9.95</s> first month<br />then $9.95/mo</> : '/month';
   const terms = <>{eligibleWindow && <>New customers only: $1 for the first month if purchased by January 8, 2027 (UTC). Otherwise $9.95 from day one. </>}Renews automatically at $9.95/month.</>;
-  if (part === 'terms') return <>{ready === false && <strong>Coming soon. </strong>}{terms}</>;
-  return <p>{ready === false && 'Checkout is currently unavailable. '}Monthly Pro includes 40 cloud editing chunks per month and Word tracked-changes export. {terms} Cancel via Pricing → Manage subscription before renewal. <a href="/pricing/">Compare paid plans</a>.</p>;
+  if (part === 'terms') return <>{phase === 'closed' && <strong>Coming soon. </strong>}{terms}</>;
+  if (phase === 'checking') return <span role="status" aria-busy="true">Checking availability…</span>;
+  return <>{phase === 'error' && <CheckFailure />}<p>{phase === 'closed' && 'Checkout is currently unavailable. '}Monthly Pro includes 40 cloud editing chunks per month and Word tracked-changes export. {terms} Cancel via Pricing → Manage subscription before renewal. <a href="/pricing/">Compare paid plans</a>.</p></>;
+}
+
+function CheckFailure() {
+  const {retry} = useContext(Availability);
+  return <span className="ss-stack ap-check-failure">
+    <span role="status">We couldn’t confirm availability.</span>{' '}
+    <button type="button" className="ss-secondary" onClick={retry}>Retry availability check</button>
+  </span>;
 }
 
 export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
-  const {ready} = useContext(Availability);
-  return <a className="ss-primary" href={ready ? `/api/pay/checkout?plan=${tier}` : undefined}
-    aria-disabled={!ready} data-shipsite-checkout data-product={tier}>
-    {ready ? label : ready === null ? "Checking availability…" : "Coming soon"}
-  </a>;
+  const {phase} = useContext(Availability);
+  if (phase === 'error') return <CheckFailure />;
+  if (phase !== 'available') return <span role="status" aria-busy={phase === 'checking'}>
+    {phase === 'checking' ? 'Checking availability…' : 'Coming soon'}
+  </span>;
+  return <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`}
+    data-shipsite-checkout data-product={tier} data-shipsite-cta data-shipsite-moment="page"
+    data-shipsite-offer={tier} data-shipsite-paywall>{label}</a>;
 }
