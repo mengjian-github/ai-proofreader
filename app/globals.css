@@ -615,7 +615,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 @media(max-width:720px) {
   .proof-panel:has(.proof-primary[aria-disabled=true][aria-busy=false]) .proof-file-button { min-height:52px; font-size:16px; background:#075953; color:white; border-color:#075953; font-weight:650 }
   .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { font-size:16px; background:#edf4f1; color:#49615f; border-color:#b6c9c6 }
-  .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true][aria-busy=false] { width:auto; height:auto; min-height:44px; padding:6px; font-size:14px; font-weight:500; }
+  .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true][aria-busy=false] { width:auto; height:auto; min-height:44px; padding:10px 16px; font-size:14px; font-weight:500; }
 }
 
 
