@@ -45,7 +45,7 @@
       "id": "examples",
       "items": [
         {
-          "body": "A doubling like \"that that\" or \"the the\" survives a tired read-through. The check marks the duplicate and suggests dropping one.",
+          "body": "A repeated-word flag calls for review, not automatic deletion.\nDelete one:\n“We analyzed the the samples.” → “We analyzed the samples.”\nOnly one article is needed before samples.\nKeep both:\n“We found that that method reduced bias.”\nThe first that introduces the finding; the second points to a specific method.",
           "title": "Repeated words"
         },
         {

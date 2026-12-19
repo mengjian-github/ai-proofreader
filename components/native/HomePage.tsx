@@ -37,6 +37,28 @@ function sectionTable(section: PageContent["sections"][number]) {
   );
 }
 
+function RepeatedWords({ body }: { body: string }) {
+  const [intro, ...examples] = body.split(/\s+(?=Delete one:|Keep both:)/);
+  const cases = examples.map(example => example.split("\n"));
+  if (cases.length !== 2 || cases.some(parts => parts.length !== 3)) return <span>{renderCopy(body)}</span>;
+  return (
+    <div className="ap-reading">
+      <p>{intro}</p>
+      <div className="ss-grid">
+        {cases.map(([label, sentence, reason]) => {
+          return (
+            <div key={label} className="ap-reading">
+              <strong>{label}</strong>
+              <p>{sentence}</p>
+              <p>{reason}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function answerBody(section: PageContent["sections"][number]) {
   const paragraphs = section.body.split(/\n\s*\n/).filter(Boolean);
   const numbered = section.id === "how-it-works";
@@ -47,7 +69,9 @@ function answerBody(section: PageContent["sections"][number]) {
         const step = numbered ? paragraph.match(match) : null;
         return <p key={index}>{step ? <><strong className="ap-step-title">{step[1]}</strong>{step[2]}</> : renderCopy(paragraph.replace(/^The editor below is/, "The editor above is"))}</p>;
       })}
-      {section.items?.length ? <ul className="ap-reading-list">{section.items.map(item => <li key={item.title}><strong>{item.title}</strong><span>{renderCopy(guidance[item.title] ?? item.body)}</span></li>)}</ul> : null}
+      {section.items?.length ? <ul className="ap-reading-list">{section.items.map(item => <li key={item.title}><strong>{item.title}</strong>{section.id === "examples" && item.title === "Repeated words" ? (
+        <RepeatedWords body={item.body} />
+      ) : <span>{renderCopy(guidance[item.title] ?? item.body)}</span>}</li>)}</ul> : null}
       {section.id === "local-processing" ? (
         <aside className="ap-privacy-facts" aria-label="Local processing facts">
           <div><strong>0</strong><span>text uploads on the free path</span></div>
