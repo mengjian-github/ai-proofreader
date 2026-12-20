@@ -42,7 +42,7 @@ export default async function PricingPage() {
           </aside>
           {free && pro && annual && thesis ? <OfferProvider><CheckoutStatus /><Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
-            <PlanCard billing="month" name={pro.name} price={<MonthlyOffer part="amount" />} period={<MonthlyOffer part="period" />} features={pro.features} featured terms={<MonthlyOffer part="terms" />}>{checkout("pro", "Get Pro monthly")}</PlanCard>
+            <PlanCard billing="month" name={pro.name} price={<MonthlyOffer part="amount" />} period={<MonthlyOffer part="period" />} features={pro.features} featured terms={<MonthlyOffer part="cardTerms" />}>{checkout("pro", "Get Pro monthly")}</PlanCard>
             <PlanCard billing="year" name={annual.name} price="$99.50" period="/year" features={annual.features} featured terms="Renews automatically at $99.50 each year ($8.29/month equivalent). No introductory discount.">{checkout("pro-annual", "Get Pro yearly")}</PlanCard>
             <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{checkout("thesis-pass", "Buy Thesis Pass")}</PlanCard>
           </Plans></OfferProvider> : null}

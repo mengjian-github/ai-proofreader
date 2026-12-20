@@ -304,7 +304,7 @@ img, svg { display: block; max-width: 100%; }
 .ap-offer-trust { text-align: left; }
 .ap-offer-trust h2 { font-size: 22px; }
 .ap-pricing-notice { margin: 20px 0 0; padding: 16px 20px; border-radius: 10px; background: var(--amber-soft); color: #51472f; }
-.ap-pricing-notice :is(h2,p,a,span) { max-width:min(100%,64ch); line-height:1.65 }
+.ap-pricing-notice :is(h2,p,a,span) { max-width:min(100%,58ch); line-height:1.65 }
 .ap-comparison { padding-block: 64px; }
 .ap-comparison h2 { margin: 0 0 22px; font-family: var(--serif); font-size: 34px; }
 .ap-comparison .ss-scroll { overflow-x: auto; border-radius: 12px; }
@@ -562,13 +562,14 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 /* Keep the plan switch and prices on the same axis as the page title. */
 .ap-pricing-page .ap-pricing-head .ap-lede,
 .ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-inline:auto; justify-self:center; text-wrap:balance }
-.ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-top:10px; max-width:58ch; color:#435958 }
+.ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-top:10px; max-width:60ch; color:#435958 }
 .ap-pricing-page .ap-pricing-head.ap-page-head { padding-block:clamp(28px,4vw,58px) 14px; gap:14px }
 .ap-pricing-page .ap-pricing-plans .ss-plan-periods { margin-top:0 }
 .ap-content-sections .ap-faq-list { margin-top:6px; max-width:100%; min-width:0 }
 .ap-content-sections .ap-faq-list p { max-width:min(100%,64ch); color:#2d484b; line-height:1.65 }
 .ap-content-sections .ap-faq-list summary { line-height:1.45; text-wrap:pretty }
-.ap-pricing-sections .ap-copy-block { min-width:0; max-width:min(100%,64ch) }
+.ap-pricing-sections .ap-copy-block { min-width:0; max-width:min(100%,60ch) }
+.ap-pricing-sections .ap-faq-list p { max-width:min(100%,60ch) }
 .ap-pricing-sections .ss-scroll { min-width:0; max-width:100% }
 .ap-pricing-sections .ss-scroll table { width:100%; margin-top:18px; border-collapse:collapse }
 .ap-pricing-sections .ss-scroll table :is(td,th) { min-width:0; padding:14px; vertical-align:top; background:white; border-bottom:1px solid #cfddda }
@@ -586,6 +587,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
   .ap-pricing-sections td:not(:first-child)::before { content:attr(data-column); font-weight:600; color:#245951 }
   .ap-pricing-sections .ss-scroll tbody td:last-child { border-bottom:0 }
 }
+.ap-pricing-page .ap-pricing-head .ap-lede { max-width:min(100%,60ch) }
 
 /* Growth-plan homepage sections: comparison tables, section figures, collapsed tool options. */
 .ap-content-sections .ss-scroll { margin-top:18px }
