@@ -20,6 +20,11 @@ async function authentic(header,bytes,secret){
   return false;
 }
 
+// A signed body may claim any project or host; only these are the ones the
+// relay verifies. Wrong values are a forged body, not a bad event: 403.
+const relayForbidden=()=>new Response(JSON.stringify({error:'forbidden'}),{status:403,headers:{'content-type':'application/json'}});
+const relayHost='aiproofreader.org';
+
 export async function deliver(request,env,json,stripe,products,live,relay){
   const secret=relay?env.OWNER_RELAY_SECRET:env.STRIPE_WEBHOOK_SECRET;
   if(relay&&!secret)return json({error:'relay_not_configured'},503);
@@ -31,12 +36,19 @@ export async function deliver(request,env,json,stripe,products,live,relay){
   let e;
   try{e=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch{return invalid()}
   const project=env.SHIPSITE_PROJECT_ID, host=new URL(request.url).host;
-  if(!e || !project || (relay && (!live || host!=='aiproofreader.org')))return invalid();
+  if(!e || !project) return relay ? relayForbidden() : invalid();
   const o=e.data?.object;
   if(relay && e.type==='shipsite.relay.probe'){
+    // Never act on the body's claim: the configured project and the verified
+    // hostname are the authority, and the request must arrive on that host.
+    if(!live || host!==relayHost || host!==new URL(request.url).hostname) return relayForbidden();
     const p=o??e.data??e;
-    return (p.shipsite_project_id??p.project_id??p.projectId??p.project)===project && p.host===host ? new Response(null,{status:204}) : invalid();
+    const claimed=p.shipsite_project_id??p.project_id??p.projectId??p.project;
+    if(claimed!==project) return relayForbidden();
+    if(p.host!==relayHost) return relayForbidden();
+    return new Response(null,{status:204,headers:{'X-Shipsite-Relay-Host':relayHost}});
   }
+  if(relay) return relayForbidden();
   if(!validId(e.id,'evt') || !positive(e.created) || e.livemode!==live || !o || (o.livemode!=null && o.livemode!==live))return invalid();
   const checkout=['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(e.type);
   const lifecycle=['customer.subscription.created','customer.subscription.updated','customer.subscription.deleted'].includes(e.type);
