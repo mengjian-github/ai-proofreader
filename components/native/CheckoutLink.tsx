@@ -91,7 +91,7 @@ export function CheckoutStatus() {
 }
 
 export default function CheckoutLink({ tier, label }: { tier: string; label: string }) {
-  const {phase} = useContext(Availability);
+  const {phase, retry} = useContext(Availability);
   const available = phase === 'available';
   return <>
     <a className="ss-primary" href={`/api/pay/checkout?plan=${tier}`}
@@ -100,7 +100,10 @@ export default function CheckoutLink({ tier, label }: { tier: string; label: str
       data-shipsite-checkout="" data-product={tier} data-shipsite-cta data-shipsite-moment="page"
       data-shipsite-offer={tier} data-shipsite-paywall>{label}</a>
     {phase === 'closed' && <span>Coming soon</span>}
-    {phase === 'checking' && <span style={{cursor: 'default'}}>Checking availability…</span>}
-    {phase === 'error' && <span style={{cursor: 'default'}}>Checkout not confirmed. Retry above the plan cards.</span>}
+    {phase === 'checking' && <span role="status" aria-busy="true" style={{cursor: 'default'}}>Checking availability…</span>}
+    {phase === 'error' && <span className="ap-check-failure">
+      <span role="alert">Checkout could not be confirmed.</span>
+      <button type="button" className="ss-secondary" onClick={retry}>Retry availability check</button>
+    </span>}
   </>;
 }

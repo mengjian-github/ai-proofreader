@@ -608,7 +608,11 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .proof-more-options summary::after { content:" +"; font-weight:700 }
 .proof-more-options[open] summary::after { content: " −" }
 .proof-more-options[open] summary { background:#e9f3f1 }
-.proof-more-options .proof-filters { margin-top:10px }
+.proof-more-options { margin-bottom:14px }
+.proof-more-options .proof-filters { margin-top:14px; gap:8px }
+.proof-more-options .proof-view-tabs { align-items:stretch; margin-top:14px; margin-bottom:14px; gap:8px }
+.proof-more-options .proof-view-tabs button { flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-align:center; text-wrap:balance }
+.proof-result button.ap-check-failure { display:inline-flex; align-items:center; justify-content:center; background:#f3f6f5; color:#245951; border-color:#718983; font-weight:600 }
 
 /* Primary action: solid, legible and shape-stable in every state. */
 .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] { min-width:0; padding:10px 22px; font-size:17px; font-weight:650; color:#ffffff; background:#5b6f72; border:1px solid #5b6f72; box-shadow:none }
