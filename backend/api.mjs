@@ -140,6 +140,11 @@ async function siteEvent(request, env) {
     const props = {};
     for (const [key, value] of Object.entries(rawProps).slice(0, 40)) {
       if (["sid", "attempt_id", "checkout_reference", "email"].includes(key)) continue;
+      // site_version_id: keep only a value the kit validated client-side against the same regex.
+      if (key === "site_version_id") {
+        if (typeof value === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(value)) props.site_version_id = value;
+        continue;
+      }
       if (["string", "number", "boolean"].includes(typeof value)) props[String(key).slice(0, 60)] = typeof value === "string" ? value.slice(0, 500) : value;
     }
     if (request.headers.get("x-shipsite-probe") === "1" || request.headers.has("x-shipsite-qa-visit") || props.probe || /bot\b|crawler|spider|HeadlessChrome/i.test(request.headers.get("user-agent") || "")) props.probe = 1;

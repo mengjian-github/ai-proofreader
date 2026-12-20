@@ -151,7 +151,10 @@ export async function deliver(request,env,json,stripe,products,live,relay){
       VALUES(?,?,?,?,?,?,?,?,unixepoch()) ON CONFLICT(id) DO UPDATE SET status=excluded.status,current_period_end=excluded.current_period_end,updated_at=excluded.updated_at`,provider,buyer,tier,customer,pass?null:provider,status,end??null,e.created));
   }
   function revenue(name,id,cents){
-    writes.push(sql(`INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,'/pricing/',?,?) ON CONFLICT(id) DO NOTHING`,id,name,JSON.stringify({tier,amount_usd:cents/100}),new Date(e.created*1000).toISOString()));
+    const p={tier,amount_usd:cents/100};
+    const sv=typeof env.SHIPSITE_EVENT_VERSION==='string'&&/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION)?env.SHIPSITE_EVENT_VERSION:'';
+    if(sv)p.site_version_id=sv;
+    writes.push(sql(`INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,'/pricing/',?,?) ON CONFLICT(id) DO NOTHING`,id,name,JSON.stringify(p),new Date(e.created*1000).toISOString()));
   }
   writes.unshift(sql('INSERT INTO payment_receipts(event_id,fingerprint,provider,revision,state_time) VALUES(?,?,?,?,?)',e.id,fingerprint,provider,(last?.revision??0)+1,time));
   const result=await env.DB.batch(writes);

@@ -23,6 +23,10 @@ export async function billing(request,env,user,json){
    if(session)props.order_id=btoa(String.fromCharCode(...digest)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
    if(request.headers.get('x-shipsite-probe')==='1')props.probe=1;
    if(mode==='test')props.test=true;
+   // Server-created events: version only from validated env, never a browser claim.
+   delete props.site_version_id;
+   const sv=typeof env.SHIPSITE_EVENT_VERSION==='string'&&/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION)?env.SHIPSITE_EVENT_VERSION:'';
+   if(sv)props.site_version_id=sv;
    await db.prepare(`INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,'/pricing/',?,?) ON CONFLICT(id) DO NOTHING`)
     .bind(id,name,JSON.stringify(props),new Date().toISOString()).run();
   }catch{console.warn('Could not record checkout event');}
