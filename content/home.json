@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes.\n\nIt is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser.\n\nDocuments up to 8,000 words are covered, thirty of them each month, and no account is needed.\n\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it.",
+      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes.\n\nIt is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser.\n\nDocuments up to 8,000 words are covered, thirty of them each month, and no account is needed.\n\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it. The result is a second pair of eyes on your draft — it marks and explains; every sentence still ends up in your voice, because nothing is written for you.",
       "id": "ai-proofreader",
       "items": [
         {

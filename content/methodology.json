@@ -14,7 +14,7 @@
     {
       "id": "method",
       "title": "The seeded-error method",
-      "body": "The method is a seeded-error comparison: start with a clean paragraph, plant a known list of errors in it, run a proofreading tool, and match every suggestion the tool makes against the planted list. Nothing is left to judgment — a suggestion either corresponds to a seed or it does not. The seeds are limited to what rule-based checks are designed to catch: spelling, punctuation and repeated words. That limit is deliberate, because it keeps the scoring mechanical."
+      "body": "The method is a seeded-error comparison: start with a clean paragraph, plant a known list of errors in it, run a proofreading tool, and match every suggestion the tool makes against the planted list. Nothing is left to judgment — a suggestion either corresponds to a seed or it does not. The seeds are limited to what rule-based checks are designed to catch: spelling, punctuation and repeated words. That limit is deliberate, because it keeps the scoring mechanical. This is the proofreading test methodology the rest of the page follows end to end, from the seeded paragraph to the scoring definitions below. It also mirrors the [Plain Language guidelines](https://www.plainlanguage.gov/guidelines/), which define the level of clear, error-free writing the seeded errors interrupt."
     },
     {
       "id": "paragraph",
@@ -69,26 +69,26 @@
     {
       "id": "how-to",
       "title": "How to test a proofreader yourself",
-      "body": "Three steps, the same for any tool.",
+      "body": "Three steps, the same for any tool. The proofreading test methodology behind them is fixed in advance, so a proofreading test methodology you run later repeats the identical steps and yields numbers you can compare against your first run.",
       "items": [
         {
           "title": "1. Copy the seeded paragraph",
-          "body": "Copy the paragraph above exactly, including the seeded errors. Do not fix anything as you go."
+          "body": "Copy the paragraph above exactly, including the seeded errors. Do not fix anything as you go. The proofreading test methodology starts with this same paragraph every time, so two runs compare only the tool, not the input."
         },
         {
           "title": "2. Paste it into a proofreader",
-          "body": "For this site, paste it into the in-browser proofreading tool on the homepage — no account needed. The same paragraph works unchanged on any other tool you want to compare."
+          "body": "For this site, paste it into the in-browser proofreading tool on the homepage — no account needed. The same paragraph works unchanged on any other tool you want to compare. The proofreading test methodology fixes this step before you see a result — you never tune the tool to the test."
         },
         {
           "title": "3. Match suggestions against the answers",
-          "body": "Go through every suggestion the tool makes and check it against the eight standard answers. Note each suggestion as a hit, a miss or a false positive, using the definitions below."
+          "body": "Go through every suggestion the tool makes and check it against the eight standard answers. Note each suggestion as a hit, a miss or a false positive, using the definitions below. The proofreading test methodology behind those definitions is strict so that two people running the test get the same numbers."
         }
       ]
     },
     {
       "id": "scoring",
       "title": "Scoring: hits, misses and false positives",
-      "body": "The scoring criteria are strict so that two people running the test get the same numbers.",
+      "body": "The scoring criteria are strict so that two people running the test get the same numbers. Every proofreading test methodology run scores against these same definitions, and the definitions are fixed in advance so no later run can reinterpret them.",
       "items": [
         {
           "title": "Hit",
@@ -194,7 +194,7 @@
     {
       "id": "limits",
       "title": "What this method does not test",
-      "body": "Rule checks do not judge grammar in context, argument or style, so the method cannot score those. Citations, numbers, equations and technical terms are skipped by design as protected content, so a seeded error there is out of scope — it is not scored as a miss. The test measures the layer of spelling, punctuation and repeated words, and says nothing about anything above it."
+      "body": "Rule checks do not judge grammar in context, argument or style, so the method cannot score those. Citations, numbers, equations and technical terms are skipped by design as protected content, so a seeded error there is out of scope — it is not scored as a miss. The test measures the layer of spelling, punctuation and repeated words, and says nothing about anything above it, which is why it never runs as a grammar benchmark such as the ones the [LanguageTool benchmark suite](https://github.com/languagetool-team/languagetool-benchmark-scripts) reports."
     },
     {
       "id": "faq",

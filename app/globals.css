@@ -232,7 +232,9 @@ img, svg { display: block; max-width: 100%; }
 .ap-home-sections .ap-copy-section:nth-child(even) { background: #edf4f1; }
 .ap-section-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .75fr); gap: 56px; align-items: start; }
 .ap-section-main h2 { max-width: 700px; margin: 0 0 16px; font-family: var(--serif); font-size: 32px; line-height: 1.22; }
-.ap-section-main > p, .ap-lede, .ap-copy p { max-width: 72ch; }
+/* Shared prose measure: every body paragraph sits inside 45-75ch, one shared
+   rule for the home copy sections and the ap-copy legal pages alike. */
+.ap-section-main > p, .ap-lede, .ap-copy p { max-width: 60ch; }
 .ap-section-main > p { margin: 0; color: #334f58; font-size: 18px; line-height: 1.7; }
 .ap-section-aside { display: grid; gap: 20px; padding: 22px; border-radius: 12px; background: var(--seafoam); }
 .ap-section-aside h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.35; }
