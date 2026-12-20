@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes.\n\nIt is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser.\n\nDocuments up to 8,000 words are covered, thirty of them each month, and no account is needed.\n\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it. The result is a second pair of eyes on your draft — it marks and explains; every sentence still ends up in your voice, because nothing is written for you.",
+      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes.\n\nIt is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser.\n\nDocuments up to 8,000 words are covered, thirty of them each month, and no account is needed.\n\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it. The result is a second pair of eyes on your draft — it marks and explains; every sentence still ends up in your voice, because nothing is written for you.\n\nBecause the AI proofreader runs on rules that ship with the page, a second pass over the same draft returns the same suggestions: the check is repeatable, not a roll of the dice.",
       "id": "ai-proofreader",
       "items": [
         {
@@ -121,7 +121,7 @@
       }
     },
     {
-      "body": "The check is deliberately narrow, and it says so. Rules catch common errors in spelling, punctuation, spacing and sentence length, and review each one in context. Where a task needs judgement, argument or outside knowledge, the honest answer is that the tool stops.",
+      "body": "The check is deliberately narrow, and it says so. Rules catch common errors in spelling, punctuation, spacing and sentence length, and review each one in context. Where a task needs judgement, argument or outside knowledge, the honest answer is that the tool stops. That narrowness is exactly what an AI proofreader at submission time should be: your sentences, claims and citations are left untouched, so the revision trail you show your supervisor stays yours.",
       "id": "can-and-cannot",
       "title": "What it can and cannot check",
       "table": {
@@ -159,7 +159,7 @@
       }
     },
     {
-      "body": "A deep rewriting tool has its place, but not at the proofreading stage. This essay proofreader is deliberately small: it finds surface errors and hands every decision back to you, so the voice in the paper stays yours. If a paragraph needs restructuring, no honest proofreader will do it—that work stays with you and your supervisor. To see what the checker catches, try the [proofreading test](/methodology/) and compare its suggestions with the answer key.",
+      "body": "A deep rewriting tool has its place, but not at the proofreading stage. This essay proofreader is deliberately small: it finds surface errors and hands every decision back to you, so the voice in the paper stays yours. If a paragraph needs restructuring, no honest proofreader will do it—that work stays with you and your supervisor. To see what the checker catches, try the [proofreading test](/methodology/) and compare its suggestions with the answer key. Professional style guides draw the same line: the [UNC Writing Center's editing and proofreading guide](https://writingcenter.unc.edu/tips-and-tools/editing-and-proofreading/) treats proofreading as the final surface pass rather than a restructure, which is precisely the stage an AI proofreader is built for.",
       "id": "vs-rewriting",
       "title": "How this differs from deep rewriting tools",
       "table": {
@@ -197,7 +197,7 @@
       }
     },
     {
-      "body": "Use the essay proofreader on a draft you have already written. It checks the language and presentation; it does not write the essay, judge your argument or check your sources.",
+      "body": "Use the essay proofreader on a draft you have already written. It checks the language and presentation; it does not write the essay, judge your argument or check your sources. For a long manuscript, run the AI proofreader section by section and keep each report, so every flagged spot gets a decision before the final version goes out.",
       "id": "essay-steps",
       "items": [
         {
@@ -243,7 +243,7 @@
       "question": "How do I get Word tracked changes for my supervisor?"
     },
     {
-      "answer": "No. It checks your text against rules in your browser. It does not download a language model or call a cloud service.",
+      "answer": "No. It checks your text against rules in your browser. It does not download a language model or call a cloud service, so the AI proofreader works the same way even when you are offline.",
       "question": "Does the free proofreader use an AI model?"
     },
     {
