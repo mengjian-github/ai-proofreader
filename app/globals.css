@@ -448,12 +448,38 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-home-sections.ss-lines,.ap-content-sections.ss-lines { row-gap:0 }
 .ap-home-sections .ss-section,.ap-content-sections .ss-section { padding-block:clamp(32px,4vw,56px) }
 .ap-home-sections .ss-section + .ss-section,.ap-content-sections .ss-section + .ss-section { border-top:1px solid #dbe4e3 }
+
+/* A reading section with nothing beside its prose centres its 80ch column in the
+   kit container instead of leaving an empty half of it; prose with an aside beside
+   it keeps its measure and fills the container's second column. */
+@media (min-width:961px) {
+  .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size:min(100%,var(--ss-measure)) }
+  .ss-section[data-reading]:not([data-brief]) .ss-head { max-inline-size:min(100%,var(--ss-lead)) }
+}
 .ap-home-sections .ss-section h2,.ap-page .ss-section h2 { font:560 clamp(27px,2.5vw,36px)/1.18 var(--serif); letter-spacing:-.024em; color:var(--ap-ink); margin:0 }
 .ap-home-sections .ap-reading,.ap-copy-block,.ap-copy-block :is(ol,ul) { display:grid; gap:16px; min-width:0; overflow-wrap:anywhere }
 .ap-home-sections :is(.ss-section,.ss-body,.ss-flow) { row-gap:20px }
 .ap-home-sections :is(.ap-reading,.ap-faq-list), .ap-copy-block, .ap-copy-block > p,.ap-page .ap-lede,.ap-section-intro { max-width:45ch; line-height:1.65 }
 .ap-page .ap-reading-grid,.ap-page .ap-page-head,.ap-page .ap-pricing-plans .ss-container { width:var(--ap-width); max-width:100%; margin-inline:auto; padding-inline:0; display:grid; gap:18px; justify-content:stretch }
 .ap-page .ap-reading-grid { max-width:min(100%,840px) }
+/* Reading text keeps one measure: the grid cell is 840px, the paragraphs (and any copy block inside it) take the
+   kit's 80ch measure, centred in it — so a section with nothing beside its prose has no empty half on the right. */
+.ap-page .ap-reading-grid > .ap-copy-block,
+.ap-page .ap-reading-grid > .ap-copy-block > p { max-width:min(100%, var(--ss-measure)) }
+/* A content section's reading grid keeps the kit's 80ch measure and centres it in the page's 840px grid cell (kit:
+   Section centres the same measure when it has nothing beside the prose), instead of a 45ch paragraph flush left inside
+   it. Sections that are already wide — a FAQ, a table, the methodology's 66ch measure — keep their own width and stay
+   centred. */
+@media (min-width:961px) {
+  .ap-page .ap-content-sections .ss-section > .ap-reading-grid:not(:has(.ap-faq-list)) {
+    max-width: 100%;
+    justify-content: center;
+  }
+  .ap-page .ap-content-sections .ap-copy-block,
+  .ap-page .ap-content-sections .ap-copy-block > p {
+    max-width: min(100%, var(--ss-measure));
+  }
+}
 .ap-page-head h1,.ap-page-head .ap-lede,.ap-section-intro { margin:0 }
 .ap-page .ap-page-head { padding-block:clamp(40px,4vw,64px) 26px }
 .ap-legal-page .ap-page-head { background:none }
