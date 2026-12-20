@@ -640,3 +640,11 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
   #score-sheet th{overflow-wrap:normal;word-break:normal;white-space:normal}
   #score-sheet tbody tr:last-child>:first-child{overflow-wrap:normal}
 }
+
+/* Methodology page: reading measure + mobile score-sheet cell labels (320–1440) */
+.ap-page .ap-methodology-sections .ss-section > .ap-reading-grid {max-width:min(100%,66ch);margin-inline:auto}
+.ap-methodology-sections .ap-copy-block, .ap-methodology-sections .ap-copy-block > p {max-width:100%}
+@media (max-width:760px){
+ .ap-methodology-sections #score-sheet tbody tr:not(:last-child)>td[data-column]::before {content:attr(data-column); display:block;font-weight:700; margin-bottom:4px}
+ .ap-methodology-sections #score-sheet tbody tr:not(:last-child)>td:nth-child(n+3)::before {display:inline; margin-right:8px}
+}
