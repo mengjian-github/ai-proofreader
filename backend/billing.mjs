@@ -43,7 +43,12 @@ export async function billing(request,env,user,json){
   if(path==='return')return redirect('/?checkout=success');
   const row=user&&await db.prepare(`SELECT * FROM subscriptions WHERE user_id=? AND status IN ('active','trialing') AND current_period_end>? ORDER BY updated_at DESC LIMIT 1`).bind(user.id,now()).first();
   if(path==='plan'){
-   const tier=row?.tier_id||'free';return json({offers:[{plan:'pro',ends_at:offerEnd,active:offerActive()}],current:tier,tier,paid:!!row,limits:plans[tier],plans,publicSales:true,billingRequired:true});
+   const offers=[{plan:'pro',ends_at:offerEnd,active:offerActive()}];
+   // Cookie-free visitors: only the free plan and public limits. Buyer identity
+   // and private grants (their tier, paid flag, paid-tier limits) are visible
+   // only to a verified session.
+   if(!user)return json({offers,current:'free',tier:'free',paid:false,limits:plans.free,plans:{free:plans.free},publicSales:true,billingRequired:true});
+   const tier=row?.tier_id||'free';return json({offers,current:tier,tier,paid:!!row,limits:plans[tier],plans,publicSales:true,billingRequired:true});
   }
   if(!['checkout','portal'].includes(path))return json({error:'not_found'},404);
   const tier=url.searchParams.get('plan');
