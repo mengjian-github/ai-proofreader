@@ -69,19 +69,19 @@
     {
       "id": "how-to",
       "title": "How to test a proofreader yourself",
-      "body": "Three steps, the same for any tool. The proofreading test methodology behind them is fixed in advance, so a proofreading test methodology you run later repeats the identical steps and yields numbers you can compare against your first run.",
+      "body": "Three steps, the same for any tool. The method is fixed in advance, so a run you do later repeats these identical steps and yields numbers you can compare against your first run.",
       "items": [
         {
           "title": "1. Copy the seeded paragraph",
-          "body": "Copy the paragraph above exactly, including the seeded errors. Do not fix anything as you go. The proofreading test methodology starts with this same paragraph every time, so two runs compare only the tool, not the input."
+          "body": "Copy the paragraph above exactly, including the seeded errors. Do not fix anything as you go. Every run starts with this same paragraph, so two runs compare only the tool, not the input."
         },
         {
           "title": "2. Paste it into a proofreader",
-          "body": "For this site, paste it into the in-browser proofreading tool on the homepage — no account needed. The same paragraph works unchanged on any other tool you want to compare. The proofreading test methodology fixes this step before you see a result — you never tune the tool to the test."
+          "body": "For this site, paste it into the in-browser proofreading tool on the homepage — no account needed. The same paragraph works unchanged on any other tool you want to compare. This step is fixed before you see a result — you never tune the tool to the test."
         },
         {
           "title": "3. Match suggestions against the answers",
-          "body": "Go through every suggestion the tool makes and check it against the eight standard answers. Note each suggestion as a hit, a miss or a false positive, using the definitions below. The proofreading test methodology behind those definitions is strict so that two people running the test get the same numbers."
+          "body": "Go through every suggestion the tool makes and check it against the eight standard answers. Note each suggestion as a hit, a miss or a false positive, using the definitions below. Those definitions are strict so that two people running the test get the same numbers."
         }
       ]
     },
