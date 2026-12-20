@@ -304,6 +304,7 @@ img, svg { display: block; max-width: 100%; }
 .ap-offer-trust { text-align: left; }
 .ap-offer-trust h2 { font-size: 22px; }
 .ap-pricing-notice { margin: 20px 0 0; padding: 16px 20px; border-radius: 10px; background: var(--amber-soft); color: #51472f; }
+.ap-pricing-notice :is(h2,p,a,span) { max-width:min(100%,64ch); line-height:1.65 }
 .ap-comparison { padding-block: 64px; }
 .ap-comparison h2 { margin: 0 0 22px; font-family: var(--serif); font-size: 34px; }
 .ap-comparison .ss-scroll { overflow-x: auto; border-radius: 12px; }
@@ -448,7 +449,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-home-sections .ss-section h2,.ap-page .ss-section h2 { font:560 clamp(27px,2.5vw,36px)/1.18 var(--serif); letter-spacing:-.024em; color:var(--ap-ink); margin:0 }
 .ap-home-sections .ap-reading,.ap-copy-block,.ap-copy-block :is(ol,ul) { display:grid; gap:16px; min-width:0; overflow-wrap:anywhere }
 .ap-home-sections :is(.ss-section,.ss-body,.ss-flow) { row-gap:20px }
-.ap-home-sections :is(.ap-reading,.ap-faq-list), .ap-copy-block, .ap-copy-block > p,.ap-page .ap-lede,.ap-section-intro { max-width:74ch; line-height:1.65 }
+.ap-home-sections :is(.ap-reading,.ap-faq-list), .ap-copy-block, .ap-copy-block > p,.ap-page .ap-lede,.ap-section-intro { max-width:64ch; line-height:1.65 }
 .ap-page .ap-reading-grid,.ap-page .ap-page-head,.ap-page .ap-pricing-plans .ss-container { width:var(--ap-width); max-width:100%; margin-inline:auto; padding-inline:0; display:grid; gap:18px; justify-content:stretch }
 .ap-page .ap-reading-grid { max-width:min(100%,840px) }
 .ap-page-head h1,.ap-page-head .ap-lede,.ap-section-intro { margin:0 }
@@ -561,13 +562,14 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 /* Keep the plan switch and prices on the same axis as the page title. */
 .ap-pricing-page .ap-pricing-head .ap-lede,
 .ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-inline:auto; justify-self:center; text-wrap:balance }
-.ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-top:10px; max-width:68ch; color:#435958 }
+.ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-top:10px; max-width:58ch; color:#435958 }
 .ap-pricing-page .ap-pricing-head.ap-page-head { padding-block:clamp(28px,4vw,58px) 14px; gap:14px }
 .ap-pricing-page .ap-pricing-plans .ss-plan-periods { margin-top:0 }
 .ap-content-sections .ap-faq-list { margin-top:6px; max-width:100%; min-width:0 }
-.ap-content-sections .ap-faq-list p { max-width:70ch; color:#2d484b; line-height:1.65 }
+.ap-content-sections .ap-faq-list p { max-width:min(100%,64ch); color:#2d484b; line-height:1.65 }
 .ap-content-sections .ap-faq-list summary { line-height:1.45; text-wrap:pretty }
-.ap-pricing-sections .ap-copy-block,.ap-pricing-sections .ss-scroll { min-width:0; max-width:100% }
+.ap-pricing-sections .ap-copy-block { min-width:0; max-width:min(100%,64ch) }
+.ap-pricing-sections .ss-scroll { min-width:0; max-width:100% }
 .ap-pricing-sections .ss-scroll table { width:100%; margin-top:18px; border-collapse:collapse }
 .ap-pricing-sections .ss-scroll table :is(td,th) { min-width:0; padding:14px; vertical-align:top; background:white; border-bottom:1px solid #cfddda }
 .ap-pricing-sections .ss-scroll table th { background:#e9f3f1; text-align:left }

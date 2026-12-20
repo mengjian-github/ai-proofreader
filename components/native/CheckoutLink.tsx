@@ -67,7 +67,7 @@ export function MonthlyOffer({ part }: { part: 'amount' | 'period' | 'terms' | '
   const eligibleWindow = intro && (part !== 'result' || phase === 'available');
   if (part === 'amount') return eligibleWindow ? '$1' : '$9.95';
   if (part === 'period') return eligibleWindow ? <><s>$9.95</s> first month<br />then $9.95/mo</> : '/month';
-  const terms = <>{eligibleWindow && <>New customers only: $1 for the first month if purchased by January 8, 2027 (UTC). Otherwise $9.95 from day one. </>}Renews automatically at $9.95/month.</>;
+  const terms = <>{eligibleWindow && <>New customers only: $1 for the first month if purchased by January 8, 2027 (UTC). Otherwise $9.95 from day one. </>}After the first month or outside that offer, the price is $9.95/month.</>;
   if (part === 'terms') return <>{phase === 'closed' && <strong>Coming soon. </strong>}{terms}</>;
   if (phase === 'checking') return <span role="status" aria-busy="true">Checking availability…</span>;
   return <>{phase === 'error' && <CheckFailure />}<p>{phase === 'closed' && 'Checkout is currently unavailable. '}Monthly Pro includes 40 cloud editing chunks per month and Word tracked-changes export. {terms} Cancel via Pricing → Manage subscription before renewal. <a href="/pricing/">Compare paid plans</a>.</p></>;
