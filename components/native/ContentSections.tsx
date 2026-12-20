@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { findRoute, type Route } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { Faq, Section, type FaqEntry } from "@/components/Layout";
-import { renderCopy, type CopyBlock } from "./CopyText";
+import { renderCopy } from "./CopyText";
 
 type SectionData = {
   id: string;
