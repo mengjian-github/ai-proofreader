@@ -483,7 +483,9 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-page .ap-page-head { padding-block:clamp(40px,4vw,64px) 26px }
 .ap-legal-page .ap-page-head { background:none }
 .ap-reading-list { display:grid; gap:16px; margin:4px 0 0; padding:0; list-style:none }
-.ap-reading-list li { display:grid; grid-template-columns:minmax(140px,1fr) minmax(0,2.3fr); align-items:baseline; gap:8px 24px; padding-top:16px; border-top:1px solid #dbe4e3 }
+.ap-reading-list li { display:block; padding-top:16px; border-top:1px solid #dbe4e3; line-height:1.55 }
+.ap-reading-list li > strong { margin-inline-end:8px }
+.ap-reading-list li > span { display:inline }
 .ap-reading-list strong,.ap-copy-block strong { color:#19524d }
 .ap-faq-list summary { padding:16px 0; font-weight:650; cursor:pointer }
 .ap-faq-list details { border-bottom:1px solid #d5dfde }
@@ -537,7 +539,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
   .proof-result .proof-export-actions button,.proof-suggestion-actions button { flex:1 1 auto }
   .proof-suggestion-actions [data-action=dictionary] { flex-basis:100% }
   .proof-summary { font-size:15px; gap:6px 14px }
-  .ap-reading-list li { grid-template-columns:minmax(0,1fr) }
+  .ap-reading-list li { padding-top:14px }
   .ap-footer .ap-footer-grid { gap:18px 14px }
   .ap-footer .ap-footer-group a { min-height:40px; overflow-wrap:anywhere; font-size:16px }
 }
@@ -563,6 +565,11 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-copy-points { display:grid; gap:0.4em }
 .ap-copy-points > li + li { margin-block-start:0.4em }
 .ap-copy-points li p { margin-block:0.25em 0 }
+/* A step is its own point too: the same room between steps as between points,
+   and between a step's title and its body. */
+.ap-copy-steps { display:grid; gap:0.4em; margin-block:0.4em; padding-inline-start:1.4em }
+.ap-copy-steps > li + li { margin-block-start:0.4em }
+.ap-copy-steps li p { margin-block:0.25em 0 }
 /* A section whose prose is one short line beside a wide table or list leaves a
    whole empty column beside it (an accident of the grid): the short lead leads
    above and spans the columns instead, the wide part follows at its own width. */

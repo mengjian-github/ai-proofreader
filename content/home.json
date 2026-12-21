@@ -51,11 +51,11 @@
         },
         {
           "title": "What the check marked",
-          "body": "Six spelling suggestions: completeted → completed, survay → survey, recieved → received, improvment → improvement, stastistically → statistically, significent → significant. One repeated-word flag: \"The the\" → \"The\". Each arrives with its reason and waits for your accept or reject."
+          "body": "Six spelling fixes: completeted → completed, survay → survey, recieved → received, improvment → improvement, stastistically → statistically, significent → significant. One repeated word: \"The the\" → \"The\"."
         },
         {
           "title": "What it left alone",
-          "body": "The citation \"Silva et al. (2019)\" and \"p < 0.05\" are protected ranges and come back exactly as written. No sentence is reworded, and no suggestion is applied until you choose it."
+          "body": "The citation \"Silva et al. (2019)\" and \"p < 0.05\" are protected and come back unchanged. No sentence is reworded; nothing is applied until you choose it."
         }
       ]
     },

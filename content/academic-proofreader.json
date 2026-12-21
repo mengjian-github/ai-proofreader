@@ -19,7 +19,7 @@
     {
       "id": "three-checks",
       "title": "Three checks you can run in the browser",
-      "body": "A browser tool needs no account and no upload to run three mechanical checks. Each one produces suggestions you review one by one: every suggestion shows the original text, the proposed fix and the reason, and you accept or reject it individually. Nothing is applied to the whole paragraph at once.",
+      "body": "A browser tool needs no account and no upload to run three mechanical checks. Each one produces suggestions rather than a rewritten paragraph, so the text you copy back carries only the changes you accepted. Nothing is applied to the whole paragraph at once.",
       "items": [
         {
           "title": "1. Spelling against the dictionary",
