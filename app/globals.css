@@ -558,6 +558,22 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-inline-links { margin:0 }
 .ap-inline-links a { color:#165c56; text-decoration:underline; text-underline-offset:4px; font-weight:650 }
 .ap-copy-list-items li p { margin-top:6px }
+/* Each copy point is its own claim and needs its own room: at least 0.4em of
+   space between items, plus space between a point's title and its body. */
+.ap-copy-points { display:grid; gap:0.4em }
+.ap-copy-points > li + li { margin-block-start:0.4em }
+.ap-copy-points li p { margin-block:0.25em 0 }
+/* A section whose prose is one short line beside a wide table or list leaves a
+   whole empty column beside it (an accident of the grid): the short lead leads
+   above and spans the columns instead, the wide part follows at its own width. */
+.ss-body[data-aside]:has(> .ss-flow > p:only-child) {
+  display:flex;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  align-items:stretch;
+}
+.ss-body[data-aside]:has(> .ss-flow > p:only-child) > .ss-flow { flex-basis:100% }
+.ss-body[data-aside]:has(> .ss-flow > p:only-child) > aside { flex-basis:100%; min-inline-size:0 }
 .ap-page .ap-contact-form .ss-primary { justify-self:start; width:auto; min-width:min(210px,100%) }
 @media(max-width:400px){.proof-panel .proof-editor-head { gap:4px }.proof-panel .proof-label { font-size:16px }.proof-panel .proof-editor-head .proof-count { font-size:13px }}
 

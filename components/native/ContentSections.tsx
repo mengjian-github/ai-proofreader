@@ -70,7 +70,7 @@ const sectionBody = (section: SectionData, index: number) => (
       ) : (
         <ul className="ap-copy-points">
           {section.items.map((item, itemIndex) => (
-            <li key={`${item.title}-${itemIndex}`} id={itemIndex === 0 && section.id === "second-material" ? "punctuation-passage" : undefined}>
+            <li key={`${item.title}-${itemIndex}`}>
               <strong>{item.title}</strong>
               <p>{renderCopy(item.body)}</p>
             </li>
@@ -98,7 +98,7 @@ const sectionBody = (section: SectionData, index: number) => (
             </thead>
             <tbody>
               {section.table.rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
+                <tr key={rowIndex} id={section.id === "second-material" && rowIndex === 0 ? "punctuation-passage" : undefined}>
                   {row.cells.map((cell, cellIndex) => (
                     <td key={cellIndex} data-column={section.table?.columns[cellIndex]}>
                       {renderCopy(cell)}
@@ -150,7 +150,7 @@ const asideFrom = (section: SectionData): React.ReactNode => {
           </thead>
           <tbody>
             {section.table.rows.map((row, rowIndex) => (
-              <tr key={rowIndex}>
+              <tr key={rowIndex} id={section.id === "second-material" && rowIndex === 0 ? "punctuation-passage" : undefined}>
                 {row.cells.map((cell, cellIndex) => (
                   <td key={cellIndex} data-column={section.table?.columns[cellIndex]}>
                     {renderCopy(cell)}
