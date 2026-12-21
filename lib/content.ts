@@ -155,15 +155,39 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+function sentences(value: string): string {
+  return (value.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
     .trim();
+}
+
+// A line the copy opens with "## " is a subheading of its section. The prose
+// sanitiser runs text together sentence by sentence, which would swallow such a
+// line into the sentence before it, so each one is kept as its own paragraph
+// ("## Title") for the renderer to draw as a heading instead of a marker.
+const SUBHEADING_LINE = /^[ \t]*#{2,}[ \t]+/m;
+
+function sanitizeProse(value: string): string {
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  if (!normalized) return "";
+  if (!SUBHEADING_LINE.test(normalized)) return sentences(normalized);
+  const parts: string[] = [];
+  normalized.split(SUBHEADING_LINE).forEach((segment, index) => {
+    if (index === 0) {
+      const before = sentences(segment);
+      if (before) parts.push(before);
+      return;
+    }
+    const lineBreak = segment.indexOf("\n");
+    const title = (lineBreak === -1 ? segment : segment.slice(0, lineBreak)).replace(/\s+/g, " ").trim();
+    const rest = lineBreak === -1 ? "" : sentences(segment.slice(lineBreak + 1));
+    if (title) parts.push(`## ${title}`);
+    if (rest) parts.push(rest);
+  });
+  return parts.join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {
