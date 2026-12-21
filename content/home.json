@@ -41,6 +41,45 @@
       "title": "The editor stays on your first screen"
     },
     {
+      "id": "essay-paragraph-test",
+      "title": "Essay proofreading in practice: what the check marked",
+      "body": "This is a real paragraph run through the AI proofreader above, with every finding listed below the tool exactly as the check returns it. Nothing here is rewritten: the original wording stays until you accept a change.\n\nPaste it yourself and the same rules fire on the same words, because the essay proofreading runs on rules that ship with the page rather than a model that guesses.",
+      "items": [
+        {
+          "title": "The paragraph",
+          "body": "\"Participants completeted the survay on time. The the group that recieved the intervention improved, and the improvment was stastistically significent. As Silva et al. (2019) note, p < 0.05 was taken as the threshold.\""
+        },
+        {
+          "title": "What the check marked",
+          "body": "Six spelling suggestions: completeted → completed, survay → survey, recieved → received, improvment → improvement, stastistically → statistically, significent → significant. One repeated-word flag: \"The the\" → \"The\". Each arrives with its reason and waits for your accept or reject."
+        },
+        {
+          "title": "What it left alone",
+          "body": "The citation \"Silva et al. (2019)\" and \"p < 0.05\" are protected ranges and come back exactly as written. No sentence is reworded, and no suggestion is applied until you choose it."
+        }
+      ]
+    },
+    {
+      "id": "suggestion-to-reject",
+      "title": "One suggestion worth rejecting, and why",
+      "body": "Not every flag deserves a fix. This one is a readability suggestion from the same run, and the right decision is to reject it.",
+      "items": [
+        {
+          "title": "The suggestion",
+          "body": "The check flags the sentence \"The primary outcome was defined as the change in score from baseline to week twelve, which is the measure the trial was powered on.\" as long, and suggests splitting it after \"baseline\"."
+        },
+        {
+          "title": "Why reject it",
+          "body": "The sentence states one definition: the measure and the reason the trial was powered on belong together, and a split would separate them. Rejecting keeps your original wording everywhere, on screen and in the text you copy — which is exactly what an AI essay proofreader at submission time should let you do."
+        }
+      ]
+    },
+    {
+      "id": "try-your-essay",
+      "title": "Paste your own essay above",
+      "body": "Take the paragraph above, or your own draft, and paste it into the editor at the top of this page. The check marks what looks wrong, explains each reason, and leaves every accept or reject choice with you."
+    },
+    {
       "body": "A paper proofreader can only be trusted if you can see what it looks for. These are the kinds of changes the local check marks in a typical academic manuscript paragraph. Each one is shown to you with its reason before anything is applied. To score any proofreader yourself, follow the [proofreading test methodology](/methodology) with seeded errors and answer keys.",
       "id": "examples",
       "items": [
