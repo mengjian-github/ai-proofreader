@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-21 · 正式付款通知修复后不提前开通销售，也不设置 PAYMENT_RELAY_VERIFIED，不改动配置、供应商、价格、产品、UI 或任何真实交易。 — owner's words: "Do not enable sales prematurely or set PAYMENT_RELAY_VERIFIED. No configuration, provider, price, product, UI or real transaction changes." — examples, not rules: Do not enable sales prematurely or set PAYMENT_RELAY_VERIFIED; No configuration, provider, price, product, UI or real transaction changes — why: The operator wants the fulfillment bug fixed and verified offline without flipping the site live or changing anything commercial. (from owner)
+- 2026-12-21 · 用离线测试覆盖探针、错主机/项目、签名有效的支付只授权一次、直连重放、DB 重试失败、外部买家、续费和退款，并保留此前的编辑，成功后正常 QA 自动发布。 — owner's words: "Test offline exact probe and wrong host/project, signed valid payment grants once with {received:true}, direct replay, failed DB retry, foreign buyer, renewal, refunds. Preserve previous edits, normal QA auto-publish on success." — examples, not rules: signed valid payment grants once with {received:true}; direct replay; failed DB retry; foreign buyer — why: The operator wants proof the grant-once and dedup behavior holds across all payment event shapes before publishing. (from owner)
 
 ## Never do
 _(none yet)_

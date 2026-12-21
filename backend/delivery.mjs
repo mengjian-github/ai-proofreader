@@ -48,7 +48,18 @@ export async function deliver(request,env,json,stripe,products,live,relay){
     if(p.host!==relayHost) return relayForbidden();
     return new Response(null,{status:204,headers:{'X-Shipsite-Relay-Host':relayHost}});
   }
-  if(relay) return relayForbidden();
+  if(relay){
+    // A real relayed event continues only when it is live, arrives on this
+    // site's own production host and is tagged for this exact project. Any
+    // other body is foreign or forged: 403 before a single ledger read.
+    // Everything after this line is the shared durable direct delivery, which
+    // insists on the local order, buyer, plan/price, amount, currency,
+    // subscription/refund ownership and livemode, and dedups on the same
+    // payment_receipts ledger the direct webhook uses.
+    if(!live || host!==relayHost) return relayForbidden();
+    const claims=[e.shipsite_project_id,e.metadata?.shipsite_project_id,o?.shipsite_project_id,o?.project_id,o?.projectId,o?.project,o?.metadata?.shipsite_project_id,o?.subscription_details?.metadata?.shipsite_project_id].filter(v=>v!=null);
+    if(!claims.length || claims.some(v=>v!==project)) return relayForbidden();
+  }
   if(!validId(e.id,'evt') || !positive(e.created) || e.livemode!==live || !o || (o.livemode!=null && o.livemode!==live))return invalid();
   const checkout=['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(e.type);
   const lifecycle=['customer.subscription.created','customer.subscription.updated','customer.subscription.deleted'].includes(e.type);
