@@ -16,7 +16,7 @@ export default async function MethodologyPage() {
             <h2>Run it on the tool</h2>
             <p>Paste the seeded paragraph into the in-browser proofreader — free, no account, nothing uploaded.</p>
             <a className="ss-primary" href="/#proofreader">Proofread the paragraph</a>
-            <p className="ap-inline-links">Related: <a href="/about/">About this tool</a> · <a href="/pricing/">Pricing</a></p>
+            <p className="ap-inline-links">Related: <a href="/academic-proofreader/">What academic proofreading checks, and what you check yourself</a> · <a href="/about/">About this tool</a> · <a href="/pricing/">Pricing</a></p>
           </div>
         </section>
       </main>

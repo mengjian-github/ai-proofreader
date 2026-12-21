@@ -1,0 +1,98 @@
+{
+  "title": "Academic Proofreader: What It Checks and What You Check",
+  "description": "What academic proofreading checks, which checks a browser tool can really run on your paper, and what you still have to check yourself.",
+  "h1": "What academic proofreading checks, and what you check yourself",
+  "heroText": "Academic proofreading covers the mechanics of the language in your paper — spelling, punctuation, repeated words and over-long sentences. Argument, citation formatting and journal style stay with the author. So a proofreader takes the mechanical half of a final read, and you keep the academic half. This page shows which checks a browser tool can really run, which it cannot, and how to do your half in order. When you are ready to try, paste a paragraph straight into the [homepage editor](/#proofreader).",
+  "ctas": [
+    {
+      "label": "Paste a paragraph in the editor",
+      "href": "/#proofreader",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-checks",
+      "title": "What academic proofreading checks",
+      "body": "Before submission, a paper needs two different passes, and it helps to separate them. The language pass looks for spelling errors, punctuation faults, accidental repeated words and sentences that have grown too long to follow. The scholarly pass looks at whether the argument holds, whether citations are formatted the way the journal requires, and whether the terminology is consistent with your field. A proofreader can take the language pass; the scholarly pass is yours.\n\nWithin the language pass there is one rule that matters more than any single check: citations, numbers, equations and technical terms must come back exactly as written. A suggestion that silently alters a reference, moves a decimal, rewrites a formula or swaps one technical term for another is worse than no suggestion, because it changes meaning under the guise of tidying prose. That is why the checks below leave that content untouched and the [methodology page](/methodology/) tests for it explicitly."
+    },
+    {
+      "id": "three-checks",
+      "title": "Three checks you can run in the browser",
+      "body": "A browser tool needs no account and no upload to run three mechanical checks. Each one produces suggestions you review one by one: every suggestion shows the original text, the proposed fix and the reason, and you accept or reject it individually. Nothing is applied to the whole paragraph at once.",
+      "items": [
+        {
+          "title": "1. Spelling against the dictionary",
+          "body": "Each word is matched against a dictionary, so a slip like \"reserch\" for \"research\" is flagged with the correction and the reason. Example: \"The reserch team submited their manuscript\" → both misspellings flagged, one suggestion each."
+        },
+        {
+          "title": "2. Punctuation",
+          "body": "Missing commas in a list and missing end punctuation are the faults the punctuation check looks for. Example: \"the data had been collected analyzed and reviewed\" → suggested as \"collected, analyzed and reviewed\"; a sentence ending without its period is flagged the same way."
+        },
+        {
+          "title": "3. Repeated words",
+          "body": "A word typed twice in a row is flagged for deletion of one copy. Example: \"and and asked for a clearer description\" → delete one \"and\". On top of the three checks, a readability note points at sentences that have grown long enough to hurt comprehension, so you can split them yourself rather than have the tool rewrite them."
+        }
+      ]
+    },
+    {
+      "id": "not-checked",
+      "title": "What the tool does not check",
+      "body": "Five things are deliberately out of scope, each paired with the check you do alone. Saying this plainly is part of the deal: a tool that implied it had checked your argument would be a tool you could not trust on the things it does check.",
+      "items": [
+        {
+          "title": "Argument and logic",
+          "body": "The tool reads sentences, not claims. You check alone whether the reasoning holds and the sections follow from the evidence."
+        },
+        {
+          "title": "Citation formatting",
+          "body": "References are protected, never restructured. You compare each citation against the journal's author guidelines yourself."
+        },
+        {
+          "title": "Journal style",
+          "body": "House style — headings, abbreviations, capitalisation conventions — is the journal's, not the tool's. You check the author guidelines again for these."
+        },
+        {
+          "title": "Plagiarism or AI detection",
+          "body": "The tool runs no similarity index and no detector. Originality is your responsibility and your institution's."
+        },
+        {
+          "title": "Fact-checking",
+          "body": "Numbers, units and technical terms are left exactly as written — which means no suggestion will ever correct a wrong figure. You confirm numbers, units and terms against your own data."
+        }
+      ]
+    },
+    {
+      "id": "paste-no-upload",
+      "title": "Paste, no upload",
+      "body": "You use the editor on the [homepage](/#proofreader) in four steps: paste a paragraph or a draft into the editor, run the check, review each suggestion — original, fix and reason — accepting or rejecting it one by one, then copy the confirmed text back into your document. There is no account and no upload step: the text is processed locally in your browser and is not sent to a server during editing, exactly as the [privacy page](/privacy/) describes. No free tier promise is attached to this step beyond the check itself completing."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one paragraph through the checks",
+      "body": "The paragraph below is the seeded test paragraph from the [methodology page](/methodology/), run through the current live tool. Copy it as-is if you want to reproduce the run yourself.\n\n\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September\"\n\nWhat the run returned, verbatim:\n\n- \"reserch\" → \"research\" — spelling.\n- \"submited\" → \"submitted\" — spelling.\n- \"collected analyzed and reviewed\" → \"collected, analyzed and reviewed\" — punctuation, missing comma in the list.\n- \"whehter\" → \"whether\" — spelling.\n- \"and and\" → \"and\" — repeated word, delete one copy.\n- \"procedue\" → \"procedure\" — spelling.\n- \"September\" → \"September.\" — punctuation, restore the final period.\n- \"acccepted\" → \"accepted\" — spelling.\n\nNotice what the run did not touch: \"in March\", the number \"September\" as a date, the citation-free prose — all left exactly as written. One suggestion in the run is worth rejecting: the readability note on the second sentence, \"The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue.\" Once the mechanical fixes are in, splitting that sentence is a judgement about your methods section, not a spelling matter — reject the note if you are happy with the sentence length. That is the acceptance-rejection decision working as intended: the tool proposes, you decide."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly does the academic proofreader check?",
+      "answer": "Spelling against the dictionary, punctuation, repeated words, plus a readability note on over-long sentences. Suggestions show the original, the fix and the reason, and you accept or reject each one individually."
+    },
+    {
+      "question": "Does it fix citations or journal formatting?",
+      "answer": "No. Citations, numbers, equations and technical terms are protected and come back exactly as written. Citation formatting and journal style you compare against the journal's author guidelines yourself."
+    },
+    {
+      "question": "Is my text uploaded anywhere?",
+      "answer": "No. The check runs locally in your browser and the text is not sent to a server during editing, as the [privacy page](/privacy/) describes."
+    },
+    {
+      "question": "Does it replace a supervisor or human proofreader?",
+      "answer": "No. It takes the mechanical language pass before submission. Argument, citation formatting, journal style and the final scholarly judgement stay with you and your supervisor or human proofreader."
+    },
+    {
+      "question": "What happens if the check finds nothing?",
+      "answer": "Then the paragraph passed the three checks with no suggestions, which is a result, not a failure: the text was mechanically clean, and the scholarly checks in the section above are still yours to do."
+    }
+  ]
+}

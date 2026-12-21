@@ -12,6 +12,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import MethodologyPage from "./MethodologyPage";
+import AcademicProofreaderPage from "./AcademicProofreaderPage";
 import RefundsPage from "./RefundsPage";
 import TermsPage from "./TermsPage";
 
@@ -35,5 +36,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/refunds/": RefundsPage,
   "/methodology/": MethodologyPage,
+  "/academic-proofreader/": AcademicProofreaderPage,
   "/terms/": TermsPage,
 };

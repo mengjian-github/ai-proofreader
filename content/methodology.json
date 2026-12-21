@@ -318,7 +318,7 @@
     {
       "id": "limits",
       "title": "What this method does not test",
-      "body": "Rule checks do not judge grammar in context, argument or style, so the method cannot score those. Citations, numbers, equations and technical terms are skipped by design as protected content, so a seeded error there is out of scope — it is not scored as a miss. The test measures the layer of spelling, punctuation and repeated words, and says nothing about anything above it, which is why it never runs as a grammar benchmark such as the ones the [LanguageTool benchmark suite](https://github.com/languagetool-team/languagetool-benchmark-scripts) reports."
+      "body": "Rule checks do not judge grammar in context, argument or style, so the method cannot score those. Citations, numbers, equations and technical terms are skipped by design as protected content, so a seeded error there is out of scope — it is not scored as a miss. The test measures the layer of spelling, punctuation and repeated words, and says nothing about anything above it, which is why it never runs as a grammar benchmark such as the ones the [LanguageTool benchmark suite](https://github.com/languagetool-team/languagetool-benchmark-scripts) reports. For the checks above that layer, which stay with the author, see [what academic proofreading checks, and what you check yourself](/academic-proofreader/)."
     },
     {
       "id": "faq",
