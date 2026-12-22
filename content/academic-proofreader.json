@@ -1,6 +1,6 @@
 {
-  "title": "Academic Proofreader: What It Checks and What You Check",
-  "description": "What academic proofreading checks, which checks a browser tool can really run on your paper, and what you still have to check yourself.",
+  "title": "Academic Proofreader: What It Checks, Examples, and What You Do Yourself",
+  "description": "What an academic proofreader checks, real flagged examples with reasons, protected citations and numbers, and the checks you still do yourself before submission.",
   "h1": "What academic proofreading checks, and what you check yourself",
   "heroText": "Academic proofreading covers the mechanics of the language in your paper — spelling, punctuation, repeated words and over-long sentences. Argument, citation formatting and journal style stay with the author. So a proofreader takes the mechanical half of a final read, and you keep the academic half. This page shows which checks a browser tool can really run, which it cannot, and how to do your half in order. When you are ready to try, paste a paragraph straight into the [homepage editor](/#proofreader).",
   "ctas": [
@@ -14,12 +14,31 @@
     {
       "id": "what-it-checks",
       "title": "What academic proofreading checks",
-      "body": "Before submission, a paper needs two different passes, and it helps to separate them. The language pass looks for spelling errors, punctuation faults, accidental repeated words and sentences that have grown too long to follow. The scholarly pass looks at whether the argument holds, whether citations are formatted the way the journal requires, and whether the terminology is consistent with your field. A proofreader can take the language pass; the scholarly pass is yours.\n\nWithin the language pass there is one rule that matters more than any single check: citations, numbers, equations and technical terms must come back exactly as written. A suggestion that silently alters a reference, moves a decimal, rewrites a formula or swaps one technical term for another is worse than no suggestion, because it changes meaning under the guise of tidying prose. That is why the checks below leave that content untouched and the [methodology page](/methodology/) tests for it explicitly."
+      "body": "Before submission, a paper needs two different passes, and it helps to separate them. The language pass looks for spelling errors, punctuation faults, accidental repeated words and sentences that have grown too long to follow. The scholarly pass looks at whether the argument holds, whether citations are formatted the way the journal requires, and whether the terminology is consistent with your field. A proofreader can take the language pass; the scholarly pass is yours.\n\nWhat the language pass covers, concretely: a word that is not in the dictionary, a list that has lost its commas, a sentence that has lost its full stop, a word typed twice in a row, and a sentence long enough that the reader loses the thread. Each of those is a mechanical fault with a mechanical answer, which is exactly why a browser tool can find them without understanding your topic. Everything that needs judgement about the topic — whether a claim is supported, whether a term is used the way your field uses it, whether a paragraph belongs where it sits — is left in the text for you, and stays there unless you change it yourself. Expect silence on those: a run that says nothing about your argument has done its job, not failed at it.\n\nWithin the language pass there is one rule that matters more than any single check: citations, numbers, equations and technical terms must come back exactly as written. A suggestion that silently alters a reference, moves a decimal, rewrites a formula or swaps one technical term for another is worse than no suggestion, because it changes meaning under the guise of tidying prose. That is why the checks below leave that content untouched and the [methodology page](/methodology/) tests for it explicitly."
+    },
+    {
+      "id": "protected-content",
+      "title": "Protected content: citations, numbers and equations",
+      "body": "Three kinds of text are read-only for the check, and they are the reason a language pass can sit beside a reference list without endangering it. Citations and reference strings, numbers with their units and dates, and equations with their variables and symbols come back exactly as written. A suggestion may show them as context — the sentence around a spelling error often contains a citation — but nothing in the check rewrites them. That protection is not a claim in the copy: it is what the [methodology page](/methodology/) tests on purpose, by scoring any run that edits protected content as a failure however many other suggestions it gets right. The practical test after any run is simple: your reference list should be the one you pasted in, character for character.",
+      "items": [
+        {
+          "title": "Citations and reference strings",
+          "body": "Example: in \"(Smith et al., 2019, p. 14) the effct was clear\" the misspelling is flagged while the author names, year and page number pass through untouched. The reference list itself is never re-ordered, re-punctuated or reformatted."
+        },
+        {
+          "title": "Numbers, units and dates",
+          "body": "Example: \"the mean was 4.7 mmol/L in March\" keeps every figure, unit and month as written. Nothing rounds a value or swaps one unit for another — which also means a wrong number is never corrected here; you confirm figures against your own data."
+        },
+        {
+          "title": "Equations, variables and symbols",
+          "body": "Example: \"let β denote the growth rate\" passes through unchanged, Greek letters, subscripts and operators included. A formula is not prose, so the language pass has no business touching it."
+        }
+      ]
     },
     {
       "id": "three-checks",
-      "title": "Three checks you can run in the browser",
-      "body": "A browser tool needs no account and no upload to run three mechanical checks. Each one produces suggestions rather than a rewritten paragraph, so the text you copy back carries only the changes you accepted. Nothing is applied to the whole paragraph at once.",
+      "title": "The three checks, and what each one flags",
+      "body": "A browser tool needs no account and no upload to run three mechanical checks. Each one produces suggestions rather than a rewritten paragraph, so the text you copy back carries only the changes you accepted. Nothing is applied to the whole paragraph at once.\n\nEvery suggestion arrives as three parts: the original text, the proposed fix, and the reason for it, so you can judge the fix instead of taking it on trust. Work down the list at your own pace, one paragraph at a time. A paragraph you leave alone comes back exactly as you pasted it, and a paragraph you finish comes back with your accepted changes only. The list is yours to argue with: a suggestion you decline leaves the sentence exactly where it was, and nothing is applied later behind your back.",
       "items": [
         {
           "title": "1. Spelling against the dictionary",
@@ -38,7 +57,7 @@
     {
       "id": "not-checked",
       "title": "What the tool does not check",
-      "body": "Five things are deliberately out of scope, each paired with the check you do alone. Saying this plainly is part of the deal: a tool that implied it had checked your argument would be a tool you could not trust on the things it does check.",
+      "body": "Five things are deliberately out of scope, each paired with the check you do alone. Saying this plainly is part of the deal: a tool that implied it had checked your argument would be a tool you could not trust on the things it does check.\n\nNone of the five is a flaw in the tool; each is the boundary of what a language pass can decide. The list is here so a clean run never reads as an endorsement of the paper: the check can tell you that a sentence is spelled and punctuated correctly, and nothing at all about whether the sentence should be there. The order in which to do your own passes is set out further down this page.",
       "items": [
         {
           "title": "Argument and logic",
@@ -63,14 +82,60 @@
       ]
     },
     {
+      "id": "pass-order",
+      "title": "Ordering the passes before submission",
+      "body": "The passes are cheap in the wrong order and expensive in the right one. Run the language pass first, while paragraphs are still cheap to change; settle the scholarly questions second, once every sentence is final; check the journal's formatting third, against the author guidelines as they stand today rather than the ones you read last year; then read the finished document once, cold, before you submit. Each pass answers a different question, and doing them out of order means doing them twice — a late wording change reopens the language pass you thought you had finished.",
+      "steps": [
+        {
+          "title": "1. Language pass in the browser",
+          "body": "Paste each section into the editor and work through the suggestions: spelling, list commas, full stops, repeated words. Accept what is right, reject what is not, copy the confirmed text back into your document."
+        },
+        {
+          "title": "2. Scholarly pass on the argument",
+          "body": "Read for whether the claims follow from the data and whether the sections follow from each other. No browser check decides this; it is the pass your supervisor reads for."
+        },
+        {
+          "title": "3. Journal formatting against the guidelines",
+          "body": "Check headings, abbreviations, reference style and word limits against the current author guidelines, not from memory, and not against a paper you published elsewhere."
+        },
+        {
+          "title": "4. One cold read of the finished document",
+          "body": "A single read of the final version, on paper or full screen, for what all three passes miss: a cross-reference that points nowhere, a figure that never appears, a caption that describes the wrong table."
+        }
+      ]
+    },
+    {
       "id": "paste-no-upload",
-      "title": "Paste, no upload",
-      "body": "You use the editor on the [homepage](/#proofreader) in four steps: paste a paragraph or a draft into the editor, run the check, review each suggestion — original, fix and reason — accepting or rejecting it one by one, then copy the confirmed text back into your document. There is no account and no upload step: the text is processed locally in your browser and is not sent to a server during editing, exactly as the [privacy page](/privacy/) describes. No free tier promise is attached to this step beyond the check itself completing."
+      "title": "Four steps in the browser editor",
+      "body": "You use the editor on the [homepage](/#proofreader) in four steps: paste a paragraph or a draft into the editor, run the check, review each suggestion — original, fix and reason — accepting or rejecting it one by one, then copy the confirmed text back into your document. There is no account and no upload step: the text is processed locally in your browser and is not sent to a server during editing, exactly as the [privacy page](/privacy/) describes. No free tier promise is attached to this step beyond the check itself completing.\n\nThe editor is the text area on the first screen of the site: a box, one button and the suggestion list beneath it. Nothing in the flow asks for an email address, a plan or a file, and the check runs in the page you already have open. Because nothing is stored on a server, copy anything you want to keep back into your document before you close the tab — when the tab goes, the text goes with it."
     },
     {
       "id": "worked-example",
       "title": "Worked example: one paragraph through the checks",
-      "body": "The paragraph below is the seeded test paragraph from the [methodology page](/methodology/), run through the current live tool. Copy it as-is if you want to reproduce the run yourself.\n\n\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September\"\n\nWhat the run returned, verbatim:\n\n- \"reserch\" → \"research\" — spelling.\n- \"submited\" → \"submitted\" — spelling.\n- \"collected analyzed and reviewed\" → \"collected, analyzed and reviewed\" — punctuation, missing comma in the list.\n- \"whehter\" → \"whether\" — spelling.\n- \"and and\" → \"and\" — repeated word, delete one copy.\n- \"procedue\" → \"procedure\" — spelling.\n- \"September\" → \"September.\" — punctuation, restore the final period.\n- \"acccepted\" → \"accepted\" — spelling.\n\nNotice what the run did not touch: \"in March\", the number \"September\" as a date, the citation-free prose — all left exactly as written. One suggestion in the run is worth rejecting: the readability note on the second sentence, \"The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue.\" Once the mechanical fixes are in, splitting that sentence is a judgement about your methods section, not a spelling matter — reject the note if you are happy with the sentence length. That is the acceptance-rejection decision working as intended: the tool proposes, you decide."
+      "body": "The paragraph below is the seeded test paragraph from the [methodology page](/methodology/), run through the current live tool. Copy it as-is if you want to reproduce the run yourself.\n\n\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September\"\n\nWhat the run returned, verbatim, with the reason each suggestion gives:\n\n- \"reserch\" → \"research\" — spelling: no dictionary entry, so the correction is offered.\n- \"submited\" → \"submitted\" — spelling: the second t is missing.\n- \"collected analyzed and reviewed\" → \"collected, analyzed and reviewed\" — punctuation: a three-item list lost its commas.\n- \"whehter\" → \"whether\" — spelling: the letters are transposed.\n- \"and and\" → \"and\" — repeated word: one copy is deleted.\n- \"procedue\" → \"procedure\" — spelling: the r is missing.\n- \"September\" → \"September.\" — punctuation: the sentence ended without its full stop.\n- \"acccepted\" → \"accepted\" — spelling: one c too many.\n\nNotice what the run did not touch: \"in March\", the date \"September\" as a value, the citation-free prose — all left exactly as written. One suggestion in the run is worth rejecting: the readability note on the second sentence, \"The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue.\" Once the mechanical fixes are in, splitting that sentence is a judgement about your methods section, not a spelling matter — reject the note if you are happy with the sentence length. That is the acceptance-rejection decision working as intended: the tool proposes, you decide."
+    },
+    {
+      "id": "second-passage",
+      "title": "A second passage: what the run flags, and what it leaves to you",
+      "body": "The first example is one paragraph, and one paragraph is a thin sample. The [methodology page](/methodology/) ships a second seeded passage — a punctuation-dense methods paragraph with eight faults planted in it — so you can test a different layer of the check. Before you run it, read its suggestions against the check's actual scope: the punctuation check looks for missing commas in a list and missing end punctuation, and the spelling check matches words against a dictionary. Faults outside that scope stay in the text on purpose, and knowing in advance which is which is what turns the run into a result you can read rather than a list you skim.",
+      "items": [
+        {
+          "title": "Series commas — flagged",
+          "body": "\"entered twice, checked once, then archived\" comes back as a list with its commas restored: a missing comma in a list, squarely inside the check. Accept it."
+        },
+        {
+          "title": "The missing full stop — flagged",
+          "body": "A passage that stops mid-thought is flagged the same way \"September\" was in the first example. Accept it and the sentence is finished."
+        },
+        {
+          "title": "The stray comma after a subject — left alone",
+          "body": "\"the second cohort, was larger than the first\" carries a comma the check does not look for. It is still wrong, and deleting it stays your decision, in your wording."
+        },
+        {
+          "title": "Dates, semicolons and real words in the wrong place — left alone",
+          "body": "\"on May 3 2024\" and \"the projects folder\" pass untouched: the first sits outside the punctuation scope, the second because both words exist in the dictionary. The answer key names all eight seeds; the ones the tool misses are exactly the ones only your read catches."
+        }
+      ]
     }
   ],
   "faq": [
@@ -93,6 +158,18 @@
     {
       "question": "What happens if the check finds nothing?",
       "answer": "Then the paragraph passed the three checks with no suggestions, which is a result, not a failure: the text was mechanically clean, and the scholarly checks in the section above are still yours to do."
+    },
+    {
+      "question": "Can I use it on a thesis chapter or a whole draft?",
+      "answer": "Paste the section you are working on: the check reads whatever is in the editor, so a long document is handled one section at a time. Each section comes back with its own suggestions, and you copy each confirmed section back yourself. Nothing about the result depends on document length: a short paragraph and a long chapter come back with the same kinds of suggestion."
+    },
+    {
+      "question": "Does it rewrite my sentences or change my wording?",
+      "answer": "No. It proposes fixes for spelling, punctuation and repeated words and points at sentences that have grown long; it never rewrites a sentence for you. A suggestion becomes a change only when you accept it, so anything you reject or leave pending keeps your original wording."
+    },
+    {
+      "question": "What is the readability note, and should I accept it?",
+      "answer": "It marks a sentence long enough to hurt comprehension and nothing more: it never splits or rewrites anything. Whether to split is a judgement about your meaning and your field's register — accept it when the sentence buries its point, reject it when the length is deliberate."
     }
   ]
 }
