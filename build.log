@@ -4,7 +4,7 @@
 
 PDF engine resources skipped: no PDF.js imports in this site
 Media runtime skipped: no media-transcription imports
-optimize-images: 1 images, 4 derivatives
+optimize-images: 1 images, 4 derivatives (1 unchanged, not re-encoded)
 optimize-images: share card /images/derived/share/brand/logo.0de873d8.1200x630.png from /brand/logo.svg (unchanged)
 emit-static-assets: 1 cached file (/__shipsite/static/recipe.729c7545247b6982.css)
 
@@ -12,21 +12,20 @@ emit-static-assets: 1 cached file (/__shipsite/static/recipe.729c7545247b6982.cs
 > next build
 
 ▲ Next.js 16.4.5 (Turbopack)
-✓ Running next.config.ts took 32ms
-⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+✓ Running next.config.ts took 77ms
 - Experiments (use with caution):
   · cpus: 2
 
   Creating an optimized production build ...
-✓ Compiled successfully in 2.6s
+✓ Compiled successfully in 1297ms
   Running TypeScript ...
-  Finished TypeScript in 3.8s ...
+  Finished TypeScript in 2.9s ...
   Collecting page data using 2 workers ...
   Generating static pages using 2 workers (0/18) ...
   Generating static pages using 2 workers (4/18) 
   Generating static pages using 2 workers (8/18) 
   Generating static pages using 2 workers (13/18) 
-✓ Generating static pages using 2 workers (18/18) in 589ms
+✓ Generating static pages using 2 workers (18/18) in 1054ms
   Finalizing page optimization ...
 
 Route (app)
@@ -52,4 +51,4 @@ Route (app)
 > node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs
 
 flatten-rsc-payloads: 0 prefetch payloads moved to the names the router requests
-generate-csp-manifest: 13 routes, 106 inline script hashes, 16 hosts
+generate-csp-manifest: 13 routes, 107 inline script hashes, 16 hosts

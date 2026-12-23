@@ -457,8 +457,9 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
      real average characters a line, which is how 7 blocks of the academic
      guide ran past 90. Cap every reading block at 45–90 average characters
      (the plan's contentMeasure: 72), inside the kit's 80ch, wherever it sits
-     beside an aside or the page's index: 715px is 72 average characters of
-     the 18px body, so no line starts further right than ~70 characters. */
+     beside an aside or the page's index. 68ch is ~660px of the 18px body,
+     about 86 real average characters a line; a wider 715px cap still measured
+     92–96 characters a line, past the 90 a reading line should keep. */
   .ap-page .ss-flow > :where(p, ul, ol, dl, blockquote),
   .ap-page .ap-section-intro,
   .ap-page .ap-copy-points p,
@@ -471,7 +472,18 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
      width, which is how the academic FAQ's answers went past 90. The same
      715px measure keeps them at ~72. */
   .ap-page .ss-faq-answer,
-  .ap-page .ss-faq-answer > p { max-width: min(100%, 715px) }
+  .ap-page .ss-faq-answer > p,
+  .ap-page .ap-copy-steps li,
+  .ap-page .ap-policy-note,
+  .ap-page .ap-inline-links { max-width: min(100%, 68ch) }
+  /* The policy pages' muted notes run at 15px, where 68ch would still be
+     ~100 real characters; 62ch keeps them near 80. */
+  .ap-page .ap-policy-note { max-width: min(100%, 62ch) }
+  /* The reading lists and copy-points items run their paragraphs at 21px,
+     so the same cap needs a little more room to stay inside 90 characters. */
+  .ap-page .ap-reading-list,
+  .ap-page .ap-reading-list li,
+  .ap-page .ap-copy-points li { max-width: min(100%, 64ch) }
   .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size:min(100%,var(--ss-measure)) }
   .ss-section[data-reading]:not([data-brief]) .ss-head { max-inline-size:min(100%,var(--ss-lead)) }
 }

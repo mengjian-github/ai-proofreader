@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-14 · 免费校对的干净文本与导出只能纳入作者明确 Accept 的修改，Reject 和未决建议必须保留原文。 — why: 这是本站区别于自动改写工具的作者控制权承诺，也是工具验收样例和隐私／学术保护文案的共同基础。 (from run_ccd6d049-a75-design)
 
 ## Open issues
+- 2026-12-23 · 价格页购买入口实测（todo_5）顺延：2026-12-23 09:13 UTC 桌面与手机 browse 均因 cloud_browser_held 无法启动浏览器；fetch_page 静态 HTML 仍含 Checking availability…（需客户端 JS 执行后确认）。conversion-brief 显示近14天 checkout=0、真实订单7/14天均为0、收入$0；checkoutHealth 近段 click (from dijiang:turn_ac6dc6e2ad764eeea81b)
 - 2026-12-17 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_f27636c2-862-infra-qa)
 
 ## Lessons
