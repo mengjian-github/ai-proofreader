@@ -452,6 +452,26 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 /* Sections with an aside beside their prose fill the container's second column;
    a section with nothing beside it takes the kit's own measure below. */
 @media (min-width:961px) {
+  /* One reading measure everywhere: the kit's --ss-measure (80ch) is measured
+     in the wider "0" glyph — at the body's 18px that is ~990px, or about 95
+     real average characters a line, which is how 7 blocks of the academic
+     guide ran past 90. Cap every reading block at 45–90 average characters
+     (the plan's contentMeasure: 72), inside the kit's 80ch, wherever it sits
+     beside an aside or the page's index: 715px is 72 average characters of
+     the 18px body, so no line starts further right than ~70 characters. */
+  .ap-page .ss-flow > :where(p, ul, ol, dl, blockquote),
+  .ap-page .ap-section-intro,
+  .ap-page .ap-copy-points p,
+  .ap-page .ap-copy-steps p,
+  .ap-page .ap-checked,
+  .ap-page .ap-reading-list li > span,
+  .ap-page .ap-reading-list li,
+  /* The kit caps a FAQ's answer at --ss-measure (80ch ≈ 990px, ~95 real
+     characters a line at 18px) on the answer box; its paragraphs run full
+     width, which is how the academic FAQ's answers went past 90. The same
+     715px measure keeps them at ~72. */
+  .ap-page .ss-faq-answer,
+  .ap-page .ss-faq-answer > p { max-width: min(100%, 715px) }
   .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size:min(100%,var(--ss-measure)) }
   .ss-section[data-reading]:not([data-brief]) .ss-head { max-inline-size:min(100%,var(--ss-lead)) }
 }
