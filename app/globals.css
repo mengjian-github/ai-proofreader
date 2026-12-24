@@ -639,6 +639,10 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-pricing-page .ap-pricing-head .ap-lede,
 .ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-inline:auto; justify-self:center; text-wrap:balance }
 .ap-pricing-page .ap-pricing-plans .ap-section-intro { margin-top:10px; max-width:60ch; color:#435958 }
+.ap-pricing-page .ap-pricing-plans .ap-plan-manage { display:grid; gap:8px; justify-items:center; text-align:center; margin-top:18px }
+.ap-pricing-page .ap-pricing-plans .ap-plan-manage > * { margin-block:0 }
+.ap-pricing-page .ap-pricing-plans .ap-plan-manage .ss-secondary { width:fit-content; max-width:100% }
+.ap-pricing-page .ap-pricing-plans .ap-muted-note { margin:0; max-width:60ch; color:#435958; font-size:15px; line-height:1.6; text-wrap:balance }
 .ap-pricing-page .ap-pricing-head.ap-page-head { padding-block:clamp(28px,4vw,58px) 14px; gap:14px }
 .ap-pricing-page .ap-pricing-plans .ss-plan-periods { margin-top:0 }
 .ap-content-sections .ap-faq-list { margin-top:6px; max-width:100%; min-width:0 }
