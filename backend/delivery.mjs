@@ -62,7 +62,7 @@ export async function deliver(request,env,json,stripe,products,live,relay){
     // site's own production host and is tagged for this exact project. Any
     // other body is foreign or forged: 403 before a single ledger read.
     if(!live || host!==relayHost) return relayForbidden();
-    const claims=[e.shipsite_project_id,e.metadata?.shipsite_project_id,o?.shipsite_project_id,o?.project_id,o?.projectId,o?.project,o?.metadata?.shipsite_project_id,o?.subscription_details?.metadata?.shipsite_project_id].filter(v=>v!=null);
+    const claims=[e.shipsite_project_id,e.metadata?.shipsite_project_id,o?.shipsite_project_id,o?.project_id,o?.projectId,o?.project,o?.metadata?.shipsite_project_id,subDetails(o)?.metadata?.shipsite_project_id].filter(v=>v!=null);
     if(!claims.length || claims.some(v=>v!==project)) return relayForbidden();
   }
   const ok=await fulfillStripeEvent(e,env);
@@ -128,7 +128,7 @@ export async function fulfillStripeEvent(e,env){
   // this whole snapshot via the unique constraint, including refund deltas.
   const last=await sql('SELECT revision,state_time FROM payment_receipts WHERE provider=? ORDER BY revision DESC LIMIT 1',provider).first();
   const existing=await sql('SELECT * FROM subscriptions WHERE id=?',provider).first();
-  const meta=invoice?.subscription_details?.metadata??charge?.metadata??o.metadata;
+  const meta=subDetails(invoice)?.metadata??charge?.metadata??o.metadata;
   const orderId=meta?.shipsite_order_id??meta?.order_id;
   const order=orderId?await sql('SELECT * FROM payment_orders WHERE id=?',orderId).first():await sql('SELECT * FROM payment_orders WHERE provider=?',provider).first();
   if(orderId&&!order)return invalid();
