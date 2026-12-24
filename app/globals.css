@@ -234,7 +234,15 @@ img, svg { display: block; max-width: 100%; }
 .ap-section-main h2 { max-width: 700px; margin: 0 0 16px; font-family: var(--serif); font-size: 32px; line-height: 1.22; }
 /* Shared prose measure: every body paragraph sits inside 45-75ch, one shared
    rule for the home copy sections and the ap-copy legal pages alike. */
-.ap-section-main > p, .ap-lede, .ap-copy p { max-width: 45ch; }
+/* A reading line has to land between about 45 and 90 real average characters:
+   45ch measured in the kit's wide "0" glyph is only ~31 average characters a
+   line (Atkinson Hyperlegible's "0" is ~0.72em wide), which is how the pricing
+   page's feature list ran three blocks at about 31 characters a line. 80ch of
+   that glyph — the kit's own measure — caps the same blocks at ~90, so reading
+   text takes min(100%, 80ch) wherever it sits beside an aside or the page's
+   index. The hero's h1 lead, a display line and not body copy, keeps its
+   compact measure. */
+.ap-section-main > p, .ap-lede, .ap-copy p { max-width: min(100%, 80ch); }
 .ap-section-main > p { margin: 0; color: #334f58; font-size: 18px; line-height: 1.7; }
 .ap-section-aside { display: grid; gap: 20px; padding: 22px; border-radius: 12px; background: var(--seafoam); }
 .ap-section-aside h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.35; }
@@ -460,7 +468,6 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
   .ap-page .ap-copy-steps p,
   .ap-page .ap-checked,
   .ap-page .ap-reading-list li > span,
-  .ap-page .ap-reading-list li,
   /* The kit caps a FAQ's answer at --ss-measure (80ch ≈ 990px, ~95 real
      characters a line at 18px) on the answer box; its paragraphs run full
      width, which is how the academic FAQ's answers went past 90. The same
@@ -475,16 +482,41 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
   .ap-page .ap-policy-note { max-width: min(100%, 62ch) }
   /* The reading lists and copy-points items run their paragraphs at 21px,
      so the same cap needs a little more room to stay inside 90 characters. */
+  /* Same kit units, but their type runs at 21px and 16px, where 64ch
+     narrowed them to ~34 real characters a line (the pricing plan features)
+     and ~41 (the reading lists). 80ch of the wide glyph keeps them inside
+     the 45–90 character measure. */
   .ap-page .ap-reading-list,
   .ap-page .ap-reading-list li,
-  .ap-page .ap-copy-points li { max-width: min(100%, 64ch) }
+  .ap-page .ap-copy-points li,
+  .ss-plan-features { max-width: min(100%, 80ch) }
+  /* The pricing plan cards set their feature list at 16px inside a
+     three-column plan grid; at 64ch that ran ~34 characters a line, and
+     the card itself — 302px wide — still ran them at ~30 characters a
+     line even at the 80ch cap, because the cap never binds. Two columns
+     gives each card ~550px (≈50 real characters a line at 16px, inside
+     the 45–90 measure) while keeping all three tiers, their prices,
+     features and calls to action on one row. The plan-comparison note
+     sits in the same three-column row at 16px/336px (~42 characters);
+     60ch lifts it to ~55. */
+  .ap-pricing-plans .ss-plans { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .ap-pricing-plans .ss-plan-note { max-width: min(100%, 60ch) }
   .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size:min(100%,var(--ss-measure)) }
   .ss-section[data-reading]:not([data-brief]) .ss-head { max-inline-size:min(100%,var(--ss-lead)) }
 }
 .ap-home-sections .ss-section h2,.ap-page .ss-section h2 { font:560 clamp(27px,2.5vw,36px)/1.18 var(--serif); letter-spacing:-.024em; color:var(--ap-ink); margin:0 }
 .ap-home-sections .ap-reading { display:grid; gap:16px; min-width:0; overflow-wrap:anywhere }
 .ap-home-sections :is(.ss-section,.ss-body,.ss-flow) { row-gap:20px }
-.ap-home-sections :is(.ap-reading,.ap-faq-list),.ap-page .ap-lede,.ap-section-intro { max-width:45ch; line-height:1.65 }
+/* Same measure for every reading block: 80ch of the wide glyph is ~45 real
+   average characters a line at 18px and never more than ~90, where the 45ch
+   these rules used ran blocks at about 31 characters a line. */
+.ap-home-sections :is(.ap-reading,.ap-faq-list),.ap-page .ap-lede,.ap-section-intro { max-width:min(100%, 80ch); line-height:1.65 }
+/* The home's aside captions and the plan-comparison note run at 16px
+   inside a 336px column, ~42 real characters a line — just under the
+   45 the measure asks for. One shared cap lifts them to ~55 without
+   touching anything wider. */
+.ap-home-sections .ap-card p,
+.ap-pricing-plans .ss-plan-note { max-width:min(100%, 60ch) }
 .ap-page .ap-reading-grid,.ap-page .ap-page-head,.ap-page .ap-pricing-plans .ss-container { width:var(--ap-width); max-width:100%; margin-inline:auto; padding-inline:0; display:grid; gap:18px; justify-content:stretch }
 
 /* Reading text keeps one measure: the grid cell is 840px, the paragraphs (and any copy block inside it) take the
