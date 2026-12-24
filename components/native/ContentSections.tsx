@@ -36,7 +36,14 @@ const splitParagraphs = (text: string, id: string) =>
   (id === "your-files" ? text.replace(/([.!?])\s+/g, "$1\n\n") : text)
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    // A structure breakdown written as several dash lines kept together is one
+    // paragraph: hold it as its own group so each `- …` line stays a line and
+    // renders as one scannable list instead of flowing into a single wall of
+    // text. Every word stays; only the grouping changes.
+    .flatMap((paragraph) =>
+      paragraph.includes("\n- ") ? [paragraph] : paragraph.split("\n").map((line) => line.trim()).filter(Boolean)
+    );
 
 /**
  * One paragraph of a section's body. A line the copy opens with "## " is a
@@ -46,7 +53,39 @@ const splitParagraphs = (text: string, id: string) =>
  */
 const paragraphOf = (section: SectionData, paragraph: string, paragraphIndex: number) => {
   const heading = paragraph.match(/^##\s+([\s\S]+)$/);
-  if (!heading) return <p key={`body-${paragraphIndex}`}>{renderCopy(paragraph)}</p>;
+  if (!heading) {
+    // A paragraph the copy draws as dash lines (a structure breakdown, a seed
+    // list) is a list, not a wall of text: render it as the site's copy points
+    // so each item reads on its own line. Every word of the line is kept —
+    // only its structure changes.
+    const lines = paragraph.split("\n").map((line) => line.trim());
+    if (lines.length > 1 && lines.every((line) => /^-\s+\S/.test(line))) {
+      const titleOf = (line: string) => {
+        const strong = line.match(/^\*\*(.+?)\*\*/);
+        return strong ? strong[1] : line.slice(0, line.indexOf(".") + 1 || undefined);
+      };
+      const bodyOf = (line: string) => {
+        const strong = line.match(/^\*\*(.+?)\*\*/);
+        if (strong) return line.slice(strong[0].length).trim();
+        const cut = line.indexOf(". ");
+        return cut === -1 ? "" : line.slice(cut + 1).trim();
+      };
+      return (
+        <ul className="ap-copy-points" key={`body-${paragraphIndex}`}>
+          {lines.map((line, lineIndex) => {
+            const item = line.slice(1).trim();
+            return (
+              <li key={lineIndex}>
+                <strong>{titleOf(item)}</strong>
+                {bodyOf(item) ? <p>{renderCopy(bodyOf(item))}</p> : null}
+              </li>
+            );
+          })}
+        </ul>
+      );
+    }
+    return <p key={`body-${paragraphIndex}`}>{renderCopy(paragraph)}</p>;
+  }
   // The page links to the second passage's text with #punctuation-passage.
   const id = section.id === "second-material" && heading[1].trim() === "Passage" ? "punctuation-passage" : undefined;
   return <h3 key={`body-${paragraphIndex}`} id={id}>{renderCopy(heading[1].trim())}</h3>;
