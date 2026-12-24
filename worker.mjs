@@ -1,4 +1,7 @@
 import { handleApiRequest } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/delivery.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -226,6 +229,10 @@ export default {
     if (workersDevUrl) return new Response(null, { status: 301, headers: { Location: workersDevUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, env) => fulfillStripeEvent(event, env) });
+    if (relayResponse) return relayResponse;
     const apiResponse = await handleApiRequest(request, env);
     const response = await retainedStyle(request, apiResponse || await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);

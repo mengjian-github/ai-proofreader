@@ -35,9 +35,29 @@ function sessionToken(request) {
   return match?.[1] || null;
 }
 
+async function sha256Hex(value) {
+  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)))).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function currentUser(request, env) {
+  if (!env.DB) return null;
+  // The mounted sign-in module writes shipsite_sessions; the legacy Google
+  // round-trip (kept as rollback while the broker is unbound) writes sessions.
+  const siteToken = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)shipsite_session=([a-f0-9]{64})/)?.[1];
+  if (siteToken) {
+    const row = await env.DB.prepare(`SELECT s.user_sub, s.user_email, s.expires_at,
+        u.id AS uid, u.display_name,
+        COALESCE((SELECT tier_id FROM subscriptions sub WHERE sub.user_id = COALESCE(u.id, (SELECT i.user_sub FROM shipsite_auth_identities i WHERE i.sub = s.user_sub)) AND sub.status IN ('active','trialing') AND sub.current_period_end > unixepoch() ORDER BY sub.updated_at DESC LIMIT 1), 'free') AS tier,
+        (SELECT i.picture FROM shipsite_auth_identities i WHERE i.user_sub = s.user_sub ORDER BY i.updated_at_ms DESC LIMIT 1) AS picture,
+        (SELECT i.display_name FROM shipsite_auth_identities i WHERE i.user_sub = s.user_sub ORDER BY i.updated_at_ms DESC LIMIT 1) AS ident_name
+      FROM shipsite_sessions s LEFT JOIN users u ON u.google_sub = s.user_sub
+      WHERE s.token_hash = ? AND s.expires_at > ?`)
+      .bind(await sha256Hex(siteToken), new Date().toISOString()).first();
+    if (!row) return null;
+    return { id: row.uid || row.user_sub, email: row.user_email, name: row.display_name || row.ident_name || row.user_email, tier: row.tier || "free", picture: row.picture || null };
+  }
   const token = sessionToken(request);
-  if (!token || !env.DB) return null;
+  if (!token) return null;
   return env.DB.prepare(`SELECT u.id, u.email, u.display_name, s.expires_at,
       COALESCE((SELECT tier_id FROM subscriptions sub WHERE sub.user_id = u.id AND sub.status IN ('active','trialing') AND sub.current_period_end > unixepoch() ORDER BY sub.updated_at DESC LIMIT 1), 'free') AS tier
     FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?`)
@@ -51,7 +71,15 @@ async function googleStart(request, env) {
   if (!env.DB) return unavailable(request, "Sign-in is unavailable", "Account storage is not available right now.", 503, "database_unavailable");
   const source = new URL(request.url);
   const plan = source.searchParams.get('plan');
-  const resume = ['pro','pro-annual','thesis-pass','portal'].includes(plan) ? plan + checkoutTags(source).suffix : '';
+  let resume = ['pro','pro-annual','thesis-pass','portal'].includes(plan) ? plan + checkoutTags(source).suffix : '';
+  // The mounted sign-in module sends checkout resumes as returnTo; accept the
+  // same destinations so sign-in continues straight into the pending checkout.
+  const returnTo = source.searchParams.get('returnTo');
+  if (!resume && typeof returnTo === 'string' && returnTo.startsWith('/')) {
+    const m = returnTo.match(/^\/api\/pay\/checkout\?plan=(pro-annual|pro|thesis-pass)((?:&[a-z]+=[a-z0-9_.-]{1,40}){0,4})$/);
+    if (m) resume = m[1] + (m[2] || '');
+    else if (returnTo === '/api/pay/portal') resume = 'portal';
+  }
   const state = randomToken(24);
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.search = new URLSearchParams({
@@ -187,12 +215,27 @@ export async function handleApiRequest(request, env) {
   if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env);
   if (path === "/api/auth/me" && method === "GET") {
     const user = await currentUser(request, env);
-    return json({ user: user ? { id: user.id, email: user.email, name: user.display_name, tier: user.tier } : null });
+    if (!user) return json({ signedIn: false }, 401);
+    return json({
+      signedIn: true,
+      user: { id: user.id, email: user.email, name: user.name, picture: user.picture ?? null, tier: user.tier },
+      plan: user.tier || "free",
+      subscription: !!user.tier && user.tier !== "free",
+    });
   }
   if (path === "/api/auth/logout" && method === "POST") {
     const token = sessionToken(request);
-    if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
-    return json({ ok: true }, 200, { "Set-Cookie": cookie("ap_session", "", request, 0) });
+    const siteToken = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)shipsite_session=([a-f0-9]{64})/)?.[1];
+    if (env.DB) {
+      if (token) await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
+      if (siteToken) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(siteToken)).run();
+    }
+    const clearCookies = ["ap_session", "shipsite_session", "shipsite_session_hint"].map((name) => cookie(name, "", request, 0));
+    if (wantsHtml(request) || request.headers.get("sec-fetch-mode") === "navigate") {
+      return new Response(null, { status: 303, headers: { "Cache-Control": "no-store", "Location": "/", "Set-Cookie": clearCookies } });
+    }
+    // fetch callers get plain JSON, still clearing the session cookies.
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { ...JSON_HEADERS, "Set-Cookie": clearCookies } });
   }
   if (path === '/api/pay/relay' || path === '/api/pay/webhook') {
     return method === 'POST' ? billing(request, env, null, json) : json({error:'method_not_allowed'},405);

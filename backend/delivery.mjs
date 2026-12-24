@@ -1,4 +1,5 @@
 export const prices = { pro:995, 'pro-annual':9950, 'thesis-pass':1495 };
+import catalog from './catalog.mjs';
 const encoder = new TextEncoder();
 const validId = (v,prefix) => typeof v==='string' && v.startsWith(prefix+'_') && /^[A-Za-z0-9_]+$/.test(v) && v.length>prefix.length+1;
 const positive = n => Number.isSafeInteger(n) && n>0;
@@ -25,18 +26,18 @@ async function authentic(header,bytes,secret){
 const relayForbidden=()=>new Response(JSON.stringify({error:'forbidden'}),{status:403,headers:{'content-type':'application/json'}});
 const relayHost='aiproofreader.org';
 
+// Direct webhook delivery: verify STRIPE_WEBHOOK_SECRET, then hand the verified
+// event to the shared fulfiller. (Relayed events are verified by the mounted
+// auth/relay modules and share the same fulfiller.)
 export async function deliver(request,env,json,stripe,products,live,relay){
   const secret=relay?env.OWNER_RELAY_SECRET:env.STRIPE_WEBHOOK_SECRET;
   if(relay&&!secret)return json({error:'relay_not_configured'},503);
   const bytes=new Uint8Array(await request.arrayBuffer());
   if(!await authentic(request.headers.get('Stripe-Signature')||'',bytes,secret))return json({error:'invalid_signature'},400);
-  const invalid=()=>json({error:'invalid_payment_event'},400);
-  const retry=()=>json({error:'payment_not_ready'},503);
-  const received=()=>json({received:true});
   let e;
-  try{e=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch{return invalid()}
+  try{e=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch{return json({error:'invalid_payment_event'},400)}
   const project=env.SHIPSITE_PROJECT_ID, host=new URL(request.url).host;
-  if(!e || !project) return relay ? relayForbidden() : invalid();
+  if(!e || !project) return relay ? relayForbidden() : json({error:'invalid_payment_event'},400);
   const o=e.data?.object;
   if(relay && e.type==='shipsite.relay.probe'){
     // Never act on the body's claim: the configured project and the verified
@@ -52,14 +53,32 @@ export async function deliver(request,env,json,stripe,products,live,relay){
     // A real relayed event continues only when it is live, arrives on this
     // site's own production host and is tagged for this exact project. Any
     // other body is foreign or forged: 403 before a single ledger read.
-    // Everything after this line is the shared durable direct delivery, which
-    // insists on the local order, buyer, plan/price, amount, currency,
-    // subscription/refund ownership and livemode, and dedups on the same
-    // payment_receipts ledger the direct webhook uses.
     if(!live || host!==relayHost) return relayForbidden();
     const claims=[e.shipsite_project_id,e.metadata?.shipsite_project_id,o?.shipsite_project_id,o?.project_id,o?.projectId,o?.project,o?.metadata?.shipsite_project_id,o?.subscription_details?.metadata?.shipsite_project_id].filter(v=>v!=null);
     if(!claims.length || claims.some(v=>v!==project)) return relayForbidden();
   }
+  const ok=await fulfillStripeEvent(e,env);
+  return ok ? json({received:true}) : json({error:'invalid_payment_event'},400);
+}
+
+// Shared fulfillment for a VERIFIED Stripe event: one order, buyer, plan,
+// price, currency, amount, livemode, refund, subscription and entitlement
+// rule set, deduped by Stripe event id on the payment_receipts ledger across
+// the direct webhook and the mounted relay alike. Resolves true only after
+// the DB batch commits; throws {code:'invalid'|'retry'} on failure.
+export async function fulfillStripeEvent(e,env){
+  const invalid=()=>{throw Object.assign(new Error('invalid_payment_event'),{code:'invalid'})};
+  const retry=()=>{throw Object.assign(new Error('payment_not_ready'),{code:'retry'})};
+  const live=env.SHIPSITE_ENVIRONMENT==='production';
+  const key=live?env.PAYMENT_SECRET_KEY:env.PAYMENT_TEST_SECRET_KEY;
+  const products=live?catalog.live:catalog.test;
+  const stripe=async endpoint=>{
+    const res=await fetch(`https://api.stripe.com/v1/${endpoint}`,{headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2024-06-20'}});
+    if(!res.ok)retry();
+    return res.json();
+  };
+  const project=env.SHIPSITE_PROJECT_ID;
+  const o=e.data?.object;
   if(!validId(e.id,'evt') || !positive(e.created) || e.livemode!==live || !o || (o.livemode!=null && o.livemode!==live))return invalid();
   const checkout=['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(e.type);
   const lifecycle=['customer.subscription.created','customer.subscription.updated','customer.subscription.deleted'].includes(e.type);
@@ -70,7 +89,7 @@ export async function deliver(request,env,json,stripe,products,live,relay){
   const sql=(query,...args)=>env.DB.prepare(query).bind(...args);
   const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(JSON.stringify([project,e.type,e.created,o]))))).join('.');
   const prior=await sql('SELECT fingerprint FROM payment_receipts WHERE event_id=?',e.id).first();
-  if(prior)return prior.fingerprint===fingerprint?received():invalid();
+  if(prior)return prior.fingerprint===fingerprint;
 
   // Refund objects have no customer or line items. Follow their immutable
   // charge/invoice links, never the email or free-form refund metadata.
@@ -182,5 +201,5 @@ export async function deliver(request,env,json,stripe,products,live,relay){
   writes.unshift(sql('INSERT INTO payment_receipts(event_id,fingerprint,provider,revision,state_time) VALUES(?,?,?,?,?)',e.id,fingerprint,provider,(last?.revision??0)+1,time));
   const result=await env.DB.batch(writes);
   if(result.length!==writes.length||result.some(r=>!r.success)||result[0].meta.changes!==1)return retry();
-  return received();
+  return true;
 }

@@ -59,7 +59,7 @@ export async function billing(request,env,user,json){
   if(path==='checkout'&&!ready)throw Error('closed');
   if(!user)await record('login_requested',{plan_id:tier,...attribution});
   if(!user&&request.headers.get('sec-fetch-mode')!=='navigate'&&!request.headers.get('accept')?.includes('text/html'))return json({error:'sign_in_required'},401);
-  if(!user)return redirect('/api/auth/google/start?plan='+(path==='portal'?'portal':tier+suffix));
+  if(!user)return redirect('/api/auth/google/start?returnTo='+encodeURIComponent(path==='portal'?'/api/pay/portal':'/api/pay/checkout?plan='+tier+suffix));
   if(path==='portal'||row?.provider_subscription_id){
    if(!row)return redirect('/pricing/');
    return redirect((await stripe('billing_portal/sessions',{customer:row.provider_customer_id,return_url:url.origin+'/pricing/'})).url);
