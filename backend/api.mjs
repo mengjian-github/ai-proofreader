@@ -178,7 +178,11 @@ export async function handleApiRequest(request, env) {
     }
   }
   if (path === "/api/_site/events" && method === "POST") return siteEvent(request, env);
-  if (path === "/api/auth/config" && method === "GET") return json({ signInAvailable: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB), provider: "google" });
+  if (path === "/api/auth/config" && method === "GET") {
+    // sign_in_ready is the name the header's sign-in control and QA's probe read; signInAvailable is kept for older callers.
+    const ready = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB);
+    return json({ sign_in_ready: ready, signInAvailable: ready, provider: "google" });
+  }
   if (path === "/api/auth/google/start" && method === "GET") return googleStart(request, env);
   if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env);
   if (path === "/api/auth/me" && method === "GET") {

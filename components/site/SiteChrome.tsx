@@ -1,13 +1,29 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
+/** True only once the Worker says Google sign-in is connected (GET /api/auth/config). Until then the header shows a disabled control, never a link to a route that cannot sign anyone in. */
+function useSignInReady(): boolean | null {
+  const [ready, setReady] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
+      .then(response => (response.ok ? response.json() : null))
+      .then(body => { if (live) setReady(body?.sign_in_ready === true); })
+      .catch(() => { if (live) setReady(false); });
+    return () => { live = false; };
+  }, []);
+  return ready;
+}
+
 export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
   const pathname = usePathname();
   const activePath = pathname ?? currentPath;
+  const signInReady = useSignInReady();
   const nav = config.nav ?? [];
   const links = nav.map(item => <a key={item.href} href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>);
   return (
@@ -24,7 +40,9 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
           <summary aria-label="Open navigation"><span aria-hidden="true">☰</span></summary>
           <nav id="site-menu" className="ap-phone-nav" aria-label="Mobile navigation">{links}</nav>
         </details>
-        <a className="ss-secondary" data-shipsite-google-login href="/api/auth/google/start">Sign in with Google</a>
+        {signInReady === true
+          ? <a className="ss-secondary" data-shipsite-google-login href="/api/auth/google/start">Sign in with Google</a>
+          : <button type="button" className="ss-secondary" data-shipsite-google-login disabled>{signInReady === null ? "Sign in with Google" : "Sign-in coming soon"}</button>}
       </div>
     </header>
     </>
