@@ -40,6 +40,10 @@ export default async function PricingPage() {
             <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{checkout("thesis-pass", "Buy Thesis Pass")}</PlanCard>
           </Plans></OfferProvider> : null}
           <p className="ap-section-intro">{planSection?.body}</p>
+          <div className="ss-flow">
+            <a className="ss-secondary" href="/api/pay/portal" data-shipsite-billing-portal="true">Manage subscription</a>
+            <p>Subscribed? Manage or cancel your Pro plan from this link — it opens your secure billing portal (sign in with the subscribing account first if asked).</p>
+          </div>
         </div>
       </section>
       <ContentSections page="pricing" content={{ ...content, sections: content.sections.filter((section) => section.id !== "plans") }} />
