@@ -1,5 +1,4 @@
 import CheckoutLink, { CheckoutStatus, MonthlyOffer, OfferProvider } from "./CheckoutLink";
-import Link from "next/link";
 import { PlanCard, Plans } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -31,14 +30,8 @@ export default async function PricingPage() {
       </header>
       <section id={planSection?.id} className="ss-section ap-pricing-plans" aria-label={planSection?.title ?? "Plans"}>
         <div className="ss-container">
-          <aside className="ap-pricing-notice ap-offer-trust" aria-label="Real results and offer terms">
+          <aside className="ap-offer-trust" aria-label="Real results">
             <RealResultsCount />
-            <div>
-              <h2>Refunds and cancellation</h2>
-              <p>On this page, choose Manage subscription and cancel Pro before renewal to keep access through the paid period without another charge. If you haven’t meaningfully used Pro, request a refund within 14 days of your first payment. Renewals qualify only for service failures. Thesis Pass never renews.</p>
-              <p><a href="/api/pay/portal" data-shipsite-billing-portal="" data-prose-link="">Manage subscription</a></p>
-              <Link href="/refunds/" data-prose-link="">Read the refund and cancellation policy</Link>
-            </div>
           </aside>
           {free && pro && annual && thesis ? <OfferProvider><CheckoutStatus /><Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
             <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
