@@ -66,7 +66,14 @@ async function currentUser(request, env) {
 
 async function googleStart(request, env) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-    return unavailable(request, "Sign-in is not connected", "Google sign-in is not available yet. The proofreader works without an account.", 503, "auth_not_configured");
+    // owner-accounts.md: without a configured provider a browser start gets a
+    // 302 to a page of the site that says sign-in is not set up yet (never a
+    // 4xx/5xx page); a script gets 409 google_auth_not_configured. There is no
+    // dead link: the page names the owner's step and the proofreader stays free.
+    if (wantsHtml(request)) {
+      return new Response(null, { status: 302, headers: { "Location": "/pricing/?signin=unavailable", "Cache-Control": "no-store" } });
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
   }
   if (!env.DB) return unavailable(request, "Sign-in is unavailable", "Account storage is not available right now.", 503, "database_unavailable");
   const source = new URL(request.url);
@@ -208,19 +215,29 @@ export async function handleApiRequest(request, env) {
   if (path === "/api/_site/events" && method === "POST") return siteEvent(request, env);
   if (path === "/api/auth/config" && method === "GET") {
     // sign_in_ready is the name the header's sign-in control and QA's probe read; signInAvailable is kept for older callers.
-    const ready = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB);
-    return json({ sign_in_ready: ready, signInAvailable: ready, provider: "google" });
+    // This is the site's own answer and only runs when the platform auth module
+    // returned null: sign-in is ready when the broker bridge is bound or the
+    // site's direct Google client is configured. Owner-accounts.md line 47:
+    // a paid plan's buy control renders from this same readiness.
+    const brokerReady = Boolean(unifiedBrokerConfig(env));
+    const directReady = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+    const ready = (brokerReady || directReady) && Boolean(env.DB);
+    return json({ sign_in_ready: ready, signInAvailable: ready, provider: brokerReady && directReady ? "google_broker" : brokerReady ? "google_broker" : "google" });
   }
   if (path === "/api/auth/google/start" && method === "GET") return googleStart(request, env);
   if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env);
   if (path === "/api/auth/me" && method === "GET") {
     const user = await currentUser(request, env);
     if (!user) return json({ signedIn: false }, 401);
+    // Contract shape (owner-accounts.md): signedIn, user {email,name,picture},
+    // plan (tier or free), subscription. The user id and tier stay available
+    // to entitlement checks through currentUser, not in this body.
+    const plan = user.tier && user.tier !== "free" ? user.tier : "free";
     return json({
       signedIn: true,
-      user: { id: user.id, email: user.email, name: user.name, picture: user.picture ?? null, tier: user.tier },
-      plan: user.tier || "free",
-      subscription: !!user.tier && user.tier !== "free",
+      user: { email: user.email ?? null, name: user.name ?? null, picture: user.picture ?? null },
+      plan,
+      subscription: plan !== "free",
     });
   }
   if (path === "/api/auth/logout" && method === "POST") {

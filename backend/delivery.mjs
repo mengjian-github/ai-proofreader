@@ -1,4 +1,12 @@
 export const prices = { pro:995, 'pro-annual':9950, 'thesis-pass':1495 };
+
+// Stripe reads the invoice's subscription and metadata from the API version
+// pinned into the Stripe-Version header: basil (2025-03-31) moved them to
+// invoice.parent.*. The webhook relay's body is verified against whatever
+// version the account serves events at, so read both shapes. (The basil
+// changelog documents the move: docs.stripe.com/changelog/basil/2025-03-31.)
+const subDetails = invoice => invoice?.parent?.subscription_details ?? invoice?.subscription_details;
+const invoiceSub = invoice => invoice?.parent?.subscription_details?.subscription ?? invoice?.subscription;
 import catalog from './catalog.mjs';
 const encoder = new TextEncoder();
 const validId = (v,prefix) => typeof v==='string' && v.startsWith(prefix+'_') && /^[A-Za-z0-9_]+$/.test(v) && v.length>prefix.length+1;
@@ -73,7 +81,10 @@ export async function fulfillStripeEvent(e,env){
   const key=live?env.PAYMENT_SECRET_KEY:env.PAYMENT_TEST_SECRET_KEY;
   const products=live?catalog.live:catalog.test;
   const stripe=async endpoint=>{
-    const res=await fetch(`https://api.stripe.com/v1/${endpoint}`,{headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2024-06-20'}});
+    // Read through the GA API version whose event shapes Stripe serves to the
+    // account's webhooks; the pinned-version shape of the same fields is also
+    // handled below (subscription_details/metadata on invoice and subscription).
+    const res=await fetch(`https://api.stripe.com/v1/${endpoint}`,{headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2025-03-31.basil'}});
     if(!res.ok)retry();
     return res.json();
   };
@@ -82,7 +93,8 @@ export async function fulfillStripeEvent(e,env){
   if(!validId(e.id,'evt') || !positive(e.created) || e.livemode!==live || !o || (o.livemode!=null && o.livemode!==live))return invalid();
   const checkout=['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(e.type);
   const lifecycle=['customer.subscription.created','customer.subscription.updated','customer.subscription.deleted'].includes(e.type);
-  const renewal=e.type==='invoice.paid';
+  const renewal=e.type==='invoice.paid'; // "A subscription invoice was paid"
+  // An invoice was marked paid; only a subscription cycle is a renewal.
   const chargeEvent=e.type==='charge.refunded';
   const refund=['refund.created','refund.updated'].includes(e.type);
   if(!checkout&&!lifecycle&&!renewal&&!chargeEvent&&!refund)return invalid();
@@ -109,7 +121,7 @@ export async function fulfillStripeEvent(e,env){
     }
   }
   const customer=(charge||o).customer;
-  const provider=lifecycle?o.id:invoice?invoice.subscription:charge?charge.payment_intent:o.subscription||o.payment_intent;
+  const provider=lifecycle?o.id:invoice?invoiceSub(invoice):charge?charge.payment_intent:o.subscription||o.payment_intent;
   const pass=validId(provider,'pi');
   if(!validId(customer,'cus') || !(pass||validId(provider,'sub')) || (pass&&(invoice||lifecycle)))return invalid();
   // Read revision before dependent state: any concurrent delivery invalidates
