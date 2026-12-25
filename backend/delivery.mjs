@@ -57,8 +57,14 @@ export async function deliver(request,env,json,stripe,products,live,relay){
     const claims=[e.shipsite_project_id,e.metadata?.shipsite_project_id,o?.shipsite_project_id,o?.project_id,o?.projectId,o?.project,o?.metadata?.shipsite_project_id,o?.subscription_details?.metadata?.shipsite_project_id].filter(v=>v!=null);
     if(!claims.length || claims.some(v=>v!==project)) return relayForbidden();
   }
-  const ok=await fulfillStripeEvent(e,env);
-  return ok ? json({received:true}) : json({error:'invalid_payment_event'},400);
+  try{
+    const ok=await fulfillStripeEvent(e,env,{stripe,products,live});
+    return ok ? json({received:true}) : json({error:'invalid_payment_event'},400);
+  }catch(err){
+    if(err?.code==='retry')return json({error:'payment_not_ready'},503);
+    if(err?.code==='invalid')return json({error:'invalid_payment_event'},400);
+    throw err;
+  }
 }
 
 // Shared fulfillment for a VERIFIED Stripe event: one order, buyer, plan,
@@ -66,17 +72,19 @@ export async function deliver(request,env,json,stripe,products,live,relay){
 // rule set, deduped by Stripe event id on the payment_receipts ledger across
 // the direct webhook and the mounted relay alike. Resolves true only after
 // the DB batch commits; throws {code:'invalid'|'retry'} on failure.
-export async function fulfillStripeEvent(e,env){
+// io (optional) lets the offline harness inject its fake provider, catalog and
+// livemode; production callers pass nothing and get the real ones.
+export async function fulfillStripeEvent(e,env,io={}){
   const invalid=()=>{throw Object.assign(new Error('invalid_payment_event'),{code:'invalid'})};
   const retry=()=>{throw Object.assign(new Error('payment_not_ready'),{code:'retry'})};
-  const live=env.SHIPSITE_ENVIRONMENT==='production';
+  const live=io.live??env.SHIPSITE_ENVIRONMENT==='production';
   const key=live?env.PAYMENT_SECRET_KEY:env.PAYMENT_TEST_SECRET_KEY;
-  const products=live?catalog.live:catalog.test;
-  const stripe=async endpoint=>{
+  const products=io.products??(live?catalog.live:catalog.test);
+  const stripe=io.stripe??(async endpoint=>{
     const res=await fetch(`https://api.stripe.com/v1/${endpoint}`,{headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2024-06-20'}});
     if(!res.ok)retry();
     return res.json();
-  };
+  });
   const project=env.SHIPSITE_PROJECT_ID;
   const o=e.data?.object;
   if(!validId(e.id,'evt') || !positive(e.created) || e.livemode!==live || !o || (o.livemode!=null && o.livemode!==live))return invalid();

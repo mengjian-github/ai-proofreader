@@ -218,7 +218,7 @@ export async function handleApiRequest(request, env) {
     if (!user) return json({ signedIn: false }, 401);
     return json({
       signedIn: true,
-      user: { id: user.id, email: user.email, name: user.name, picture: user.picture ?? null, tier: user.tier },
+      user: { email: user.email, name: user.name, picture: user.picture ?? null },
       plan: user.tier || "free",
       subscription: !!user.tier && user.tier !== "free",
     });
