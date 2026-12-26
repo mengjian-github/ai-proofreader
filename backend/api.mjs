@@ -1,4 +1,5 @@
 import {billing, checkoutTags} from "./billing.mjs";
+import { settleTrialTask, TRIAL_TASK_EVENT } from "./trial-task.mjs";
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
 function json(body, status = 200, extra = {}) {
@@ -164,6 +165,9 @@ async function siteEvent(request, env) {
     const name = String(event.name || "").slice(0, 80);
     const path = String(event.path || "/").split(/[?#]/)[0].slice(0, 240);
     if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json({ accepted: false }, 400);
+    // trial_task is a server-only production measurement: browsers may never
+    // write it (id, access, outcome, cost come from server evidence only).
+    if (name === TRIAL_TASK_EVENT) return json({ accepted: false, error: "forbidden" }, 403);
     const rawProps = event.props && typeof event.props === "object" && !Array.isArray(event.props) ? event.props : {};
     const props = {};
     for (const [key, value] of Object.entries(rawProps).slice(0, 40)) {
