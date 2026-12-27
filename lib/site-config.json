@@ -289,6 +289,17 @@
       "navLabel": "Academic proofreading",
       "lastModified": "2026-12-21",
       "canonical": "/academic-proofreader/"
+    },
+    {
+      "path": "/ai-proofreading/",
+      "contentKey": "ai-proofreading",
+      "role": "guide",
+      "title": "How AI Proofreading Works: What It Can and Can't Change",
+      "description": "How AI proofreading works: what it can and can't change, the four-step review, a real paragraph example and one suggestion worth rejecting.",
+      "index": true,
+      "navLabel": "AI Proofreading Guide",
+      "lastModified": "2026-12-27",
+      "canonical": "/ai-proofreading/"
     }
   ],
   "nav": [
@@ -307,6 +318,10 @@
     {
       "label": "Academic proofreading",
       "href": "/academic-proofreader/"
+    },
+    {
+      "label": "AI Proofreading Guide",
+      "href": "/ai-proofreading/"
     }
   ],
   "navGroups": [],
