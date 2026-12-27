@@ -10,6 +10,7 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import FontStylesheets from "./FontStylesheets";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
@@ -396,27 +397,14 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
-        {/* Font stylesheets must never block render: they load as
-            media="print" (non-render-blocking), and an inline script swaps
-            them to "all" once loaded (PageRenderer is a server component,
-            so the swap runs as a script rather than an onLoad prop). A
-            noscript fallback keeps them for JS-disabled visitors. System
-            fallbacks in the CSS font stacks apply immediately. */}
-        {fontLinks.map((href) => (
-          <link key={href} rel="stylesheet" href={href} media="print" />
-        ))}
+        {/* Non-render-blocking font links (client component swaps
+            media="print" to "all" onLoad); noscript fallback keeps the
+            fonts for JS-disabled visitors. */}
+        {fontLinks.length ? <FontStylesheets hrefs={fontLinks} /> : null}
         {fontLinks.length ? (
-          <>
-            <script
-              dangerouslySetInnerHTML={{
-                __html:
-                  'document.querySelectorAll(\'link[rel="stylesheet"][media="print"]\').forEach(function(l){function s(){l.media="all"}l.addEventListener("load",s);if(l.sheet)s()})',
-              }}
-            />
-            <noscript>
-              {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
-            </noscript>
-          </>
+          <noscript>
+            {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+          </noscript>
         ) : null}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
