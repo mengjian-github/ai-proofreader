@@ -396,11 +396,28 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
-        {/* W6-2: preload the font stylesheets so discovery does not wait for
-            HTML parse order — the single cheapest FOUT/CLS cut available
-            without self-hosting. display=swap already rides in each URL. */}
-        {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
-        {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        {/* Font stylesheets must never block render: they load as
+            media="print" (non-render-blocking), and an inline script swaps
+            them to "all" once loaded (PageRenderer is a server component,
+            so the swap runs as a script rather than an onLoad prop). A
+            noscript fallback keeps them for JS-disabled visitors. System
+            fallbacks in the CSS font stacks apply immediately. */}
+        {fontLinks.map((href) => (
+          <link key={href} rel="stylesheet" href={href} media="print" />
+        ))}
+        {fontLinks.length ? (
+          <>
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  'document.querySelectorAll(\'link[rel="stylesheet"][media="print"]\').forEach(function(l){function s(){l.media="all"}l.addEventListener("load",s);if(l.sheet)s()})',
+              }}
+            />
+            <noscript>
+              {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+            </noscript>
+          </>
+        ) : null}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
