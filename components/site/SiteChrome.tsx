@@ -25,6 +25,7 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
   const activePath = pathname ?? currentPath;
   const signInReady = useSignInReady();
   const navMenu = useRef<HTMLDetailsElement>(null);
+  const headerRow = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const menu = navMenu.current;
     if (!menu) return;
@@ -43,13 +44,37 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
       desktop.removeEventListener("change", close);
     };
   }, []);
+  /* The full navigation shows only while every link and the sign-in control fit on the header's one line.
+     The 1240px rule in the stylesheet is the starting point; when the text is larger than the design size
+     the row no longer fits, so the header falls back to the menu until there is room again. */
+  useEffect(() => {
+    const row = headerRow.current;
+    if (!row) return;
+    const desktop = window.matchMedia("(min-width: 1240px)");
+    const fit = () => {
+      if (!desktop.matches) { delete row.dataset.nav; return; }
+      delete row.dataset.nav;
+      if (row.scrollWidth - row.clientWidth > 1) {
+        row.dataset.nav = "compact";
+        if (navMenu.current?.open) navMenu.current.open = false;
+      }
+    };
+    fit();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
+    /* Only the parts that do not change when the links are hidden are observed: watching the row itself
+       would hide and show the links in turn, since hiding them changes the row's height. */
+    row.querySelectorAll(".ap-brand, .ss-secondary").forEach(node => observer?.observe(node));
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => { observer?.disconnect(); window.removeEventListener("resize", fit); };
+  }, [signInReady]);
   const nav = config.nav ?? [];
   const links = nav.map(item => <a key={item.href} href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>);
   return (
     <>
       <a className="ss-skip ap-skip" href="#main">Skip to main content</a>
       <header className="ss-header ap-header">
-      <div className="ss-container ap-header-row">
+      <div ref={headerRow} className="ss-container ap-header-row">
         <a className="ap-brand" href="/" aria-label="AI Proofreader home">
           <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width="34" height="34" />
           <span>{config.brandName}</span>

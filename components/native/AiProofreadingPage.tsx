@@ -9,7 +9,13 @@ export default async function AiProofreadingPage() {
       <SiteHeader config={siteConfig} currentPath="/ai-proofreading/" />
       <main id="main" className="ap-page ap-ai-proofreading-page">
         <PageIntro content={content} page="ai-proofreading" />
-        <p className="ss-container">Last updated: <time dateTime="2026-12-27">December 27, 2026</time></p>
+        {(() => {
+          const updatedAt = siteConfig.routes.find(route => route.path === "/ai-proofreading/")?.lastModified;
+          if (!updatedAt) return null;
+          return (
+            <p className="ss-container">Last updated: <time dateTime={updatedAt}>{new Date(`${updatedAt}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
+          );
+        })()}
         <ContentSections page="ai-proofreading" content={content} />
         <section className="ss-section ss-band ap-simple-closing">
           <div className="ss-container">

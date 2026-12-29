@@ -739,7 +739,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 }
 
 
-@media(max-width:460px){.ap-header .ap-header-row .ap-brand{min-width:0;gap:6px;font-size:clamp(14px,4.375vw,17px)}.ap-header .ap-header-row .ap-brand img{width:30px;height:30px}.ap-header .ap-header-row > .ss-secondary{padding-inline:3px;font-size:14px;line-height:18px;width:96px;flex:none;text-align:center;min-height:44px;text-wrap:balance}.ap-header .ap-header-row{gap:6px;padding-block:8px}}
+@media(max-width:460px){.ap-header .ap-header-row .ap-brand{min-width:0;gap:6px;font-size:clamp(14px,4.375vw,17px)}.ap-header .ap-header-row .ap-brand img{width:30px;height:30px}.ap-header .ap-header-row > .ss-secondary{padding-inline:3px;font-size:14px;line-height:18px;width:96px;flex:none;text-align:center;min-height:44px;text-wrap:balance}.ap-header .ap-header-row{gap:6px;padding-block:8px;position:relative}.ap-header .ap-header-row > .ap-menu{position:static}.ap-header .ap-menu .ap-phone-nav{right:0}}
 
 /* Header sign-in control while the Worker has not confirmed Google sign-in is connected: same box, visibly not actionable. */
 .ap-header .ap-header-row > .ss-secondary:disabled{cursor:not-allowed;opacity:.6}
@@ -790,3 +790,9 @@ main.ap-page > p.ss-container:has(> time) > time { white-space:nowrap; }
   .ap-header .ap-header-row > .ap-menu { display:block; }
   .ap-header .ap-menu > summary { min-height:44px; display:flex; align-items:center; justify-content:center; }
 }
+/* Space decides, not the viewport width alone: when the links and the sign-in control no longer fit on the
+   header's one line (larger text, a narrower window), the header falls back to the menu. SiteChrome.tsx
+   measures the row and sets data-nav="compact". */
+.ap-header .ap-header-row[data-nav="compact"] > .ap-nav { display:none; }
+.ap-header .ap-header-row[data-nav="compact"] > .ap-menu { display:block; }
+.ap-header .ap-header-row[data-nav="compact"] .ap-menu > summary { min-height:44px; display:flex; align-items:center; justify-content:center; }
