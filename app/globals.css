@@ -760,3 +760,33 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
  .ap-methodology-sections #score-sheet tbody tr:not(:last-child)>td[data-column]::before {content:attr(data-column); display:block;font-weight:700; margin-bottom:4px}
  .ap-methodology-sections #score-sheet tbody tr:not(:last-child)>td:nth-child(n+3)::before {display:inline; margin-right:8px}
 }
+
+/* Keep the heading, revision date and opening paragraph on the same measure. */
+main.ap-page:has(> .ap-content-sections) { --ap-reading:min(var(--ap-width),812px); }
+main.ap-page:has(> .ap-methodology-sections) { --ap-reading:min(var(--ap-width),66ch); }
+main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > :is(.ss-container.ap-page-head,p.ss-container:has(> time),.ap-simple-closing),
+main.ap-page:not(.ap-pricing-page) > .ap-content-sections .ss-section {
+  inline-size:var(--ap-reading);
+  max-inline-size:100%;
+  margin-inline:auto;
+  padding-inline:0;
+}
+main.ap-page:not(.ap-pricing-page) > .ap-content-sections .ss-section > .ss-container { inline-size:100%; margin-inline:0; }
+main.ap-page > p.ss-container:has(> time) {
+  line-height:1.5;
+  margin-block:0;
+  color:#435359;
+}
+main.ap-page > p.ss-container:has(> time) > time { white-space:nowrap; }
+/* Reserve room for the sign-in action next to the longer guide titles. */
+@media (min-width:1240px) {
+  .ap-header .ap-header-row { gap:16px; }
+  .ap-header .ap-nav { gap:clamp(14px,1.3vw,20px); flex-shrink:0; }
+  .ap-header .ap-nav > a, .ap-header .ap-header-row > .ss-secondary { white-space:nowrap; }
+  .ap-header .ap-header-row > .ss-secondary { padding-inline:14px; font-size:15px; min-height:44px; }
+}
+@media (max-width:1239.98px) {
+  .ap-header .ap-header-row > .ap-nav { display:none; }
+  .ap-header .ap-header-row > .ap-menu { display:block; }
+  .ap-header .ap-menu > summary { min-height:44px; display:flex; align-items:center; justify-content:center; }
+}

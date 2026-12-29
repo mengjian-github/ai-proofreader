@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -24,6 +24,25 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
   const pathname = usePathname();
   const activePath = pathname ?? currentPath;
   const signInReady = useSignInReady();
+  const navMenu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const menu = navMenu.current;
+    if (!menu) return;
+    const doc = menu.ownerDocument;
+    const desktop = window.matchMedia("(min-width: 1240px)");
+    const close = () => { menu.open = false; };
+    const outside = (event: Event) => {
+      if (menu.open && !event.composedPath().includes(menu)) close();
+    };
+    doc.addEventListener("pointerdown", outside, true);
+    doc.addEventListener("focusin", outside, true);
+    desktop.addEventListener("change", close);
+    return () => {
+      doc.removeEventListener("pointerdown", outside, true);
+      doc.removeEventListener("focusin", outside, true);
+      desktop.removeEventListener("change", close);
+    };
+  }, []);
   const nav = config.nav ?? [];
   const links = nav.map(item => <a key={item.href} href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>);
   return (
@@ -36,8 +55,14 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
           <span>{config.brandName}</span>
         </a>
         <nav className="ap-nav" aria-label="Main navigation">{links}</nav>
-        <details className="ap-menu">
-          <summary aria-label="Open navigation"><span aria-hidden="true">☰</span></summary>
+        <details ref={navMenu} className="ap-menu" onKeyDown={(event) => {
+          const menu = event.currentTarget;
+          if (event.key !== "Escape" || event.defaultPrevented || !menu.open) return;
+          event.preventDefault();
+          menu.open = false;
+          menu.querySelector("summary")?.focus({ preventScroll: true });
+        }}>
+          <summary aria-label="Navigation menu" aria-controls="site-menu"><span aria-hidden="true">☰</span></summary>
           <nav id="site-menu" className="ap-phone-nav" aria-label="Mobile navigation">{links}</nav>
         </details>
         {signInReady === true
