@@ -22,6 +22,9 @@ export async function billing(request,env,user,json){
  const products=live?catalog.live:catalog.test;
  const keysBound=!!key&&live===(mode==='live');
  const redirect=location=>Response.redirect(new URL(location,url),302);
+ // A browser navigation (a link the visitor clicked) must end on a page; the
+ // page's own fetch calls keep their JSON answers.
+ const navigating=request.headers.get('sec-fetch-mode')==='navigate'||(request.headers.get('accept')||'').includes('text/html');
  const db=env.DB;
  // The paid cloud-editing route (POST /api/cloud/edit) is not connected to a
  // real editing backend and answers 503, so the paid units a plan advertises
@@ -30,7 +33,8 @@ export async function billing(request,env,user,json){
  // on the pricing page, which reads this status. Existing subscriptions keep
  // their plan, the billing portal, receipts and refunds. No secret is read or
  // written by this gate: it only keeps the existing readiness check from
- // opening checkout.
+ // opening checkout. A visitor who still opens the checkout address is sent
+ // to the pricing page (see the catch below), never to a raw error.
  const CLOUD_EDITING_CONNECTED=false;
  const ready=CLOUD_EDITING_CONNECTED && keysBound && !!project && (!live || (!!env.OWNER_RELAY_SECRET && env.PAYMENT_RELAY_VERIFIED==='true'));
  const {attribution,suffix}=checkoutTags(url);
@@ -73,7 +77,7 @@ export async function billing(request,env,user,json){
   const tier=url.searchParams.get('plan');
   if(path==='checkout'&&!Object.hasOwn(products,tier)){
    await record('checkout_error',{reason:'invalid_plan'});
-   return json({error:'invalid_plan'},400);
+   return navigating?redirect('/pricing/'):json({error:'invalid_plan'},400);
   }
   if(path==='checkout'&&!ready)throw Error('closed');
   if(!user)await record('login_requested',{plan_id:tier,...attribution});
@@ -83,7 +87,7 @@ export async function billing(request,env,user,json){
    if(!row)return redirect('/pricing/');
    return redirect((await stripe('billing_portal/sessions',{customer:row.provider_customer_id,return_url:url.origin+'/pricing/'})).url);
   }
-  if(live && (!env.OWNER_RELAY_SECRET || env.PAYMENT_RELAY_VERIFIED!=='true'))return json({error:'checkout_not_verified'},503);
+  if(live && (!env.OWNER_RELAY_SECRET || env.PAYMENT_RELAY_VERIFIED!=='true'))return navigating?redirect('/pricing/'):json({error:'checkout_not_verified'},503);
   // Orders and subscriptions point at the local users row. A kit session
   // carries the Google subject the sign-in module made durable; create its
   // local account once, keyed by that subject and never by email alone.
@@ -113,6 +117,13 @@ export async function billing(request,env,user,json){
   return redirect(checkout.url);
  }catch(error){
   await record('checkout_error',{reason:['TimeoutError','AbortError','TypeError'].includes(error?.name)?'timeout_or_network':'other'});
+  if(navigating&&(path==='checkout'||path==='portal')){
+   // Closed sales land on the pricing page, where the control says it is
+   // coming soon; a failure of an open sale lands there with the retry hint.
+   const plan=url.searchParams.get('plan');
+   const retry=path==='checkout'&&error?.message!=='closed'&&Object.hasOwn(products,plan);
+   return redirect(retry?'/pricing/?checkout=failed&plan='+encodeURIComponent(plan):'/pricing/');
+  }
   return json({error:'billing_unavailable'},503);
  }
 }
