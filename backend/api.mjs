@@ -50,12 +50,12 @@ async function currentUser(request, env) {
         u.id AS uid, u.display_name,
         COALESCE((SELECT tier_id FROM subscriptions sub WHERE sub.user_id = COALESCE(u.id, (SELECT i.user_sub FROM shipsite_auth_identities i WHERE i.sub = s.user_sub)) AND sub.status IN ('active','trialing') AND sub.current_period_end > unixepoch() ORDER BY sub.updated_at DESC LIMIT 1), 'free') AS tier,
         (SELECT i.picture FROM shipsite_auth_identities i WHERE i.user_sub = s.user_sub ORDER BY i.updated_at_ms DESC LIMIT 1) AS picture,
-        (SELECT i.display_name FROM shipsite_auth_identities i WHERE i.user_sub = s.user_sub ORDER BY i.updated_at_ms DESC LIMIT 1) AS ident_name
+        (SELECT i.name FROM shipsite_auth_identities i WHERE i.user_sub = s.user_sub ORDER BY i.updated_at_ms DESC LIMIT 1) AS ident_name
       FROM shipsite_sessions s LEFT JOIN users u ON u.google_sub = s.user_sub
       WHERE s.token_hash = ? AND s.expires_at > ?`)
       .bind(await sha256Hex(siteToken), new Date().toISOString()).first();
     if (!row) return null;
-    return { id: row.uid || row.user_sub, email: row.user_email, name: row.display_name || row.ident_name || row.user_email, tier: row.tier || "free", picture: row.picture || null };
+    return { id: row.uid || row.user_sub, subject: row.user_sub, local: row.uid != null, email: row.user_email, name: row.display_name || row.ident_name || row.user_email, tier: row.tier || "free", picture: row.picture || null };
   }
   const token = sessionToken(request);
   if (!token) return null;

@@ -4,6 +4,16 @@ const plans = {free:{chunks:0},pro:{chunks:40,monthlyChunks:40},'pro-annual':{ch
 const offerEnd = '2027-01-08T23:59:59.000Z';
 const offerActive = () => Date.now() <= Date.parse(offerEnd);
 const now = () => Math.floor(Date.now()/1000);
+export async function localAccount(db,user){
+ const subject=String(user.subject||'');
+ if(!/^[A-Za-z0-9_.:-]{3,255}$/.test(subject))throw Error('account');
+ const t=now();
+ await db.prepare(`INSERT INTO users(id,google_sub,email,display_name,created_at,updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(google_sub) DO NOTHING`)
+  .bind(subject,subject,user.email,user.name||null,t,t).run();
+ const row=await db.prepare('SELECT id FROM users WHERE google_sub=?').bind(subject).first();
+ if(!row?.id)throw Error('account');
+ return row.id;
+}
 export async function billing(request,env,user,json){
  const url=new URL(request.url), path=url.pathname.slice(9), project=env.SHIPSITE_PROJECT_ID;
  const live=env.SHIPSITE_ENVIRONMENT==='production';
@@ -13,7 +23,16 @@ export async function billing(request,env,user,json){
  const keysBound=!!key&&live===(mode==='live');
  const redirect=location=>Response.redirect(new URL(location,url),302);
  const db=env.DB;
- const ready=keysBound && !!project && (!live || (!!env.OWNER_RELAY_SECRET && env.PAYMENT_RELAY_VERIFIED==='true'));
+ // The paid cloud-editing route (POST /api/cloud/edit) is not connected to a
+ // real editing backend and answers 503, so the paid units a plan advertises
+ // cannot be delivered yet. Until an entitled user can run a real edit and
+ // download a valid tracked-changes export, new purchases stay closed here and
+ // on the pricing page, which reads this status. Existing subscriptions keep
+ // their plan, the billing portal, receipts and refunds. No secret is read or
+ // written by this gate: it only keeps the existing readiness check from
+ // opening checkout.
+ const CLOUD_EDITING_CONNECTED=false;
+ const ready=CLOUD_EDITING_CONNECTED && keysBound && !!project && (!live || (!!env.OWNER_RELAY_SECRET && env.PAYMENT_RELAY_VERIFIED==='true'));
  const {attribution,suffix}=checkoutTags(url);
  async function record(name,props,session){
   if(path!=='checkout')return;
@@ -65,6 +84,10 @@ export async function billing(request,env,user,json){
    return redirect((await stripe('billing_portal/sessions',{customer:row.provider_customer_id,return_url:url.origin+'/pricing/'})).url);
   }
   if(live && (!env.OWNER_RELAY_SECRET || env.PAYMENT_RELAY_VERIFIED!=='true'))return json({error:'checkout_not_verified'},503);
+  // Orders and subscriptions point at the local users row. A kit session
+  // carries the Google subject the sign-in module made durable; create its
+  // local account once, keyed by that subject and never by email alone.
+  if(user.subject&&!user.local)user.id=await localAccount(db,user);
   const pass=tier==='thesis-pass';
   const intro=tier==='pro'&&offerActive()&&!await db.prepare('SELECT id FROM subscriptions WHERE user_id=? LIMIT 1').bind(user.id).first();
   const cents=intro?100:prices[tier];
