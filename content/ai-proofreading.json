@@ -2,7 +2,7 @@
   "title": "How AI Proofreading Works: What It Can and Can't Change",
   "description": "How AI proofreading works: what it can and can't change, the four-step review, a real paragraph example and one suggestion worth rejecting.",
   "h1": "How AI Proofreading Works — What It Can and Can't Change",
-  "heroText": "On this site, AI proofreading is a free check that runs in your browser in rule-only mode. It checks spelling against a local dictionary, looks for punctuation slips and repeated words, and analyses readability. Your text is processed locally and is never uploaded. Every change is offered as a suggestion, so the draft stays unchanged until you decide otherwise.",
+  "heroText": "In this browser, AI proofreading works by matching familiar errors and showing the change each rule proposes. Try two passages to see why correcting a spelling mistake is usually easy, why two identical words sometimes belong together and what survives in the text file you download.",
   "ctas": [
     {
       "label": "Try your draft in the AI proofreader",
@@ -13,145 +13,126 @@
   "sections": [
     {
       "id": "four-step-review",
-      "title": "The four-step review",
-      "body": "The workflow separates finding possible problems from deciding what the finished draft should say. That separation matters: the checker can flag a form it recognises, while you retain control over the wording, emphasis and technical intent.",
+      "title": "Follow one sentence from draft to download",
+      "body": "Start with a sentence short enough to hold in your head. Paste “We recieved the the forms from 42 applicants (Dara, 2024).” into the editor on the home page. The AI proofreading check offers to repair the spelling of “received” and remove the extra article. Read the sentence once before you touch either suggestion. You should be able to say who received what and how many people were involved.\n\nNow accept just the spelling correction. In the edited view you should still see “the the”. This intermediate state is useful when checking a longer paper. It shows you exactly which decisions have made it into the copy you will take away. The second finding can remain pending while you inspect another line.\n\nNext accept the change to the article. Open More options and switch to the original text. The first version should still have both errors. Return to the clean view and look for one “the” and the spelling “received”. Download the text and open the file outside the editor. The sentence should match the clean view, including the number and the reference at the end.\n\nThat small check tells you how decisions work in this particular AI proofreading tool. You can repeat it with a passage from your own paper before relying on the download for a longer section.",
       "items": [
         {
-          "title": "1. Paste the draft into the editor",
-          "body": "Copy the passage you want reviewed and paste it into the editor. Start with a self-contained section rather than scattering a check across unrelated notes, because you will later review the suggestions in the order they appear. Keep the original draft in your own document. The editor is a place to review a copy, not a reason to overwrite your working file."
+          "title": "Input",
+          "body": "Keep a copy outside the editor."
         },
         {
-          "title": "2. Run the check",
-          "body": "Start the proofreading check and let the browser run its rules against the passage. In rule-only mode, the tool is matching text patterns, dictionary entries and readability measures; it is not asking a remote writing model to produce a new version of your paragraph. When the run finishes, inspect the suggestions as a set before accepting anything. That first look helps you spot the difference between straightforward language errors and sentences that simply attract a readability warning."
+          "title": "Findings",
+          "body": "Read the suggested wording and the reason."
         },
         {
-          "title": "3. Review each suggestion one by one",
-          "body": "Open each suggestion and read its three parts: the original wording, the proposed fix and the reason for the change. Then choose accept or reject. Accept when the explanation matches what you meant to write. Reject when the original is correct, when the reason does not apply, or when changing the sentence would weaken its meaning. You can also undo a decision while reviewing, which makes it safe to reconsider a choice after seeing it in context."
+          "title": "Decision",
+          "body": "Accept one edit at a time."
         },
         {
-          "title": "4. Copy the finalized text back",
-          "body": "Once you have worked through the suggestions, copy the finalized text from the editor and paste it back into your own document. Read it in place, especially around punctuation and sentence boundaries. That last read belongs to you: it checks how the reviewed passage fits the surrounding section, not merely whether each flagged token now looks like a dictionary word."
+          "title": "Output",
+          "body": "Check the saved text against the accepted version."
         }
       ]
     },
     {
       "id": "real-paragraph",
-      "title": "A real paragraph from the survey-and-trial example",
-      "body": "The paragraph below is the site's existing survey/trial sample. It deliberately mixes six misspellings with protected scholarly content and one long sentence about the primary outcome. You can copy it into an editor, make your own selections and compare your decisions with the walkthrough below.",
+      "title": "Move from a clean sentence to a harder paragraph",
+      "body": "The survey paragraph alongside this section includes six deliberate spelling mistakes, a reference to an earlier cohort and a long explanation of the main outcome. Copy it into a fresh check. The passage is fictional. The citation is present to test how punctuation and names behave, and the result is there to give you a number to compare. Neither makes a claim about a real trial.\n\nOn a first read, mark the words you would change by hand. Keep a separate note of anything you find hard to understand. A word can have a clear correction even when the sentence around it needs more thought. Comparing these two lists with the AI proofreading suggestions helps you see which of your editing decisions are mechanical and which depend on the research question.\n\nFor example, the first sentence tells you that the trial received approval before enrolment. Correcting “recieved” is straightforward. Deciding whether the claim needs a date or the name of a committee would take information outside this paragraph. Leave a note for the author if that detail is important to the report.",
       "items": [
         {
           "title": "Original text — copy and edit this version",
-          "body": "> The survay was completeted by the study particpants, and the trial recieved approval before enrolment. The authors reported an improvment in sleep quality, but the primary outcome was the between-group difference in the validated sleep score after adjustment for baseline values, and this estimate remained precise enough to support the prespecified comparison even though the confidence interval widened in the sensitivity analysis. According to Silva et al. (2019), the difference reached p < 0.05 in the earlier cohort, and a signficant improvement was not assumed for subgroups without a prespecified test."
+          "body": "The survay was completeted by the study particpants, and the trial recieved approval before enrolment. The authors reported an improvment in sleep quality, but the primary outcome was the between-group difference in the validated sleep score after adjustment for baseline values, and this estimate remained precise enough to support the prespecified comparison even though the confidence interval widened in the sensitivity analysis. According to Silva et al. (2019), the difference reached p = 0.04 in the earlier cohort, and a signficant improvement was not assumed for subgroups without a prespecified test."
         }
       ]
     },
     {
+      "id": "actual-check",
+      "title": "What the editor found when we tested this passage",
+      "body": "In a fresh browser profile, the AI proofreading panel returned two findings for the survey example. One was the spelling “recieved”, with “received” as the replacement. The other was a readability note about a sentence of 48 words. The sentence started with “The authors reported” and ended with “sensitivity analysis”. Accepting the readability note records the review. You still have to write any shorter version yourself.\n\nThe other five misspellings remained in the passage. You can check this easily by looking for “survay” in the text after accepting the offered spelling edit. Read the word list below as a human answer key. It describes what you should review, including errors for which the panel offered no correction.\n\nThat difference matters when you compare two AI proofreading services. One might give a polished alternative sentence while another offers a single spelling change. Count the known errors each one identifies before deciding which result is more useful. Then check how many words you would have to change back to keep your meaning.\n\nFor a useful control, fix the six spellings yourself and leave the long sentence intact. Start a fresh check and compare the findings with your first run. A remaining note about sentence length is consistent with the original passage even after the spelling is clean. This helps you distinguish an unresolved error from an observation about writing style."
+    },
+    {
       "id": "spelling-hits",
-      "title": "Each spelling hit, and why the fix is right",
-      "body": "These six findings come from dictionary spelling checks. Each fix restores a standard English spelling without changing the sentence's claim, study design or statistical statement. The rule's reason is lexical: the original token is not an accepted spelling in the local dictionary, and the proposed correction is.",
+      "title": "Why the checker notices these spellings",
+      "body": "The AI proofreading pass compares words with a local list of familiar mistakes. For a listed form it can supply a suggested spelling and preserve a capital letter at the start of the word. When checking “completeted” against the answer key yourself, compare the ending. In the survey passage you want to keep the past tense while removing the extra letters.\n\nCheck each proposed word in its phrase. The passage says that the authors reported an improvement. The change from “improvment” to “improvement” restores the missing vowel. It leaves the size of that improvement unspecified. A copy editor might ask for a figure, but a spelling correction has no reason to supply one.\n\nA list of this kind has a predictable blind spot. If you replace “trial” with “trail”, you have another English word. In the sentence about approval, that word is probably wrong. An AI proofreading check based on familiar misspellings may leave it alone. Reading the sentence aloud is a quick way to find a word that looks fine in isolation and sounds wrong in context.",
       "items": [
         {
-          "title": "“completeted” → “completed”",
-          "body": "Rule matched: spelling. The extra “te” interrupts the standard past-tense form of “complete.” “Completed” fits the original grammar because the sentence describes an action already finished: the survey was completed. Nothing about the study's timing or conduct needs to change."
+          "title": "Survey terms",
+          "body": "Check survay → survey, completeted → completed and particpants → participants."
         },
         {
-          "title": "“survay” → “survey”",
-          "body": "Rule matched: spelling. “Survay” is a transposition of letters in “survey.” The correction preserves the noun being named, rather than replacing it with a synonym such as “questionnaire” or “study.” That distinction matters in academic prose, where an author may mean a specific instrument or method."
-        },
-        {
-          "title": "“recieved” → “received”",
-          "body": "Rule matched: spelling. The vowel order is reversed in “recieved.” “Received” is the standard spelling and keeps the passive construction “the trial received approval.” A rule-based spelling correction can repair that form confidently because it does not need to reinterpret who gave the approval or why."
-        },
-        {
-          "title": "“improvment” → “improvement”",
-          "body": "Rule matched: spelling. The original omits the second “e” from “improvement.” The proposed word preserves the noun phrase “an improvement in sleep quality.” It does not claim that the improvement was clinically important, and it does not strengthen “reported” into proof that the effect occurred."
-        },
-        {
-          "title": "“particpants” → “participants”",
-          "body": "Rule matched: spelling. The letter “i” is missing. Restoring “participants” corrects the plural noun after “study” without altering the phrase's role in the sentence. The sentence still says that the survey was completed by participants; it does not add a recruitment procedure or change who took part."
-        },
-        {
-          "title": "“signficant” → “significant”",
-          "body": "Rule matched: spelling. “Signficant” omits the first “i” in “significant.” The correction leaves the author's wording around statistical interpretation intact. In particular, it does not turn “a significant improvement was not assumed” into a statement that significance was established."
+          "title": "Report terms",
+          "body": "Check recieved → received, improvment → improvement and signficant → significant."
         }
       ]
     },
     {
       "id": "left-alone",
-      "title": "What the same run leaves alone",
-      "body": "The corrected spelling does not mean the whole paragraph has been rewritten. The same run leaves the citation “Silva et al. (2019)” unchanged because citation protection is on by default. It also leaves “p < 0.05” unchanged because number protection is on by default. Together, those protections keep the rule pass away from author-year references and numerical statistical notation.",
+      "title": "Compare the reference and the statistic character by character",
+      "body": "After the spelling pass, compare “Silva et al. (2019)” and “p = 0.04” with the text you pasted. The year in parentheses and the statistical expression match patterns that the editor can recognise. A protected stretch is skipped when the rules look for changes. The name outside the parentheses still deserves your attention.\n\nTry the same AI proofreading exercise with a different year in the citation. The new year can pass through unchanged even if it contradicts the bibliography. A reference that survives the check has retained its characters. To verify its accuracy, open the source and look for the statement you are attributing to it.\n\nRead the decimal separately. A misplaced zero changes the reported value even though the result still looks like a number. Check that the text, the figure and the table report the same value to the intended precision. This comparison is especially useful when you have copied a result from a spreadsheet.\n\nUse the same care with a symbol next to a unit. Some formulas fit the local patterns. More elaborate notation, superscripts and equation objects may change when a document is converted to plain text. Inspect the pasted version before starting an AI proofreading run so that you can distinguish a copying problem from a suggested edit.",
       "items": [
         {
-          "title": "No sentence is reworded",
-          "body": "Apart from accepted spelling replacements, the run does not paraphrase the sentences. It does not replace “the primary outcome” with a simpler phrase, shorten the methods description, make the prose more assertive or decide that two clauses should be reorganised. Rule-only proofreading can improve mechanical accuracy while leaving the author's sentence architecture and rhetorical choices visible."
+          "title": "Read from the source",
+          "body": "Compare author, year and the quoted claim."
         },
         {
-          "title": "Nothing is applied until the author chooses it",
-          "body": "A finding is not an automatic edit. The proposed replacement appears with its reason, and your accept or reject choice determines whether it enters the text you copy out. This is why the safe review habit is to read the explanation rather than clear the list by reflex. The checker supplies candidates; authorship of the final wording remains with you."
+          "title": "Read back from the file",
+          "body": "Check decimal points, units and comparison signs in the saved copy."
         }
       ]
     },
     {
       "id": "worth-rejecting",
-      "title": "One suggestion worth rejecting",
-      "body": "The long primary-outcome sentence in this paragraph attracts a readability flag because its length and layered qualifications make it heavy to read. That is a legitimate observation about readability, but it is not a sufficient reason to accept a rewrite. In this example, the suggestion is worth rejecting.",
+      "title": "When a suggestion changes the timeline",
+      "body": "Paste “I had had enough time to read them.” as a separate example. The AI proofreading tool flags the neighbouring words because their spelling is identical. It spotted a pattern you might want to review. In this sentence the pattern is intentional.\n\nThe first “had” helps place the experience before another event in the past. The second describes having enough time. Imagine that a reader was asked on Friday whether a file had arrived early enough to review. A sentence about the time available before that conversation may need both words. Reject the edit and check the result.\n\nNow compare “We filed the the forms.” You could remove either article and still say exactly what you meant. Both cases prompted the same kind of AI proofreading suggestion, yet accepting every repeated word correction would be a poor choice for the pair.\n\nThe long outcome sentence in the survey example raises another question. Identify the outcome, the adjustment and the caveat. If you split that sentence, decide which part the caveat belongs with. You can often make the writing easier to follow by moving a secondary observation to the next sentence. Keep the qualification beside the claim it limits.",
       "items": [
         {
-          "title": "The author's reason for keeping the sentence",
-          "body": "The sentence binds the primary outcome, its adjustment, its interpretation and the sensitivity-analysis qualification into one precise comparison. The author keeps it to stay consistent with that technical relationship and to avoid giving the baseline adjustment or the confidence-interval qualification less prominence. Splitting or paraphrasing it for readability could make the prose feel lighter while leaving a reader less certain which qualification applies to which part of the estimate. The misspellings elsewhere are mistakes; the sentence's complexity is serving a purpose. The readability flag therefore describes a property of the sentence, not a defect that must be repaired."
+          "title": "A reasonable rejection",
+          "body": "Keep both occurrences of “had” when the sentence depends on the past perfect."
         },
         {
-          "title": "How to use the reason box here",
-          "body": "Reject the suggestion, then reread the sentence with your own ear and in its surrounding paragraph. If you reject because the sentence is precise, make sure that precision is actually clear to a reader. The author's choice to keep this sentence is specific to this passage and its technical burden. A different overlong sentence may deserve restructuring, particularly when its main verb is buried or two conditions could be mistaken for one. The consistent rule is not “always keep long sentences”; it is “judge the suggestion against the meaning you need to preserve.”"
+          "title": "A change to check twice",
+          "body": "An automatic split may separate a result from the condition under which it holds."
         }
       ]
     },
     {
       "id": "rule-boundary",
-      "title": "Where rule-based proofreading stops",
-      "body": "Rule-based checking is strongest when a problem can be defined mechanically and explained without interpreting the paper. It becomes much weaker when the same surface change could alter scholarship. Knowing that boundary helps you decide which suggestions deserve a quick check and which require domain judgement.",
+      "title": "What happens when two issues overlap",
+      "body": "Suppose that a word is misspelled and followed by an extra space. Two proposed edits can cover some of the same letters. This checker avoids stacking overlapping changes in one pass. Fixing one issue can make a second one easier to see when you check the revised passage again.\n\nTo test this, take the word “recieved”, type two spaces and then enter “approval”. Accept the spelling change and inspect the gap in the result. If the two spaces remain, paste that revised text into a fresh AI proofreading check. The spacing rule can now consider the corrected word without competing with a spelling suggestion.\n\nThere is a practical limit to how many times it is worth repeating the exercise. When the remaining questions involve meaning, set the editor aside and read the paragraph as a whole. Check what each pronoun refers to, whether the verbs describe the right period and whether the end of the paragraph answers the question at the start.",
       "items": [
         {
-          "title": "What it can catch",
-          "body": "It can catch misspellings such as the six in the sample, punctuation slips that a punctuation rule can specify, repeated words such as a duplicated conjunction, and sentences whose length or structure triggers an overlong-sentence readability rule. These are useful checks because the location is clear and the reason can be stated briefly. Even here, “can catch” is not the same as “will catch every instance”: the result depends on the applicable rule and the context it matches."
+          "title": "First pass",
+          "body": "Resolve changes that affect a word."
         },
         {
-          "title": "What it cannot judge",
-          "body": "It cannot judge whether your argument is sound, whether a claim is supported by your evidence, or whether a reported fact is true. It cannot decide that a citation belongs to the claim you attached it to, or that a technical term is the right term for your field. It also cannot know whether a misspelled-looking specialist term is in fact a valid name, model, assay, gene, region or method. A local dictionary can offer a familiar word, but familiarity is not disciplinary correctness."
-        },
-        {
-          "title": "Why protection is not understanding",
-          "body": "Equation protection helps keep protected mathematical material out of ordinary editing passes, just as citation and number protection do for their own forms. Technical-term protection similarly reduces unnecessary interference with specialised wording. These protections are safeguards, not comprehension. A protected passage can still be scientifically wrong, internally inconsistent or poorly explained. After local checking, those questions still belong to your reading, your co-authors' review and, where appropriate, expert feedback."
-        },
-        {
-          "title": "A practical division of labour",
-          "body": "Use the free pass as a final mechanical sweep before you submit a section for deeper review, not as the review itself. Fix clear spelling errors, inspect punctuation and repetition in context, and treat readability findings as prompts for a deliberate decision. Keep notes on false positives that affect your field's terminology. That habit improves your own later reviews without pretending the rule set has learned your subject."
+          "title": "Second pass",
+          "body": "Look again at spaces and nearby punctuation after accepting those edits."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "When a run gives you an unhelpful result",
-      "body": "An unhelpful suggestion is information about the boundary between a rule and your text. The response is usually to reject it and inspect the passage, not to force the paragraph into a shape that satisfies the checker.",
+      "title": "Trace a surprising result back to the input",
+      "body": "If the downloaded copy differs from the one you expected, reopen the original sentence and the version with accepted edits while the result is still on screen. Check whether you used Accept all after rejecting an earlier suggestion. In our two-sentence test that action changed “had had” to “had” even after we had rejected the edit.\n\nIf an AI proofreading run finds fewer problems than you expected, compare the exact characters you entered. Text copied from a PDF can contain a broken word at a line ending. A browser dictionary may also remember a spelling that you previously chose to ignore. Make a short test from one sentence and vary one detail at a time.\n\nFor a large file, split the manuscript at a section break before the 8,000-word limit. Put section numbers in your own working filenames. A plain text download contains the chosen words and punctuation, so two files with nearly identical first lines can be difficult to distinguish later.\n\nIf the editor returns a clean result for a phrase that still sounds odd, keep the question in your notes. The AI proofreading rules do not compare an argument with its evidence. A second reader can often tell you where the reasoning becomes difficult to follow.",
       "items": [
         {
-          "title": "A specialist word is flagged",
-          "body": "Check whether the word is spelled correctly for your field and appears in your source or field terminology. If it is correct, reject the dictionary replacement and keep your wording. Do not substitute a common word merely because it is offered."
+          "title": "Unexpected edit",
+          "body": "Compare the original view, the current decisions and the downloaded file."
         },
         {
-          "title": "A protected item looks wrong",
-          "body": "Protection prevents automatic proofreading edits; it does not certify correctness. Compare a citation with your reference record and a number or equation with the source result. Make any correction in your master document from that authoritative source, then run the relevant check again if needed."
+          "title": "Missing suggestion",
+          "body": "Test a single sentence copied from the same source."
         },
         {
-          "title": "A readability flag conflicts with precision",
-          "body": "Decide whether the reader would understand the sentence better after revision. If a rewrite separates two qualifications that must stay tied together, reject it. If the sentence is genuinely hard to follow without losing content, make a targeted revision yourself and rerun the check."
+          "title": "Long document",
+          "body": "Check one complete section at a time."
         }
       ]
     },
     {
       "id": "try-your-draft",
       "title": "Run the check on your own draft",
-      "body": "The best next step is to apply the same four-step review to a passage you actually intend to submit. Paste it into the [AI proofreader on the home page](/#proofreader), inspect the reasons, keep your own judgement on protected or technical passages, and copy back only the text you have chosen.\n\nIf your main concern is a paper, thesis chapter or response to reviewers, continue with the [academic proofreader](/academic-proofreader/) for that specific angle. To see how suggestions are tested rather than simply asserted, read the site's [proofreading test methodology](/methodology/). Before relying on a worked example like this one, verify the sample in the live tool: paste the exact paragraph into the [ai proof reader](/) and confirm each listed spelling hit, the untouched citation and number, and the readability flag on the long primary-outcome sentence. If the live output differs, follow the live output rather than treating this walkthrough as a substitute for running it."
+      "body": "The best next step is to apply the same four-step review to a passage you actually intend to submit. Paste it into the [AI proofreader on the home page](/#proofreader), inspect the reasons, keep your own judgement on protected or technical passages, and copy back only the text you have chosen.\n\nIf your main concern is a paper, thesis chapter or response to reviewers, continue with the [academic proofreader](/academic-proofreader/) for that specific angle. To see how suggestions are tested rather than simply asserted, read the site's [proofreading test methodology](/methodology/). Before relying on a worked example like this one, verify the sample in the live tool: paste the exact paragraph into the [ai proof reader](/) and compare the suggested spelling with the answer key, the untouched citation and number, and the readability flag on the long primary-outcome sentence. If the live output differs, follow the live output rather than treating this walkthrough as a substitute for running it.\n\nFor a more useful comparison, include one correct sentence beside the one you want to fix. Before you start, decide which details must survive the AI proofreading pass exactly. Those details might be a product name, the number of responses or a participant's own words. Check each of them in the downloaded copy before you return it to your document."
     }
   ]
 }

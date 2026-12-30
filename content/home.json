@@ -2,7 +2,7 @@
   "title": "AI Proofreader for Essays & Academic Papers — Free in Your Browser",
   "description": "Proofread essays and academic papers free in your browser. Fix spelling, punctuation, repeated words and readability while protecting citations and numbers.",
   "h1": "AI Proofreader for Essays & Academic Papers",
-  "heroText": "Proofread an essay or academic paper without sending it anywhere. This free AI proofreader checks spelling, punctuation, repeated words and readability on your own device: no account, no sign-up, and no text leaves your browser. Every suggestion comes with a reason and an accept or reject choice, so your paper stays yours. Citations, numbers, equations and technical terms are protected and left untouched. Paste your text below, or try a sample first to see how the check reads a paragraph.",
+  "heroText": "Paste a passage into the AI proofreader to check common spelling, repetition, punctuation and spacing errors in English. The rules run in this browser. Review each suggestion, keep the intended wording and download the changes you accept as a plain text file.",
   "ctas": [
     {
       "label": "Proofread my paper",
@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "body": "This AI proofreader reads what you paste, marks what looks wrong, and explains itself before anything changes.\n\nIt is built as a paper proofreader for academic English: spelling, punctuation, repeated words, spacing and sentence readability, checked against rules and a local spelling dictionary that run inside your browser.\n\nDocuments up to 8,000 words are covered, thirty of them each month, and no account is needed.\n\nWhat you get back is a review, not a rewrite: every suggestion shows your original wording, the proposed fix and the reason the rule fired, and nothing reaches the paper until you accept it. The result is a second pair of eyes on your draft — it marks and explains; every sentence still ends up in your voice, because nothing is written for you.\n\nBecause the AI proofreader runs on rules that ship with the page, a second pass over the same draft returns the same suggestions: the check is repeatable, not a roll of the dice.",
+      "body": "When the difference between two drafts is a single word, it helps to see the change before you commit to it. This AI proofreader gives you a list of possible edits. Each card pairs the text it found with a proposed correction and a reason. You can accept a spelling fix, reject a change to a quotation and compare the result with the passage you pasted.\n\nUse this pass after you have settled the argument and before you format the final document. The checker recognises a limited set of patterns in English. It can spot a repeated article in a results paragraph. It cannot tell whether the sample you described is the one reported in your table.\n\nFor a quick trial, start with two sentences from the middle of the draft. Save the original elsewhere, run the check and decide whether the explanation on the first card gives you enough information to make the edit. You can do that without setting up an account.",
       "id": "ai-proofreader",
       "items": [
         {
@@ -33,7 +33,7 @@
           "title": "What you decide"
         }
       ],
-      "title": "AI proofreader: the direct answer"
+      "title": "What the AI proofreader changes in your paper"
     },
     {
       "body": "The editor below is the whole tool, and it works the moment the page loads: no setup, no account, no upload. Paste your paragraph or your whole draft, run the check, and review each suggested change side by side before you take it. The sections that follow explain what the check reads, what it protects and where it honestly stops. The editor itself stays right here at the top of the page.",
@@ -42,37 +42,47 @@
     },
     {
       "id": "essay-paragraph-test",
-      "title": "Essay proofreading in practice: what the check marked",
-      "body": "This is a real paragraph run through the AI proofreader above, with every finding listed below the tool exactly as the check returns it. Nothing here is rewritten: the original wording stays until you accept a change.\n\nPaste it yourself and the same rules fire on the same words, because the essay proofreading runs on rules that ship with the page rather than a model that guesses.",
+      "title": "Try four decisions on two sentences",
+      "body": "Here is a small check you can repeat in the AI proofreader. The names and numbers in this exercise are invented. Paste the passage as written, including the space before the last period. Read the full second sentence before you decide whether both repeated words need fixing.",
       "items": [
         {
-          "title": "The paragraph",
-          "body": "\"Participants completeted the survay on time. The the group that recieved the intervention improved, and the improvment was stastistically significent. As Silva et al. (2019) note, p < 0.05 was taken as the threshold.\""
+          "title": "Text to paste",
+          "body": "We recieved the the forms from 42 applicants (Dara, 2024). I had had enough time to read them ."
         },
         {
-          "title": "What the check marked",
-          "body": "Six spelling fixes: completeted → completed, survay → survey, recieved → received, improvment → improvement, stastistically → statistically, significent → significant. One repeated word: \"The the\" → \"The\"."
+          "title": "Four findings",
+          "body": "The AI proofreader suggests changing “recieved” to “received”, removing one “the”, removing one “had” and closing the space before the period. Two of these suggestions come from the same rule. They deserve different decisions."
         },
         {
-          "title": "What it left alone",
-          "body": "The citation \"Silva et al. (2019)\" and \"p < 0.05\" are protected and come back unchanged. No sentence is reworded; nothing is applied until you choose it."
+          "title": "Result after three accepted changes",
+          "body": "We received the forms from 42 applicants (Dara, 2024). I had had enough time to read them."
         }
       ]
     },
     {
       "id": "suggestion-to-reject",
-      "title": "One suggestion worth rejecting, and why",
-      "body": "Not every flag deserves a fix. This one is a readability suggestion from the same run, and the right decision is to reject it.",
+      "title": "Why keep the second “had”?",
+      "body": "In the first sentence, removing the extra article leaves a complete noun phrase, “the forms”. In the second sentence, the first “had” places an event earlier than another moment in the past. The second means the person had enough time. Both words do a job. An AI proofreader looking for identical neighbours cannot settle that question from the spelling alone.",
       "items": [
         {
-          "title": "The suggestion",
-          "body": "The check flags the sentence \"The primary outcome was defined as the change in score from baseline to week twelve, which is the measure the trial was powered on.\" as long, and suggests splitting it after \"baseline\"."
+          "title": "Check the timeline",
+          "body": "Imagine that the hearing took place on Friday. By Thursday evening the reader had had enough time to finish. If you need that sequence to be explicit, keep the two words together."
         },
         {
-          "title": "Why reject it",
-          "body": "The sentence states one definition: the measure and the reason the trial was powered on belong together, and a split would separate them. Rejecting keeps your original wording everywhere, on screen and in the text you copy — which is exactly what an AI essay proofreader at submission time should let you do."
+          "title": "Try the alternative",
+          "body": "Read the shorter version aloud. “I had enough time to read them” also makes sense, but it places less emphasis on the order of events. Choose the sentence that fits the surrounding paragraph."
         }
       ]
+    },
+    {
+      "id": "read-the-review",
+      "title": "Review a longer passage without losing your place",
+      "body": "Start at the first finding and identify the part of the sentence it belongs to. In a sentence with a quoted interview, for instance, you might correct a misspelling in your own introduction while leaving a speaker's original choice of words intact. Check your source before touching a direct quotation. A small mark that looks like an error on its own may be exactly what you need to reproduce.\n\nWhen there are several similar findings, open More options. The AI proofreader groups the suggestions so you can work through one kind of change at a time. A spelling pass goes quickly when the words are familiar. Leave proper nouns and abbreviations for a second pass with your source document open beside the editor.\n\nPay particular attention when a word appears several times. A spelling that is wrong in a sentence can be correct in the name of a study or a product. If you put it in the browser dictionary straight away, you might miss the next error. First decide whether the exception belongs to the entire project or just the sentence in front of you."
+    },
+    {
+      "id": "compare-the-files",
+      "title": "Check what will be in the download",
+      "body": "The AI proofreader keeps a copy of the text you entered while you review the suggestions. Open More options and switch between the original text and the version with accepted edits. In the example above, the first view still shows the misspelling. In the edited view, look for “received”, one “the” and both occurrences of “had”. Read the last word too. There should be no gap before the period.\n\nIf you use Accept all after making individual decisions, check the result again. In this example the command also accepts the change to “had had”. Go back to that suggestion and reject it if the original tense matters. That one check can prevent a common surprise when an otherwise clean passage reads differently after export.\n\nDownload the text and open it in a plain text editor. The file from this AI proofreader contains the accepted wording. It does not carry the list of reasons, your original formatting or a Word revision history. For a paper with footnotes, replace only the corrected sentences in a copy of the original document. Compare the first and last line of each replacement. This helps you catch a lost sentence at the boundary between two selections."
     },
     {
       "id": "try-your-essay",
@@ -80,7 +90,7 @@
       "body": "Take the paragraph above, or your own draft, and paste it into the editor at the top of this page. The check marks what looks wrong, explains each reason, and leaves every accept or reject choice with you."
     },
     {
-      "body": "A paper proofreader can only be trusted if you can see what it looks for. These are the kinds of changes the local check marks in a typical academic manuscript paragraph. Each one is shown to you with its reason before anything is applied. To score any proofreader yourself, follow the [proofreading test methodology](/methodology) with seeded errors and answer keys.",
+      "body": "A paper proofreader can only be trusted if you can see what it looks for. These are the kinds of changes the local check marks in a typical academic manuscript paragraph. Each one is shown to you with its reason before anything is applied. To score any proofreader yourself, follow the [proofreading test methodology](/methodology/) with seeded errors and answer keys.",
       "id": "examples",
       "items": [
         {
@@ -88,11 +98,11 @@
           "title": "Repeated words"
         },
         {
-          "body": "A method name or an author surname that is not in any dictionary gets flagged once. Add it to your local spelling dictionary and it stays accepted on every later run.",
+          "body": "The AI proofreader checks a limited list of common spellings. Add a term to your local dictionary if it is flagged and you have verified the spelling.",
           "title": "Words your field uses"
         },
         {
-          "body": "Missing commas around an inserting clause, a double space, or a full stop outside a quotation are marked with the corrected form.",
+          "body": "The AI proofreader marks extra spaces between words or a space just before a period. Read for missing punctuation separately.",
           "title": "Punctuation slips"
         },
         {
@@ -108,15 +118,15 @@
       "items": [
         {
           "title": "Before",
-          "body": "“The data was was processed, and I definately need to recieve the final figures. As Silva et al. (2019) explain, a p < 0.05 result and the number 3.14 must remain unchanged.”"
+          "body": "“The data was was processed, and I definately need to check the seperate batches. The sample included 42 people (Dara, 2024).”"
         },
         {
           "title": "After these three edits",
-          "body": "“The data was processed, and I definitely need to receive the final figures.”"
+          "body": "“The data was processed, and I definitely need to check the separate batches. The sample included 42 people (Dara, 2024).”"
         },
         {
           "title": "What to check",
-          "body": "Remove the extra “was”, change “definately” to “definitely” and “recieve” to “receive”. The comma was already correct. Keep the citation, p < 0.05 and 3.14 exactly as written."
+          "body": "The AI proofreader removes the duplicate only if you accept that change. The two spelling fixes are separate decisions. Compare the sample size and reference with your own source before submitting."
         }
       ],
       "title": "Academic proofreading example: three fixes, no rewrite"
@@ -138,7 +148,7 @@
           "title": "Leave it pending"
         },
         {
-          "body": "A surname or a method name flagged once can be added to your local dictionary, and no later run flags it again.",
+          "body": "In this browser you can save a specific spelling so it no longer triggers the same finding. Review the term first, especially on a shared device.",
           "title": "Add to dictionary"
         }
       ],
@@ -150,9 +160,9 @@
       "title": "Local processing and manuscript privacy"
     },
     {
-      "body": "Citation strings, statistics, units and equations are protected ranges: the check reads around them and never edits inside them, so \"(Silva et al., 2019)\", \"p < 0.05\" and \"n = 42\" come back exactly as written. Field vocabulary and proper names belong in your spelling dictionary, which lives on your device. Citation style itself remains your job: the check cannot verify a reference against your bibliography, so keep your style guide at hand—[Purdue OWL's free citation guides](https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_style_introduction.html) are a solid reference.",
+      "body": "The AI proofreader recognises patterns such as a year in parentheses, a bracketed reference number and an expression like “n = 42”. It can leave those characters untouched while checking words nearby. Protection depends on the form of the text. It cannot confirm your bibliography, your arithmetic or every piece of specialist notation. Read names, symbols and units against your original. You can add an unfamiliar spelling to the local dictionary if you have checked it first.",
       "id": "protected-elements",
-      "title": "How citations, numbers and terms are protected",
+      "title": "Which details need a second look?",
       "image": {
         "src": "/images/protected-proof-brackets.png",
         "alt": "A sentence from an academic paragraph with the citation (Silva et al., 2019) and the statistics p < 0.05 and n = 42 bracketed as protected ranges, beside one spelling suggestion awaiting acceptance.",
@@ -257,6 +267,21 @@
         }
       ],
       "title": "Steps to proofread a paper for free"
+    },
+    {
+      "id": "author-review",
+      "title": "What to check after the last suggestion",
+      "body": "A quiet results panel means the local rules have no more matches to show for this passage. Try reading the nouns and numbers in isolation. In a report on two cohorts, “42 students responded” and “24 students responded” are both well formed. Only the attendance sheet or response file can tell you which one belongs in the paragraph.\n\nNext, look at the first sentence after every chart. Does it refer to the chart that is actually there? Rearranging figures can leave a perfectly spelled sentence pointing to the wrong table. The AI proofreader cannot see the layout of your manuscript, so this is easier to check after you have put the corrected text back into the document.\n\nFinish by reading each heading followed by the first sentence below it. If the heading promises a comparison and the sentence describes only one group, return to your notes before changing anything else. This is a useful place to end the automated pass and concentrate on what the reader still needs to know."
+    },
+    {
+      "id": "prepare-a-file",
+      "title": "How to check a thesis one section at a time",
+      "body": "A single run of the AI proofreader accepts up to 8,000 words. For a longer chapter, divide the text at a subheading and keep a small list of which parts you have checked. A chapter of 9,300 words could be split into a 5,100-word introduction and methods section and a 4,200-word results section. You can make smaller selections whenever an extract has many tables or quotations.\n\nCopy a complete paragraph on each side of the boundary into your reading notes. When you reassemble the chapter, read those two paragraphs together. A repeated definition or an unexplained acronym can slip past a check of either half on its own.\n\nYou can paste directly into the editor or open a plain text file. If you are working from a PDF, inspect the pasted words first. A line-ending hyphen or a running header in the middle of a sentence can change what the AI proofreader sees. Remove the layout artifacts and run the check on the passage you intend to submit."
+    },
+    {
+      "id": "repeat-the-test",
+      "title": "Compare two checking methods on a fair sample",
+      "body": "Pick a paragraph you can verify by hand. Mark two known mistakes and a phrase that must stay as written. Use the same text for each check and record which changes you would actually keep. A system that offers many edits can still miss the one error that matters to your argument.\n\nFor a second round, use a paragraph without deliberate errors. Count the time you spend dismissing unnecessary findings. This gives you a way to judge whether the AI proofreader saves time on your particular material. A lab report with repeated abbreviations can behave quite differently from a reflective essay.\n\nYou can repeat the exercise with the [proofreading test methodology](/methodology/). The passages there include an answer key, so you can compare your own decisions with a fixed set of expected changes before you use the checker on a longer piece."
     },
     {
       "body": "Scroll back to the editor at the top, paste your paragraph or your whole draft, and take or leave each change as you read it. For the scholarly half of the read, the [academic proofreader](/academic-proofreader/) page lists what a language pass covers and what stays with you.",
