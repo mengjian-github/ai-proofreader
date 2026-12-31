@@ -1054,3 +1054,46 @@ td, th { border-bottom: 1px solid #dde2ec; padding: 10px 12px; text-align: left;
     background: #fff; color: var(--bp-blue); border: 1px solid #8e9ab0; font-weight: 600;
   }
 }
+
+/* --- Layout pass: one content edge for header, hero, sections and footer; reading blocks aligned; 320px header fit. --- */
+.ap-hero.ss-lines .ap-hero-inner,
+.ap-hero-head,
+.ap-hero-stage { width: var(--ap-width); max-width: 100%; margin-inline: auto; }
+.ap-home-sections { width: var(--ap-width); max-width: 100%; margin-inline: auto; }
+.ap-home-sections .ss-section { width: 100%; max-width: 100%; margin-inline: 0; padding-inline: 0; }
+.ap-home-sections .ss-section:nth-child(even),
+main.ap-page > .ap-content-sections .ss-section:nth-child(even),
+main.ap-page > .ap-methodology-sections .ss-section:nth-child(even) { background: transparent; }
+main.ap-page:has(> .ap-content-sections),
+main.ap-page:has(> .ap-methodology-sections) { --ap-reading: var(--ap-width); }
+main.ap-page > .ap-methodology-sections .ss-section,
+main.ap-page > .ap-methodology-sections > .ss-container,
+main.ap-page > .ap-methodology-sections > p.ss-container { inline-size: var(--ap-width); max-inline-size: 100%; width: var(--ap-width); max-width: 100%; margin-inline: auto; padding-inline: 0; }
+main.ap-page > .ap-content-sections .ss-section > .ss-container { inline-size: 100%; }
+.ap-home-sections :is(.ap-reading,.ap-faq-list),
+main.ap-page :is(.ap-reading,.ap-faq-list),
+.ap-page .ap-reading,
+.ap-section-intro { max-width: min(100%, 80ch); }
+
+@media (max-width: 460px) {
+  .ap-header .ap-header-row { width: calc(100% - 24px); max-width: calc(100vw - 24px); margin-inline: auto; }
+  .ap-header .ap-header-row .ap-brand { flex: 1 1 auto; min-width: 0; }
+  .ap-header .ap-header-row .ap-brand span { min-width: 0; overflow-wrap: anywhere; }
+  .ap-header .ap-header-row > .ap-menu,
+  .ap-header .ap-header-row > .ss-secondary { flex: none; }
+}
+
+/* 320–460px header: brand + menu + full sign-in button fit one row with nothing overflowing. */
+@media (max-width: 460px) {
+  .ap-header .ap-header-row { flex-wrap: nowrap; gap: 6px; width: calc(100% - 24px); max-width: calc(100vw - 24px); }
+  .ap-header .ap-header-row > * { min-width: 0; }
+  .ap-header .ap-header-row .ap-brand { flex: 1 1 0%; gap: 6px; }
+  .ap-header .ap-header-row .ap-brand span { font-size: 15px; line-height: 1.1; white-space: normal; overflow-wrap: anywhere; }
+  .ap-header .ap-header-row > .ap-menu { flex: none; }
+  .ap-header .ap-header-row > .ap-menu summary { min-width: 44px; padding: 8px; }
+  .ap-header .ap-header-row > .ss-secondary {
+    flex: 0 0 auto; width: auto; max-width: 54%; min-width: 0;
+    padding: 6px 8px; font-size: 13px; line-height: 1.2; text-align: center;
+    white-space: normal; text-wrap: balance;
+  }
+}
