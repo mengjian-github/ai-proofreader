@@ -2081,6 +2081,15 @@
   ],
   "footerNote": "AI Proofreader is an independent site run by its owner and is not affiliated with Word, Google Docs, Grammarly or any other brand named here. Free checks run in your browser; only a paid cloud pass sends the text you choose to the site's server.",
   "attribution": false,
+  "qualityData": {
+    "cloudUploads": true,
+    "retentionDays": 0,
+    "donation": false,
+    "uploadNotice": {
+      "notice": "Uploaded files are used for this job only and deleted when it finishes.",
+      "optOut": ""
+    }
+  },
   "analyticsTags": {
     "ga4": "G-QRCZ8ZLPTS",
     "clarity": "zt7b0mdwzg",
@@ -2089,15 +2098,6 @@
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiproofreader.org"
-    }
-  },
-  "qualityData": {
-    "cloudUploads": true,
-    "retentionDays": 0,
-    "donation": false,
-    "uploadNotice": {
-      "notice": "Uploaded files are used for this job only and deleted when it finishes.",
-      "optOut": ""
     }
   }
 }

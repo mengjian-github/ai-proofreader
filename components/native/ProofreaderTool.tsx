@@ -57,6 +57,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   const [status, setStatus] = useState("");
   const [copied, setCopied] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [example, setExample] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const runRef = useRef(0);
@@ -88,6 +89,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     setText(value);
     setReport(null);
     setShortText(false);
+    setExample(false);
     setDecisions({});
     setPhase(count > maxWords ? "error" : count ? "ready" : "idle");
     setStatus(count > maxWords ? ui.textTooLong : "");
@@ -95,8 +97,20 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   }
 
   function chooseSample() {
-    editText(SAMPLE_TEXT);
+    runRef.current += 1;
+    setText(SAMPLE_TEXT);
+    setShortText(false);
+    setFilter("all");
+    setView("clean");
+    setCopied(false);
+    setExample(true);
+    const next = proofread(SAMPLE_TEXT, ALL_RULES, localDictionary());
+    setReport(next);
+    setDecisions(Object.fromEntries(next.suggestions.map(item => [item.id, "pending"])));
+    setPhase("result");
+    setStatus(next.suggestions.length ? ui.reviewResult : ui.noIssues);
     inputRef.current?.focus();
+    window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
   }
 
   async function readFile(file?: File) {
@@ -297,11 +311,12 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           <p className="proof-status" role="status">{ui.textTooShort}</p>
         </div>
       ) : report ? (
-        <div className="proof-result" data-tool-output data-state="result" ref={resultRef}>
+        <div className="proof-result" data-tool-output data-state="result" data-example={example ? "sample" : undefined} ref={resultRef}>
           <div className="proof-result-head">
             <div className="proof-result-title-row">
               <h3>{ui.resultTitle}</h3>
             </div>
+            {example ? <p className="proof-example-note">{ui.sampleResultNote}</p> : null}
             <div role="group" className="proof-summary" aria-label={ui.decisionLabel}>
               <span>{accepted} {ui.statusAccepted}</span>
               <span>{rejected} {ui.statusRejected}</span>

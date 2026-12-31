@@ -20,6 +20,7 @@ export type UiStrings = {
   checking: string;
   sample: string;
   sampleCredit: string;
+  sampleResultNote: string;
   pasteLabel: string;
   pasteHint: string;
   pastePlaceholder: string;
@@ -195,6 +196,7 @@ export function uiStringsFor(_language: string): UiStrings {
     checking: "Checking your text…",
     sample: "Try a sample",
     sampleCredit: "Sample paragraph written for this demo — clear it and paste your own text.",
+    sampleResultNote: "Example result for the sample paragraph — paste your own text to check your own writing.",
     pasteLabel: "Paste your academic text",
     pasteHint: "Up to 8,000 words per check · .txt files supported",
     pastePlaceholder: "Paste a paragraph, essay or thesis section here…",
