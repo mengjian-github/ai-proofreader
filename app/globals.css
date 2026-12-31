@@ -767,12 +767,23 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 /* Keep the heading, revision date and opening paragraph on the same measure. */
 main.ap-page:has(> .ap-content-sections) { --ap-reading:min(var(--ap-width),812px); }
 main.ap-page:has(> .ap-methodology-sections) { --ap-reading:min(var(--ap-width),66ch); }
-main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > :is(.ss-container.ap-page-head,p.ss-container:has(> time),.ap-simple-closing),
+main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > :is(.ss-container.ap-page-head,p.ss-container:has(> time)),
 main.ap-page:not(.ap-pricing-page) > .ap-content-sections .ss-section {
   inline-size:var(--ap-reading);
   max-inline-size:100%;
   margin-inline:auto;
   padding-inline:0;
+}
+main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > .ap-simple-closing {
+  inline-size:var(--ap-reading);
+  max-inline-size:100%;
+  margin-inline:auto;
+  padding-inline:clamp(24px,3vw,36px);
+  border-radius:14px;
+}
+main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > .ap-simple-closing .ss-container {
+  inline-size:100%;
+  margin-inline:0;
 }
 main.ap-page:not(.ap-pricing-page) > .ap-content-sections .ss-section > .ss-container { inline-size:100%; margin-inline:0; }
 main.ap-page > p.ss-container:has(> time) {
@@ -959,10 +970,12 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
 .proof-error { background: var(--danger-soft); color: #821b2a; }
 
 /* Sections below the tool: one tone-step rhythm, no divider rules. */
-.ap-home-sections, .ap-content-sections { background: var(--bp-ground); }
+.ap-home-sections, .ap-content-sections { background: transparent; }
 .ap-home-sections .ss-section, .ap-content-sections .ss-section { padding-block: clamp(36px, 4vw, 64px); }
 .ap-home-sections .ss-section + .ss-section, .ap-content-sections .ss-section + .ss-section { border-top: 0; }
 .ap-home-sections .ss-section:nth-child(even), .ap-content-sections .ss-section:nth-child(even) { background: #eceff6; }
+.ap-footer-brand p, .ap-footer-brand li, .ap-footer-brand a:not(.ap-brand) { letter-spacing: normal; }
+main.ap-page > .ap-simple-closing { padding: clamp(24px, 3vw, 36px); border-radius: 14px; }
 .ap-home-sections .ss-section h2, .ap-page .ss-section h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.18; letter-spacing: -.015em; color: var(--bp-ink); }
 .ap-reading-list li { border-top: 0; border-radius: 8px; background: #fff; padding: 16px 18px; }
 .ap-reading-list strong, .ap-copy-block strong { color: var(--bp-blue); }
@@ -1096,4 +1109,10 @@ main.ap-page :is(.ap-reading,.ap-faq-list),
     padding: 6px 8px; font-size: 13px; line-height: 1.2; text-align: center;
     white-space: normal; text-wrap: balance;
   }
+}
+
+/* Painted closing band: keep inner padding so its text never sits on the box edge. */
+main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > .ss-section.ap-simple-closing {
+  padding-inline: clamp(24px, 3vw, 36px);
+  border-radius: 14px;
 }
