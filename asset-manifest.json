@@ -1,9 +1,19 @@
 {
   "available": [
-    "/images/entities/words-per-document.svg",
-    "/images/entities/cloud-editing-chunks.svg",
-    "/images/entities/word-tracked-changes-export.svg",
-    "/images/entities/billing.svg"
+    "/images/manuscript-marked-up.png",
+    "/images/vision-manifest.json",
+    "/images/entities/worked-example-accepted.svg",
+    "/images/entities/worked-example-rejected.svg",
+    "/images/entities/worked-example-citation.svg",
+    "/images/entities/where-checks-run.svg",
+    "/images/entities/lane-privacy.svg",
+    "/images/entities/academic-zone-citation.svg",
+    "/images/entities/academic-zone-numbers.svg",
+    "/images/entities/academic-zone-equations.svg",
+    "/images/entities/academic-zone-terms.svg",
+    "/images/entities/free.svg",
+    "/images/entities/pro.svg",
+    "/images/entities/studio.svg"
   ],
   "missing": []
 }

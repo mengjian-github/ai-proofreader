@@ -1,8 +1,8 @@
 {
-  "title": "AI Proofreader for Academic Writing",
-  "description": "Proofread English academic text in your browser. Review spelling, punctuation, repetition and readability suggestions, then copy or export only the changes you accept.",
+  "title": "AI Proofreader — Free In-Browser Proofreading, No Upload",
+  "description": "Proofread academic English in your browser: spelling, punctuation, repeats and readability, with citations, numbers and equations protected. Nothing is uploaded.",
   "brandName": "AI Proofreader",
-  "domain": "ai-proofreader.shipsite-preview.dev",
+  "domain": "aiproofreader.org",
   "contactEmail": "hello@aiproofreader.org",
   "language": "en",
   "locales": [],
@@ -43,7 +43,7 @@
       "copyContractRef": "copy:37140f791c347d2bcafdc2de6555af6f29d871c427ec70ac2648c5e37cd88e0c",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-18"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/pricing/",
@@ -287,7 +287,7 @@
       "description": "What academic proofreading checks, which checks a browser tool can really run on your paper, and what you still have to check yourself.",
       "index": true,
       "navLabel": "Academic proofreading",
-      "lastModified": "2026-12-29",
+      "lastModified": "2026-12-30",
       "canonical": "/academic-proofreader/"
     },
     {
@@ -324,82 +324,113 @@
       "href": "/ai-proofreading/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
+        },
+        {
+          "label": "AI Proofreading",
+          "href": "/ai-proofreading/"
+        },
+        {
+          "label": "Academic Proofreader",
+          "href": "/academic-proofreader/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-    "background": "#f4f6f8",
+    "background": "#f4f6fa",
     "surface": "#ffffff",
-    "text": "#17212b",
-    "accent": "#b4233b",
+    "text": "#12182a",
+    "accent": "#1b4b8f",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
-    "sectionSequence": [],
+    "layoutArchetype": "Every page: a conventional single-row header, an opening ban",
+    "navigationModel": "One conventional header row: the 32px A-caret mark and wordm",
+    "heroComposition": "The home and page heads sit on one unbroken field of accent",
+    "radiusFamily": "Proof sheet and closing band 14px; tone-step bands, figures",
+    "buttonGeometry": "One filled primary everywhere: 52px minimum height, #1B4B8F",
+    "surfaceTreatment": "Flat tone steps only: the #1B4B8F field, the white proof she",
+    "backgroundTexture": "None — no paper grain, no noise, no grid, no gradient. The o",
+    "dataDisplay": "Edit rows are set as proof marks and compare in tabular nume",
+    "iconLanguage": "20px grid, 2px rounded-stroke single-colour ink icons only f",
+    "sectionSequence": [
+      "blue-pencil-field-h1-proof-sheet-live-status-short-answer",
+      "how-the-checks-work-steps-in-the-margin-rail-beside-the-check-list",
+      "protected-zones-on-one-pale-tone-step",
+      "worked-example-steps-beside-the-result-table",
+      "limits-on-one-tone-step-band",
+      "questions",
+      "closing-band-back-to-the-tool",
+      "footer"
+    ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "",
-      "",
-      ""
+      "Sheet split: on a result the edit rows rise 8px and fade in",
+      "Strike and lift: accepting a line draws its 2px strike acros",
+      "Caret settle: the light-blue caret in each section rail rota"
     ],
-    "typeScale": 1.35,
+    "typeScale": 1.45,
     "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
+    "contentMeasure": 70,
+    "maxWidth": 1180,
     "colors": {
-      "background": "#f4f6f8",
+      "background": "#f4f6fa",
       "surface": "#ffffff",
-      "text": "#17212b",
-      "accent": "#b4233b",
-      "secondary": "#275b51",
+      "text": "#12182a",
+      "accent": "#1b4b8f",
+      "secondary": "#3d6bb0",
       "gradient": {
         "angle": 165,
-        "from": "#ecdde1",
-        "to": "#e1b7bf"
+        "from": "#dae1ed",
+        "to": "#b3c3da"
       },
-      "font": "\"Atkinson Hyperlegible\", Arial, sans-serif",
-      "headingFont": "\"Source Serif 4\", Georgia, serif"
+      "font": "\"Commissioner\", \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Newsreader\", Georgia, \"Times New Roman\", serif"
     },
     "variantDefaults": {
-      "hero": "",
-      "tool": "",
-      "cards": "",
-      "faq": "",
-      "table": "",
-      "media": "",
-      "actions": "",
-      "form": "",
-      "toast": ""
+      "hero": "One compact white Newsreader 600 line at the content's left",
+      "tool": "One wide white proof sheet (2px #1B4B8F edge, 14px radius, 2",
+      "statusStrip": "One live sentence flush with the sheet's bottom edge ([data-",
+      "primary": "Primary button: 52px min height, flat #1B4B8F fill, white 70",
+      "notReady": "Not-ready button: same shape and hue at #56719F with a white",
+      "secondary": "Secondary button: 46px white fill, 2px #12182A edge, ink 600",
+      "input": "Text, email and textarea: white fill, 2px #5E6E94 edge (4.6:",
+      "select": "Select: same family and height as the input, appearance:none",
+      "cards": "Unframed heading-above-sentence rows: Newsreader 600 20px he",
+      "steps": "Plain blue-pencil body-size numerals (never zero-padded, no",
+      "table": "2px accent rule under the header, even rows on #E7EDF8, tabu",
+      "faq": "Single-column native details/summary: question above answer,"
     },
-    "aestheticDirection": "crimson protected proof",
+    "aestheticDirection": "blue-pencil field and proof marks: an unbroken field of blue",
     "customDialect": {
       "space": {
         "related": 0.9,
-        "group": 1,
-        "section": 1.12
+        "group": 1.1,
+        "section": 1.3
       },
-      "displayFloorBoost": 1,
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
       "textureOpacity": 0,
       "motion": {
-        "duration": 0.8,
-        "distance": 0.6,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0.65,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Every change still needs your yes.",
-      "lede": "Proofread academic English locally, review every suggestion, and keep citations, numbers and technical terms untouched."
+      "headline": "The proofreader that leaves your citations alone.",
+      "lede": "Paste a passage, decide on every line, and copy a corrected draft your citations survived."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -410,130 +441,148 @@
       "children": [
         {
           "type": "nav",
-          "variant": "左侧标记与站名、紧凑链接组、右端账号与描边计划动作"
+          "label": "Header: A-caret mark and wordmark left, five links grouped at 28px (AI Proofread"
         },
         {
-          "type": "stack",
-          "variant": "crimson-proof-stage",
+          "type": "group",
+          "variant": "blue-pencil field: one unbroken field of accent #1B4B8F from",
           "children": [
             {
               "type": "hero",
-              "variant": "仅一行工具题名，无导语或图片"
+              "label": "H1 'AI Proofreader for Academic English' — one compact white Newsreader line at",
+              "emphasis": "lead"
             },
             {
               "type": "tool",
-              "variant": "single-manuscript-workspace",
+              "variant": "one wide paper-white proof sheet (2px accent edge, 14px radi",
               "source": "tool",
-              "emphasis": "lead",
-              "capability": "local-academic-proofreader"
+              "capability": "proofread-academic-text"
             },
             {
-              "type": "toast",
-              "variant": "工作区底部一行持续更新的本地阶段、决定和错误文本"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "variant": "author-control-spread",
-          "children": [
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "answer",
-                  "emphasis": "lead"
-                }
-              ]
+              "type": "statusStrip",
+              "variant": "plain ink text, turns accent and bold on success, ink bold o",
+              "source": "tool",
+              "label": "one live sentence flush with the sheet's bottom edge: what is needed, what ran,"
             },
             {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "三条无框定义行，以红色括弧起笔",
-                  "source": "answer"
-                }
-              ]
+              "type": "prose",
+              "label": "the opening short answer and its two links, white on the field under the sheet,",
+              "emphasis": "quiet"
             }
           ]
         },
         {
           "type": "row",
-          "variant": "check-register",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "五项检查登记行，不使用图标砖或零填充编号",
-                  "source": "examples"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "variant": "protected-range-spread",
+          "variant": "proof-sheet margin: 3-column rail carries the ordered use st",
           "children": [
             {
               "type": "aside",
-              "span": 4,
+              "span": 3,
+              "sticky": true,
               "children": [
                 {
-                  "type": "media",
-                  "variant": "原创抽象括弧板，图不占首屏"
+                  "type": "steps",
+                  "variant": "plain blue-pencil body-size numerals, heading above one sent",
+                  "source": "how-checks-work"
                 }
               ]
             },
             {
               "type": "group",
+              "span": 9,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unframed heading-above-sentence rows, two columns on desktop",
+                  "source": "how-checks-work"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "protected zones on one pale-blue tone step (#E7EDF8), protec",
+          "children": [
+            {
+              "type": "group",
               "span": 8,
               "children": [
                 {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "prose",
-                      "source": "protection-and-limits",
-                      "emphasis": "lead"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "保护与限制定义行",
-                      "source": "protection-and-limits"
-                    }
-                  ]
+                  "type": "cards",
+                  "variant": "unframed rows, two columns",
+                  "source": "protected-zones"
                 }
               ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "three numbered steps",
+                  "source": "protected-zones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "worked example: steps beside the result table",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "ten numbered steps, struck-and-lifted example pairs inline i",
+                  "source": "worked-example"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "three-column table, accent header rule, even rows on tone st",
+                  "source": "worked-example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "limits on one tone-step band",
+          "children": [
+            {
+              "type": "table",
+              "variant": "two-column comparison table",
+              "source": "limits"
+            },
+            {
+              "type": "cards",
+              "variant": "unframed rows, two columns",
+              "source": "limits"
             }
           ]
         },
         {
           "type": "faq",
-          "variant": "单列问上答下，无框"
+          "variant": "single-column native details, 48px summaries, no boxes or ru",
+          "label": "the copy's questions block as single-column native details"
         },
         {
-          "type": "group",
-          "variant": "closing-proof",
-          "children": [
-            {
-              "type": "prose",
-              "source": "start"
-            },
-            {
-              "type": "actions",
-              "variant": "唯一下划线工具动词，链接到本页 #tool",
-              "source": "start",
-              "label": "Proofread my paper"
-            }
-          ]
+          "type": "actions",
+          "variant": "the page's one closing band in deep ink blue #12305C (14px r",
+          "label": "closing band: 'The proofreader that leaves your citations alone.' + 'Proofread m"
         },
         {
           "type": "footer"
@@ -542,6 +591,427 @@
     }
   },
   "routeCompositions": {
+    "/ai-proofreading/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "guide head on the blue-pencil field: white Newsreader H1 and",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "label": "opening standfirst + the two links"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "guide body: main column holds the checks, margin rail holds",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-ai-proofreading-checks"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "what-ai-proofreading-checks"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "rules-vs-on-device-ai"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "rules-vs-on-device-ai"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain blue-pencil numerals",
+                    "source": "how-to-verify"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "quiet note on the rail",
+                    "source": "pasting-and-length"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "protected zones on one pale-blue tone step",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "protected-zones"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "protected-zones"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "worked-example"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "struck-and-lifted example pairs",
+                    "source": "worked-example"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "single-column native details",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing band in deep ink blue: one line and one underlined l",
+            "label": "closing link: 'Proofread my text' → /#tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/academic-proofreader/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "guide head on the blue-pencil field",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "label": "opening standfirst + the two links"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "four protected zones: the zone table beside the report-readi",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "citation-and-number-protection"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "three-column zone table, accent header rule, restacks as lab",
+                    "source": "citation-and-number-protection"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "citation-and-number-protection"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "quiet rows on the rail",
+                    "source": "reading-a-report"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "thesis cases beside the one figure",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "thesis-and-manuscript-cases"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "thesis-and-manuscript-cases"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "column-width 4:3 figure /images/manuscript-marked-up.png, 10",
+                    "source": "thesis-and-manuscript-cases",
+                    "label": "figure: /images/manuscript-marked-up.png"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "worked examples beside the link into the tool",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "worked-examples"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "six worked sentences, quoted input, proposed change, verdict",
+                    "source": "worked-examples"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "quiet inline link block, not a filled band: one link into th",
+                    "label": "'Proofread my manuscript' → /#tool"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "limits, long chapters and troubleshooting on one tone-step b",
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits"
+              },
+              {
+                "type": "cards",
+                "variant": "unframed rows, two columns",
+                "source": "limits"
+              },
+              {
+                "type": "prose",
+                "source": "working-with-long-chapters"
+              },
+              {
+                "type": "cards",
+                "variant": "unframed rows, two columns",
+                "source": "working-with-long-chapters"
+              },
+              {
+                "type": "prose",
+                "source": "troubleshooting"
+              },
+              {
+                "type": "cards",
+                "variant": "unframed rows, two columns",
+                "source": "troubleshooting"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "single-column native details",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing band in deep ink blue with one underlined link into"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "guide head on the blue-pencil field",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "label": "opening standfirst + the two links"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "scope beside the exclusion list",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "check-scope"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "check-scope"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-is-not-checked"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "quiet rows on the rail",
+                    "source": "what-is-not-checked"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "protected-zone rules on one tone-step band",
+            "children": [
+              {
+                "type": "prose",
+                "source": "protected-zone-rules"
+              },
+              {
+                "type": "steps",
+                "variant": "three boundary-test steps",
+                "source": "protected-zone-rules"
+              },
+              {
+                "type": "cards",
+                "variant": "unframed rows, two columns",
+                "source": "protected-zone-rules"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "reproduce steps beside the run-a-check link",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-to-reproduce-a-check"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "five numbered steps",
+                    "source": "how-to-reproduce-a-check"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "quiet inline link block: one link into the tool, named by it",
+                    "label": "'Run a check on your own draft' → /#tool"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "single-column native details",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing band in deep ink blue with one underlined link into"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/pricing/": {
       "root": {
         "type": "shell",
@@ -550,30 +1020,56 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "一行 Pricing 与一句冻结导语"
-          },
-          {
-            "type": "stack",
-            "variant": "purchase-decision",
+            "type": "group",
+            "variant": "pricing head on the blue-pencil field: compact H1, one lead",
             "children": [
               {
-                "type": "cards",
-                "variant": "Free、Pro、Thesis Pass 计划卡；月年切换只改变 Pro 视图，推荐档以深绯红顶脊",
-                "source": "plans"
+                "type": "hero",
+                "emphasis": "lead"
               },
               {
-                "type": "table",
-                "variant": "首列能力身份，计划列对齐，Pro 列浅色阶",
-                "source": "comparison",
-                "mobilePresentation": "cards"
-              },
-              {
-                "type": "faq",
-                "variant": "单列折叠问答",
-                "source": "faq"
+                "type": "prose",
+                "label": "opening lead line and its link"
               }
             ]
+          },
+          {
+            "type": "row",
+            "variant": "plans: the kit's Plans with PlanCard, billing toggle opening",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "three plan cards side by side via the kit's Plans/PlanCard:",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "quiet inline trust row under the cards, not a filled band: o",
+            "label": "trust line + 'Manage or cancel my plan' (data-shipsite-billing-portal) + refund"
+          },
+          {
+            "type": "group",
+            "variant": "comparison on one tone-step band",
+            "children": [
+              {
+                "type": "table",
+                "variant": "feature comparison table grouped under small headings, recom",
+                "source": "comparison"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "single-column native details; the billing questions keep the",
+            "source": "faq"
           },
           {
             "type": "footer"
@@ -589,75 +1085,68 @@
             "type": "nav"
           },
           {
-            "type": "hero"
-          },
-          {
-            "type": "row",
-            "variant": "method-spread",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "两个本地处理定义行",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "scope-spread",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "not-do"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "明确边界定义行",
-                    "source": "not-do"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "type": "group",
+            "variant": "page head on the blue-pencil field",
             "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
               {
                 "type": "prose",
-                "source": "who"
-              },
-              {
-                "type": "actions",
-                "variant": "下划线链接到 /#tool",
-                "label": "Check your paper free"
+                "label": "opening"
               }
             ]
+          },
+          {
+            "type": "row",
+            "variant": "method beside who runs it",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-a-result-is-made"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "how-a-result-is-made"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-it-does-not-do"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "what-it-does-not-do"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "who-runs-it"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows; the contact link sits in the sentence that of",
+                    "source": "who-runs-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "closing band in deep ink blue: what the site is for, with on"
           },
           {
             "type": "footer"
@@ -673,28 +1162,49 @@
             "type": "nav"
           },
           {
-            "type": "hero"
-          },
-          {
-            "type": "row",
-            "variant": "message-desk",
+            "type": "group",
+            "variant": "page head on the blue-pencil field",
             "children": [
               {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "来信材料定义行",
-                    "source": "what-to-write-about"
-                  }
-                ]
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "label": "opening"
               }
             ]
           },
           {
-            "type": "prose",
-            "source": "what-we-cannot-help-with"
+            "type": "row",
+            "variant": "message form beside what to write",
+            "children": [
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write-about"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows",
+                    "source": "what-to-write-about"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "unframed rows",
+                    "source": "what-we-cannot-help-with"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"
@@ -710,27 +1220,36 @@
             "type": "nav"
           },
           {
-            "type": "hero"
+            "type": "group",
+            "variant": "document head on the blue-pencil field: compact H1 only",
+            "children": [
+              {
+                "type": "hero"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "local-processing"
-          },
-          {
-            "type": "prose",
-            "source": "cloud-edits"
-          },
-          {
-            "type": "prose",
-            "source": "third-parties"
-          },
-          {
-            "type": "prose",
-            "source": "contact-privacy"
-          },
-          {
-            "type": "faq",
-            "variant": "单列问上答下"
+            "type": "group",
+            "variant": "legal document: one 70ch column on the paper, plain subheadi",
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "free-checks-on-your-device"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cloud-edit-pass"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "your-rights"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"
@@ -746,27 +1265,36 @@
             "type": "nav"
           },
           {
-            "type": "hero"
+            "type": "group",
+            "variant": "document head on the blue-pencil field: compact H1 only",
+            "children": [
+              {
+                "type": "hero"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "no-guarantees"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "billing"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
+            "type": "group",
+            "variant": "legal document: one 70ch column on the paper, plain subheadi",
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-the-service-is"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "paid-plans"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "affiliation-and-changes"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"
@@ -782,23 +1310,36 @@
             "type": "nav"
           },
           {
-            "type": "hero"
+            "type": "group",
+            "variant": "document head on the blue-pencil field: compact H1 only",
+            "children": [
+              {
+                "type": "hero"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "cancelling"
-          },
-          {
-            "type": "prose",
-            "source": "when-refunds-are-given"
-          },
-          {
-            "type": "prose",
-            "source": "no-auto-charges"
-          },
-          {
-            "type": "faq",
-            "variant": "单列问上答下"
+            "type": "group",
+            "variant": "legal document: one 70ch column on the paper, plain subheadi",
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "cancelling"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "asking-for-a-refund"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "after-a-refund"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"
@@ -814,19 +1355,32 @@
             "type": "nav"
           },
           {
-            "type": "hero"
+            "type": "group",
+            "variant": "document head on the blue-pencil field: compact H1 only",
+            "children": [
+              {
+                "type": "hero"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "what-is-stored"
-          },
-          {
-            "type": "prose",
-            "source": "no-tracking"
-          },
-          {
-            "type": "prose",
-            "source": "questions-cookies"
+            "type": "group",
+            "variant": "legal document: one 70ch column on the paper, plain subheadi",
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-is-stored"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-is-not-set"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"
@@ -842,16 +1396,40 @@
             "type": "nav"
           },
           {
-            "type": "hero"
+            "type": "group",
+            "variant": "document head on the blue-pencil field: compact H1 only",
+            "children": [
+              {
+                "type": "hero"
+              }
+            ]
           },
           {
-            "type": "steps",
-            "variant": "真实顺序以正文大小编号，保留完整说明",
-            "source": "how-to-request"
-          },
-          {
-            "type": "prose",
-            "source": "after-you-send"
+            "type": "group",
+            "variant": "legal document: one 70ch column on the paper, plain subheadi",
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "cancellations-and-refunds"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-to-send"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-happens-next"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "afterwards"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"
@@ -865,130 +1443,148 @@
         "children": [
           {
             "type": "nav",
-            "variant": "左侧标记与站名、紧凑链接组、右端账号与描边计划动作"
+            "label": "Header: A-caret mark and wordmark left, five links grouped at 28px (AI Proofread"
           },
           {
-            "type": "stack",
-            "variant": "crimson-proof-stage",
+            "type": "group",
+            "variant": "blue-pencil field: one unbroken field of accent #1B4B8F from",
             "children": [
               {
                 "type": "hero",
-                "variant": "仅一行工具题名，无导语或图片"
+                "label": "H1 'AI Proofreader for Academic English' — one compact white Newsreader line at",
+                "emphasis": "lead"
               },
               {
                 "type": "tool",
-                "variant": "single-manuscript-workspace",
+                "variant": "one wide paper-white proof sheet (2px accent edge, 14px radi",
                 "source": "tool",
-                "emphasis": "lead",
-                "capability": "local-academic-proofreader"
+                "capability": "proofread-academic-text"
               },
               {
-                "type": "toast",
-                "variant": "工作区底部一行持续更新的本地阶段、决定和错误文本"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "author-control-spread",
-            "children": [
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "answer",
-                    "emphasis": "lead"
-                  }
-                ]
+                "type": "statusStrip",
+                "variant": "plain ink text, turns accent and bold on success, ink bold o",
+                "source": "tool",
+                "label": "one live sentence flush with the sheet's bottom edge: what is needed, what ran,"
               },
               {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "三条无框定义行，以红色括弧起笔",
-                    "source": "answer"
-                  }
-                ]
+                "type": "prose",
+                "label": "the opening short answer and its two links, white on the field under the sheet,",
+                "emphasis": "quiet"
               }
             ]
           },
           {
             "type": "row",
-            "variant": "check-register",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "五项检查登记行，不使用图标砖或零填充编号",
-                    "source": "examples"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "protected-range-spread",
+            "variant": "proof-sheet margin: 3-column rail carries the ordered use st",
             "children": [
               {
                 "type": "aside",
-                "span": 4,
+                "span": 3,
+                "sticky": true,
                 "children": [
                   {
-                    "type": "media",
-                    "variant": "原创抽象括弧板，图不占首屏"
+                    "type": "steps",
+                    "variant": "plain blue-pencil body-size numerals, heading above one sent",
+                    "source": "how-checks-work"
                   }
                 ]
               },
               {
                 "type": "group",
+                "span": 9,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "unframed heading-above-sentence rows, two columns on desktop",
+                    "source": "how-checks-work"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "protected zones on one pale-blue tone step (#E7EDF8), protec",
+            "children": [
+              {
+                "type": "group",
                 "span": 8,
                 "children": [
                   {
-                    "type": "stack",
-                    "children": [
-                      {
-                        "type": "prose",
-                        "source": "protection-and-limits",
-                        "emphasis": "lead"
-                      },
-                      {
-                        "type": "cards",
-                        "variant": "保护与限制定义行",
-                        "source": "protection-and-limits"
-                      }
-                    ]
+                    "type": "cards",
+                    "variant": "unframed rows, two columns",
+                    "source": "protected-zones"
                   }
                 ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "three numbered steps",
+                    "source": "protected-zones"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "worked example: steps beside the result table",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "ten numbered steps, struck-and-lifted example pairs inline i",
+                    "source": "worked-example"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "three-column table, accent header rule, even rows on tone st",
+                    "source": "worked-example"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "limits on one tone-step band",
+            "children": [
+              {
+                "type": "table",
+                "variant": "two-column comparison table",
+                "source": "limits"
+              },
+              {
+                "type": "cards",
+                "variant": "unframed rows, two columns",
+                "source": "limits"
               }
             ]
           },
           {
             "type": "faq",
-            "variant": "单列问上答下，无框"
+            "variant": "single-column native details, 48px summaries, no boxes or ru",
+            "label": "the copy's questions block as single-column native details"
           },
           {
-            "type": "group",
-            "variant": "closing-proof",
-            "children": [
-              {
-                "type": "prose",
-                "source": "start"
-              },
-              {
-                "type": "actions",
-                "variant": "唯一下划线工具动词，链接到本页 #tool",
-                "source": "start",
-                "label": "Proofread my paper"
-              }
-            ]
+            "type": "actions",
+            "variant": "the page's one closing band in deep ink blue #12305C (14px r",
+            "label": "closing band: 'The proofreader that leaves your citations alone.' + 'Proofread m"
           },
           {
             "type": "footer"
@@ -1000,32 +1596,91 @@
   "capabilities": [],
   "toolSpecs": [
     {
-      "id": "local-academic-proofreader",
-      "title": "AI Proofreader local academic editor",
-      "jtbd": "在浏览器内先把括号作者—年份引文、数字与统计表达、公式及用户加入本地词典的术语锁定为保护区间，再确定性地标记相邻重复词、连续空格、句读标点前多余空格、可由本地词典给出候选的拼写问题（至少 recieve→receive）以及超过 30 词的长句；每条建议展示原文、候选修改与理由，只有明确 Accept 的修改才进入实时干净文本与差异，未决定或 Reject 的原文保持不变，最后可复制或导出纯文本。",
+      "id": "proofread-academic-text",
+      "title": "In-browser academic proofreader",
+      "jtbd": "Read pasted English academic text in the browser, lock citations, numbers, units, equations and technical terms before any rule runs, then list each proposed word-level edit as 'original → replacement' with its rule label (Spelling, Repeate",
       "inputs": [
         {
           "id": "source",
           "kind": "text",
-          "label": "Your academic text",
-          "placeholder": "Paste your academic English here",
+          "label": "Your draft",
+          "placeholder": "Paste a paragraph or a chapter section…",
           "required": true,
           "multiline": true,
           "typical": {
             "kind": "text",
-            "profile": "A plain-text English academic paragraph or manuscript excerpt of up to 8,000 words, often containing author-date citations, statistical values, equations and technical terms."
+            "profile": "one paragraph up to a thesis section, plain text with citations, figures and units, about 10 to 700 words"
           }
         }
       ],
       "output": {
-        "label": "Reviewable suggestions and clean text",
-        "description": "建议计数是结果主角；列表含类型、原文、候选、理由、Accept 与 Reject。决定区显示接受、拒绝、待审数量；可读性给出真实词数、句数与长句位置。保护区间以可访问文字标明。Copy text 与 Export .txt 仅输出已接受修改后的文本。"
+        "label": "Edit list and readability score",
+        "description": "One row per proposed edit in the form 'original → replacement' with its rule label (Spelling, Repeated word, Punctuation, Grammar pattern, Long sentence) and an Accept and a Reject button; a tally lin"
       },
       "acceptance": [
         {
-          "id": "repeated-word-with-protected-ran",
+          "id": "worked-example",
           "given": {
-            "source": "The the model reports p < 0.05 and n = 42 (Silva et al., 2019)."
+            "source": "This sentnce was wrote quickly, but the result were admissable and was repeated, and was repeated twice (Smith, 2019)."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "sentnce → sentence"
+            },
+            {
+              "kind": "contains",
+              "value": "wrote → written"
+            },
+            {
+              "kind": "contains",
+              "value": "result were → result was"
+            },
+            {
+              "kind": "contains",
+              "value": "admissable → admissible"
+            },
+            {
+              "kind": "contains",
+              "value": "Readability"
+            },
+            {
+              "kind": "not-contains",
+              "value": "(Smith, 2019) →"
+            }
+          ]
+        },
+        {
+          "id": "protected-numbers",
+          "given": {
+            "source": "Only 12 participant s were excluded because their scores fell below 2.5 standard deviations (n = 18)."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "participant s → participants"
+            },
+            {
+              "kind": "contains",
+              "value": "Protected zones"
+            },
+            {
+              "kind": "not-contains",
+              "value": "2.5 →"
+            },
+            {
+              "kind": "not-contains",
+              "value": "(n = 18) →"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "repeat-punctuation-long",
+          "given": {
+            "source": "The the result of the trial suggests that participants who received the treatment showed a consistent improvement across every measured outcome over the full twelve weeks of observation and follow up assessment in this study , which was clear."
           },
           "expect": [
             {
@@ -1034,138 +1689,58 @@
             },
             {
               "kind": "contains",
-              "value": "the the"
+              "value": "Punctuation"
             },
-            {
-              "kind": "contains",
-              "value": "p < 0.05"
-            },
-            {
-              "kind": "contains",
-              "value": "n = 42"
-            },
-            {
-              "kind": "contains",
-              "value": "(Silva et al., 2019)"
-            },
-            {
-              "kind": "contains",
-              "value": "Accept"
-            }
-          ]
-        },
-        {
-          "id": "spelling-accept-updates-clean-te",
-          "given": {
-            "source": "We recieve the samples."
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "click",
-              "target": "[data-action=\"accept\"]",
-              "nth": 0
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "We receive the samples."
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "1 accepted"
-            }
-          ]
-        },
-        {
-          "id": "spacing-and-punctuation-candidat",
-          "given": {
-            "source": "The results  are significant ."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Double space"
-            },
-            {
-              "kind": "contains",
-              "value": "results  are"
-            },
-            {
-              "kind": "contains",
-              "value": "results are"
-            },
-            {
-              "kind": "contains",
-              "value": "Space before punctuation"
-            },
-            {
-              "kind": "contains",
-              "value": "significant ."
-            },
-            {
-              "kind": "contains",
-              "value": "significant."
-            }
-          ]
-        },
-        {
-          "id": "protected-text-negative-case",
-          "given": {
-            "source": "According to (Silva et al., 2019), p < 0.05 with n = 42."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "No surface issues found"
-            },
-            {
-              "kind": "contains",
-              "value": "(Silva et al., 2019)"
-            },
-            {
-              "kind": "contains",
-              "value": "p < 0.05"
-            },
-            {
-              "kind": "contains",
-              "value": "n = 42"
-            },
-            {
-              "kind": "contains",
-              "value": "Copy text"
-            }
-          ]
-        },
-        {
-          "id": "long-sentence-readability",
-          "given": {
-            "source": "This study examines how graduate students revise their academic manuscripts when they receive detailed language feedback from supervisors during repeated drafting cycles over one semester at a large public research university in England."
-          },
-          "expect": [
             {
               "kind": "contains",
               "value": "Long sentence"
             },
             {
               "kind": "contains",
-              "value": "33 words"
+              "value": "Readability"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "too-short",
+          "given": {
+            "source": "Too short."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "shorter than a few words"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Readability"
+            }
+          ]
+        },
+        {
+          "id": "empty-box",
+          "given": {
+            "source": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No lines: paste some text to check."
             },
             {
               "kind": "contains",
-              "value": "Consider splitting"
+              "value": "Paste some text"
             }
-          ]
+          ],
+          "expectedState": "error"
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The free check runs entirely in your browser. Your draft is never uploaded, sent for inference or included in analytics."
+      "privacyNote": "The pasted text is read only in the browser tab; the free check sends no request carrying it. Only a paid cloud pass, started deliberately by the signed-in visitor, sends text to the site's server."
     }
   ],
   "runtimeRequirements": {
@@ -1179,15 +1754,36 @@
   "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
-    "requiresConsent": true
+    "requiresConsent": false
   },
-  "demandSelectionHash": "520c53723d3b883039cb09b3fed5194f02b4f2afa771850cedeed395b1fbcaf5",
+  "demandSelectionHash": "f52b1d2e7b7cc7690424bd7bfcb6e48f814989ba0f6608597ca599daf68e850b",
   "assetPlan": [
     {
-      "path": "/images/entities/words-per-document.svg",
-      "subject": "Words per document",
+      "path": "/images/manuscript-marked-up.png",
+      "subject": "A printed thesis chapter page on a desk with a correction marked by hand in blue pen in the margin",
       "purpose": "",
-      "alt": "Words per document",
+      "alt": "A printed thesis page with a word struck out and its replacement written in blue ink in the margin.",
+      "source": "https://images.pexels.com/photos/7967587/pexels-photo-7967587.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-using-highlighter-while-reading-a-script-7967587/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/academic-proofreader/",
+      "sectionId": "thesis-and-manuscript-cases",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set to the column width beside the thesis cases, 10px radius, no border, no shadow, no text over it; the 14px caption sits under the figure on the column's left",
+      "shape": "4:3 rectangle cut to the column width",
+      "caption": "A struck word and its replacement in the margin: the same two-part mark the edit list sets on screen."
+    },
+    {
+      "path": "/images/entities/worked-example-accepted.svg",
+      "subject": "Accepted the spelling lines",
+      "purpose": "",
+      "alt": "Accepted the spelling lines",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1196,16 +1792,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Words per document",
+      "recordKey": "worked-example-accepted",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cloud-editing-chunks.svg",
-      "subject": "Cloud editing chunks",
+      "path": "/images/entities/worked-example-rejected.svg",
+      "subject": "Rejected the admissable line",
       "purpose": "",
-      "alt": "Cloud editing chunks",
+      "alt": "Rejected the admissable line",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1214,16 +1810,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Cloud editing chunks",
+      "recordKey": "worked-example-rejected",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/word-tracked-changes-export.svg",
-      "subject": "Word tracked-changes export",
+      "path": "/images/entities/worked-example-citation.svg",
+      "subject": "Read the citation zone",
       "purpose": "",
-      "alt": "Word tracked-changes export",
+      "alt": "Read the citation zone",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1232,16 +1828,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Word tracked-changes export",
+      "recordKey": "worked-example-citation",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/billing.svg",
-      "subject": "Billing",
+      "path": "/images/entities/where-checks-run.svg",
+      "subject": "What it does",
       "purpose": "",
-      "alt": "Billing",
+      "alt": "What it does",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1250,7 +1846,151 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Billing",
+      "recordKey": "where-checks-run",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/lane-privacy.svg",
+      "subject": "Where the text goes",
+      "purpose": "",
+      "alt": "Where the text goes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "lane-privacy",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/academic-zone-citation.svg",
+      "subject": "In-text citation",
+      "purpose": "",
+      "alt": "In-text citation",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "academic-zone-citation",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/academic-zone-numbers.svg",
+      "subject": "Numbers and units",
+      "purpose": "",
+      "alt": "Numbers and units",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "academic-zone-numbers",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/academic-zone-equations.svg",
+      "subject": "Equations and formulas",
+      "purpose": "",
+      "alt": "Equations and formulas",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "academic-zone-equations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/academic-zone-terms.svg",
+      "subject": "Technical terms",
+      "purpose": "",
+      "alt": "Technical terms",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "academic-zone-terms",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/studio.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Studio",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
@@ -1260,17 +2000,17 @@
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "local-academic-proofreader"
+      "proofread-academic-text"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
   ],
-  "ogImage": null,
+  "ogImage": "/images/manuscript-marked-up.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -1324,7 +2064,7 @@
       ]
     }
   ],
-  "footerNote": "Independent of Wordvice, Trinka, Paperpal and Writefull. Free checks run on your device; suggestions are candidates, not a guarantee of error-free writing.",
+  "footerNote": "AI Proofreader is an independent site run by its owner and is not affiliated with Word, Google Docs, Grammarly or any other brand named here. Free checks run in your browser; only a paid cloud pass sends the text you choose to the site's server.",
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-QRCZ8ZLPTS",
@@ -1334,6 +2074,15 @@
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiproofreader.org"
+    }
+  },
+  "qualityData": {
+    "cloudUploads": true,
+    "retentionDays": 0,
+    "donation": false,
+    "uploadNotice": {
+      "notice": "Uploaded files are used for this job only and deleted when it finishes.",
+      "optOut": ""
     }
   }
 }

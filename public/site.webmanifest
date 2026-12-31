@@ -1,11 +1,11 @@
 {
   "name": "AI Proofreader",
   "short_name": "AI Proofreader",
-  "description": "Proofread English academic text in your browser. Review spelling, punctuation, repetition and readability suggestions, then copy or export only the changes you accept.",
+  "description": "Proofread academic English in your browser: spelling, punctuation, repeats and readability, with citations, numbers and equations protected. Nothing is uploaded.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f4f6f8",
-  "theme_color": "#f4f6f8",
+  "background_color": "#f4f6fa",
+  "theme_color": "#f4f6fa",
   "icons": [
     {
       "src": "/favicon.svg",

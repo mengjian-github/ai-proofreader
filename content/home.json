@@ -42,20 +42,24 @@
     },
     {
       "id": "essay-paragraph-test",
-      "title": "Try four decisions on two sentences",
-      "body": "Here is a small check you can repeat in the AI proofreader. The names and numbers in this exercise are invented. Paste the passage as written, including the space before the last period. Read the full second sentence before you decide whether both repeated words need fixing.",
+      "title": "Three suggestions for two sentences",
+      "body": "Paste the two sentences below into the AI proofreader. The names and numbers are invented. Look at each pair of repeated words in context before you decide which one to shorten.",
       "items": [
         {
           "title": "Text to paste",
-          "body": "We recieved the the forms from 42 applicants (Dara, 2024). I had had enough time to read them ."
+          "body": "We recieved the the forms from 42 applicants (Dara, 2024). I had had enough time to read them."
         },
         {
-          "title": "Four findings",
-          "body": "The AI proofreader suggests changing “recieved” to “received”, removing one “the”, removing one “had” and closing the space before the period. Two of these suggestions come from the same rule. They deserve different decisions."
+          "title": "Three findings",
+          "body": "Accept the spelling correction from “recieved” to “received” and remove one “the”. Reject the suggestion to remove a “had”. Download the accepted text and compare it with the result below."
         },
         {
-          "title": "Result after three accepted changes",
+          "title": "Result after two accepted changes",
           "body": "We received the forms from 42 applicants (Dara, 2024). I had had enough time to read them."
+        },
+        {
+          "title": "Try a fourth finding",
+          "body": "Return to the original two sentences. In the editor, insert a space between “them” and the final period. Run the check again. You should now see a fourth suggestion to remove that space."
         }
       ]
     },

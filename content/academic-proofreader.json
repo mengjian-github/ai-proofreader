@@ -1,8 +1,8 @@
 {
   "title": "Academic Proofreader: What It Checks",
   "description": "What an academic proofreader checks, real flagged examples with reasons, protected citations and numbers, and the checks you still do yourself before submission.",
-  "h1": "What academic proofreading checks, and what you check yourself",
-  "heroText": "Academic proofreading covers the mechanics of the language in your paper — spelling, punctuation, repeated words and over-long sentences. Argument, citation formatting and journal style stay with the author. So a proofreader takes the mechanical half of a final read, and you keep the academic half. This page shows which checks a browser tool can really run, which it cannot, and how to do your half in order. When you are ready to try, paste a paragraph straight into the [homepage editor](/#proofreader).",
+  "h1": "Academic proofreading with two practice paragraphs",
+  "heroText": "Try the examples in the browser editor. Compare the suggestions with the text you download, then check the grammar, numbers and references the editor leaves to you.",
   "ctas": [
     {
       "label": "Paste a paragraph in the editor",
@@ -12,164 +12,169 @@
   ],
   "sections": [
     {
-      "id": "what-it-checks",
-      "title": "What academic proofreading checks",
-      "body": "Before submission, a paper needs two different passes, and it helps to separate them. The language pass looks for spelling errors, punctuation faults, accidental repeated words and sentences that have grown too long to follow. The scholarly pass looks at whether the argument holds, whether citations are formatted the way the journal requires, and whether the terminology is consistent with your field. A proofreader can take the language pass; the scholarly pass is yours.\n\nWhat the language pass covers, concretely: a word that is not in the dictionary, a list that has lost its commas, a sentence that has lost its full stop, a word typed twice in a row, and a sentence long enough that the reader loses the thread. Each of those is a mechanical fault with a mechanical answer, which is exactly why a browser tool can find them without understanding your topic. Everything that needs judgement about the topic — whether a claim is supported, whether a term is used the way your field uses it, whether a paragraph belongs where it sits — is left in the text for you, and stays there unless you change it yourself. Expect silence on those: a run that says nothing about your argument has done its job, not failed at it.\n\nWithin the language pass there is one rule that matters more than any single check: citations, numbers, equations and technical terms must come back exactly as written. A suggestion that silently alters a reference, moves a decimal, rewrites a formula or swaps one technical term for another is worse than no suggestion, because it changes meaning under the guise of tidying prose. That is why the checks below leave that content untouched and the [methodology page](/methodology/) tests for it explicitly. For how these checks are scored, see the [proofreading test methodology](/methodology/). For how the mechanics work under those checks — what an AI proofreading pass can and cannot change — see [how AI proofreading works](/ai-proofreading/)."
+      "title": "Two suggestions and two missed errors",
+      "body": "Try a short piece of academic proofreading before you open your own draft. Copy the next three sentences into the [browser editor](/#proofreader), including the mistakes. The name and references are invented for this exercise.\n\nTeh study compared the the groups at 12.5 mg (Lin, 2021). The samples was stored at 4 °C. We attribtue the change to Nivora [12].\n\nChoose Proofread my text. In this example you should see two suggestions. The spelling card offers “The” for “Teh” and the repeated word card offers one “the” for the pair. Leave both pending for a moment. In the accepted text the first sentence still starts with “Teh”. Reading the proposed correction and applying it are separate actions.\n\nNow cover the cards and read the second sentence aloud. “Samples” needs “were”. Look at the third sentence letter by letter and you will find “attribtue” where you want “attribute”. Neither problem produced a card in this test. That gap matters in academic proofreading because a reader can recover the intended verb from context and skim straight past the error. Try reading from the last sentence to the first when you check the sentences yourself.",
+      "id": "what-it-checks"
     },
     {
-      "id": "protected-content",
-      "title": "Protected content: citations, numbers and equations",
-      "body": "Three kinds of text are read-only for the check, and they are the reason a language pass can sit beside a reference list without endangering it. Citations and reference strings, numbers with their units and dates, and equations with their variables and symbols come back exactly as written. A suggestion may show them as context — the sentence around a spelling error often contains a citation — but nothing in the check rewrites them. That protection is not a claim in the copy: it is what the [methodology page](/methodology/) tests on purpose, by scoring any run that edits protected content as a failure however many other suggestions it gets right. The practical test after any run is simple: your reference list should be the one you pasted in, character for character.",
+      "title": "Keep the evidence beside the paragraph",
+      "body": "Before you begin academic proofreading, mark the parts of the paragraph you need to compare with another document. In this exercise those parts include two quantities, the spelling of a name and two references. In a real paper you might need a lab notebook, a list of participant codes and the version of the bibliography you actually intend to submit.\n\nLook under Academic details stay untouched. In our run the editor listed 12.5, (Lin, 2021) and [12]. It left the unit mg, the temperature and the name Nivora in the downloaded text too. Seeing a string in the output tells you it survived these edits. It tells you nothing about whether the number was right in the draft. In particular, a figure can survive perfectly while its unit is wrong.\n\nMake a short comparison on paper. Write the quantity exactly as it appears in the source, then copy the corresponding phrase from the edited paragraph underneath. Line up the decimal points. Read the unit in full and check the direction of any inequality. A change from less than to more than can reverse a finding without changing a single digit. That is the kind of discrepancy a final academic proofreading pass should catch.",
       "items": [
         {
-          "title": "Citations and reference strings",
-          "body": "Example: in \"(Smith et al., 2019, p. 14) the effct was clear\" the misspelling is flagged while the author names, year and page number pass through untouched. The reference list itself is never re-ordered, re-punctuated or reformatted."
+          "title": "Numbers",
+          "body": "Read 12.5 together with mg. Check the pair against the relevant table heading."
         },
         {
-          "title": "Numbers, units and dates",
-          "body": "Example: \"the mean was 4.7 mmol/L in March\" keeps every figure, unit and month as written. Nothing rounds a value or swaps one unit for another — which also means a wrong number is never corrected here; you confirm figures against your own data."
+          "title": "Names",
+          "body": "Use the same spelling of Nivora in the methods, results and captions."
         },
         {
-          "title": "Equations, variables and symbols",
-          "body": "Example: \"let β denote the growth rate\" passes through unchanged, Greek letters, subscripts and operators included. A formula is not prose, so the language pass has no business touching it."
+          "title": "References",
+          "body": "Find the entry behind [12] before you decide whether the claim belongs here."
         }
-      ]
+      ],
+      "id": "protected-content"
     },
     {
-      "id": "three-checks",
-      "title": "The three checks, and what each one flags",
-      "body": "A browser tool needs no account and no upload to run three mechanical checks. Each one produces suggestions rather than a rewritten paragraph, so the text you copy back carries only the changes you accepted. Nothing is applied to the whole paragraph at once.\n\nEvery suggestion arrives as three parts: the original text, the proposed fix, and the reason for it, so you can judge the fix instead of taking it on trust. Work down the list at your own pace, one paragraph at a time. A paragraph you leave alone comes back exactly as you pasted it, and a paragraph you finish comes back with your accepted changes only. The list is yours to argue with: a suggestion you decline leaves the sentence exactly where it was, and nothing is applied later behind your back.",
+      "title": "What a correction changes in the text file",
+      "body": "For a reproducible academic proofreading exercise, take three snapshots of the first paragraph. Keep the original in a separate document so you can always start again. Accept the spelling suggestion only, then choose Download accepted text (.txt). Open that file in a plain text reader. It starts “The study compared the the groups”. The repeated article survived because you left that choice pending.\n\nReturn to the editor and reject the repeated word suggestion. Download another copy. The two files in our test had the same text. That can look surprising if you expect Reject to remove the highlighted words. The button declines the proposed change, so the two articles in your input remain where they were.\n\nOn that same card choose Accept. Download once more. This time the opening reads “The study compared the groups at 12.5 mg (Lin, 2021).” Compare the rest of the file with the first snapshot. You should still see “samples was” and “attribtue”. The file records the changes you chose. For academic proofreading with a coauthor, keep a note of the decisions you still need to discuss alongside that file. The plain text alone cannot explain why you kept a flagged expression.",
       "items": [
         {
-          "title": "1. Spelling against the dictionary",
-          "body": "Each word is matched against a dictionary, so a slip like \"reserch\" for \"research\" is flagged with the correction and the reason. Example: \"The reserch team submited their manuscript\" → both misspellings flagged, one suggestion each."
+          "title": "First file",
+          "body": "The opening typo is gone. The second article is still present."
         },
         {
-          "title": "2. Punctuation",
-          "body": "Missing commas in a list and missing end punctuation are the faults the punctuation check looks for. Example: \"the data had been collected analyzed and reviewed\" → suggested as \"collected, analyzed and reviewed\"; a sentence ending without its period is flagged the same way."
+          "title": "Second file",
+          "body": "Reject leaves the original pair intact."
         },
         {
-          "title": "3. Repeated words",
-          "body": "A word typed twice in a row is flagged for deletion of one copy. Example: \"and and asked for a clearer description\" → delete one \"and\". On top of the three checks, a readability note points at sentences that have grown long enough to hurt comprehension, so you can split them yourself rather than have the tool rewrite them."
+          "title": "Third file",
+          "body": "Accept removes one article. Read the words on either side of the edit."
         }
-      ]
+      ],
+      "id": "three-checks"
     },
     {
-      "id": "not-checked",
-      "title": "What the tool does not check",
-      "body": "Five things are deliberately out of scope, each paired with the check you do alone. Saying this plainly is part of the deal: a tool that implied it had checked your argument would be a tool you could not trust on the things it does check.\n\nNone of the five is a flaw in the tool; each is the boundary of what a language pass can decide. The list is here so a clean run never reads as an endorsement of the paper: the check can tell you that a sentence is spelled and punctuated correctly, and nothing at all about whether the sentence should be there. The order in which to do your own passes is set out further down this page.",
+      "title": "Where to look when the editor is silent",
+      "body": "Consider “We attribute the change to Nivora [12].” After you fix the spelling, ask what comparison supports the word “attribute”. Suppose all you have is a measurement before an intervention and another one after it. A sentence describing when the reading changed makes a different claim from a sentence assigning a cause. You need to know what the study can establish before you choose between them.\n\nKeep a separate list of questions that arise during academic proofreading. Put the sentence number beside each one, quote the disputed words and name the evidence that could settle it. For the sentence above, a useful question for a coauthor would be “Does reference 12 describe a controlled comparison in this population?” A vague note such as “check reference” makes the next reader do the same detective work again.\n\nWhen a question changes the substance of the paper, resolve it in the manuscript and check the abstract and conclusion for the same claim. An abstract written early can still say that an intervention caused a change after the discussion has been revised to describe an association. Read the two sentences together and underline the verb in each.\n\nTry the same comparison with a negative result. If the abstract says that a difference was absent, find the sentence in the results that led to that wording. Did the authors actually observe equal values, or did they report uncertainty about the difference? Write the two estimates side by side before you edit the abstract. If the wording needs to change, flag it for the author and leave a record of the original phrasing.",
       "items": [
         {
-          "title": "Argument and logic",
-          "body": "The tool reads sentences, not claims. You check alone whether the reasoning holds and the sections follow from the evidence."
+          "title": "Claims",
+          "body": "Circle causal verbs and check the study design."
         },
         {
-          "title": "Citation formatting",
-          "body": "References are protected, never restructured. You compare each citation against the journal's author guidelines yourself."
+          "title": "Grammar",
+          "body": "Pair each subject with its verb, including across long phrases."
         },
         {
-          "title": "Journal style",
-          "body": "House style — headings, abbreviations, capitalisation conventions — is the journal's, not the tool's. You check the author guidelines again for these."
+          "title": "Terms",
+          "body": "Compare the first definition with the abbreviation used later."
         },
         {
-          "title": "Plagiarism or AI detection",
-          "body": "The tool runs no similarity index and no detector. Originality is your responsibility and your institution's."
+          "title": "Tables",
+          "body": "Read each number under its column heading."
         },
         {
-          "title": "Fact-checking",
-          "body": "Numbers, units and technical terms are left exactly as written — which means no suggestion will ever correct a wrong figure. You confirm numbers, units and terms against your own data."
+          "title": "References",
+          "body": "Match the quoted claim to a particular passage in the source."
         }
-      ]
+      ],
+      "id": "not-checked"
     },
     {
-      "id": "pass-order",
-      "title": "Ordering the passes before submission",
-      "body": "The passes are cheap in the wrong order and expensive in the right one. Run the language pass first, while paragraphs are still cheap to change; settle the scholarly questions second, once every sentence is final; check the journal's formatting third, against the author guidelines as they stand today rather than the ones you read last year; then read the finished document once, cold, before you submit. Each pass answers a different question, and doing them out of order means doing them twice — a late wording change reopens the language pass you thought you had finished.",
+      "title": "A workable order for a long manuscript",
+      "body": "Start academic proofreading with a stable copy. If a collaborator is still moving paragraphs, agree on a version and divide the sections by heading. Write down the first and last sentence of your section. Page numbers can move when someone inserts a figure, while those two sentences usually make the boundary easy to find.\n\nTake one complete paragraph at a time. Include the sentence that defines an abbreviation when you inspect a later use. If two paragraphs meet at a page break, read the last line above the break and the first line below it as a pair. A repeated transition or a missing introduction to a figure is easy to miss when each paragraph gets its own check.\n\nSave the abstract for a second reading after the results. Cover the body of the paper and write down the sample size, outcome and direction of change as you understand them from the abstract. Compare those notes with the results section. If the abstract describes everyone enrolled and the results describe only those who finished, check that each count has a clear label. Your academic proofreading notes should tell the next reader which denominator goes with which result.",
       "steps": [
         {
-          "title": "1. Language pass in the browser",
-          "body": "Paste each section into the editor and work through the suggestions: spelling, list commas, full stops, repeated words. Accept what is right, reject what is not, copy the confirmed text back into your document."
+          "title": "Freeze a copy",
+          "body": "Record the version and the headings you own."
         },
         {
-          "title": "2. Scholarly pass on the argument",
-          "body": "Read for whether the claims follow from the data and whether the sections follow from each other. No browser check decides this; it is the pass your supervisor reads for."
+          "title": "Review suggestions",
+          "body": "Keep the original paragraph open beside the editor."
         },
         {
-          "title": "3. Journal formatting against the guidelines",
-          "body": "Check headings, abbreviations, reference style and word limits against the current author guidelines, not from memory, and not against a paper you published elsewhere."
+          "title": "Check meaning",
+          "body": "Resolve discrepancies with the author who supplied the data."
         },
         {
-          "title": "4. One cold read of the finished document",
-          "body": "A single read of the final version, on paper or full screen, for what all three passes miss: a cross-reference that points nowhere, a figure that never appears, a caption that describes the wrong table."
+          "title": "Read across sections",
+          "body": "Compare the abstract with the final results and captions."
         }
-      ]
+      ],
+      "id": "pass-order"
     },
     {
-      "id": "paste-no-upload",
-      "title": "Four steps in the browser editor",
-      "body": "You use the editor on the [homepage](/#proofreader) in four steps: paste a paragraph or a draft into the editor, run the check, review each suggestion — original, fix and reason — accepting or rejecting it one by one, then copy the confirmed text back into your document. There is no account and no upload step: the text is processed locally in your browser and is not sent to a server during editing, exactly as the [privacy page](/privacy/) describes. No free tier promise is attached to this step beyond the check itself completing.\n\nThe editor is the text area on the first screen of the site: a box, one button and the suggestion list beneath it. Nothing in the flow asks for an email address, a plan or a file, and the check runs in the [ai proof reader](/) you already have open. Because nothing is stored on a server, copy anything you want to keep back into your document before you close the tab — when the tab goes, the text goes with it."
+      "title": "Moving a paragraph back into the paper",
+      "body": "Use the [homepage editor](/#proofreader) with the practice passage first. If your institution restricts where you can place unpublished material, check its rules before working with manuscript text. You can practise every decision on this page with fictional material. The editor labels the exercise as a rule-based check. The [test method](/methodology/) gives you a way to examine the examples behind that kind of check.\n\nA text file is useful for comparing words during academic proofreading. A formatted manuscript also carries information in italics, superscripts, footnotes and linked citations. Bring the individual corrections back into the original document where you can preserve those features. For example, fix the transposed letters in attribute in place instead of replacing an entire sentence that ends in a citation field.\n\nAfter making the edits, use your word processor to compare the working copy with the saved original. Look for a removed space beside a reference, a lost minus sign or an unexpected change to a superscript. If you cannot explain a difference, return to the original sentence and apply just the intended correction. Read the resulting sentence once at normal speed before moving on.",
+      "id": "paste-no-upload"
     },
     {
-      "id": "worked-example",
-      "title": "Worked example: one paragraph through the checks",
-      "body": "The paragraph below is the seeded test paragraph from the [methodology page](/methodology/), run through the current live tool. Copy it as-is if you want to reproduce the run yourself.\n\n\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September\"\n\nWhat the run returned, verbatim, with the reason each suggestion gives:\n\n- \"reserch\" → \"research\" — spelling: no dictionary entry, so the correction is offered.\n- \"submited\" → \"submitted\" — spelling: the second t is missing.\n- \"collected analyzed and reviewed\" → \"collected, analyzed and reviewed\" — punctuation: a three-item list lost its commas.\n- \"whehter\" → \"whether\" — spelling: the letters are transposed.\n- \"and and\" → \"and\" — repeated word: one copy is deleted.\n- \"procedue\" → \"procedure\" — spelling: the r is missing.\n- \"September\" → \"September.\" — punctuation: the sentence ended without its full stop.\n- \"acccepted\" → \"accepted\" — spelling: one c too many.\n\nNotice what the run did not touch: \"in March\", the date \"September\" as a value, the citation-free prose — all left exactly as written. One suggestion in the run is worth rejecting: the readability note on the second sentence, \"The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue.\" Once the mechanical fixes are in, splitting that sentence is a judgement about your methods section, not a spelling matter — reject the note if you are happy with the sentence length. That is the acceptance-rejection decision working as intended: the tool proposes, you decide."
+      "title": "A complete edit with an unresolved question",
+      "body": "Here is the third download from the first exercise, with the two accepted changes in place.\n\nThe study compared the groups at 12.5 mg (Lin, 2021). The samples was stored at 4 °C. We attribtue the change to Nivora [12].\n\nFor the manual part of academic proofreading, start with the subject in the second sentence. The plural “samples” takes “were” in this construction. If the source actually describes a single pooled sample, the correction would instead be “The sample was stored”. Both versions are grammatical. Check the methods before you choose. In this exercise assume there were several samples.\n\nIn the last sentence, spell the verb “attribute”. Keep the author’s choice of wording while asking for evidence about the claim. With that question still open, your working text reads as follows.\n\nThe study compared the groups at 12.5 mg (Lin, 2021). The samples were stored at 4 °C. We attribute the change to Nivora [12].\n\nThe two references use different styles on purpose. A real journal may require one style throughout. Locate the corresponding entries before converting either citation. Guessing a number for Lin would introduce an error into an otherwise cleaner paragraph.",
+      "id": "worked-example"
     },
     {
-      "id": "second-passage",
-      "title": "A second passage: what the run flags, and what it leaves to you",
-      "body": "The first example is one paragraph, and one paragraph is a thin sample. The [methodology page](/methodology/) ships a second seeded passage — a punctuation-dense methods paragraph with eight faults planted in it — so you can test a different layer of the check. Before you run it, read its suggestions against the check's actual scope: the punctuation check looks for missing commas in a list and missing end punctuation, and the spelling check matches words against a dictionary. Faults outside that scope stay in the text on purpose, and knowing in advance which is which is what turns the run into a result you can read rather than a list you skim.",
+      "title": "When a repeated word is correct",
+      "body": "Paste this second passage into the editor and run the check again.\n\nThe analyst had had access to the data before the review. The results were consistent with the the report [8].\n\nBoth cards in this academic proofreading example say Repeated word. Read the first sentence with a time line in mind. Access came first and the review came later. The first “had” helps form the past perfect. The second is the past participle of the verb meaning to possess. Compare “The analyst had seen the data before the review.” The word “seen” occupies the same grammatical position as the second “had” in the example.\n\nReject the proposed deletion in “had had”. In the second sentence a single article already introduces “report”, so accept the suggestion for “the the”. Read the result aloud, then count the words immediately before “access” and “report” in the download. You want two instances of “had” and one of “the”.\n\nIf a coauthor dislikes the sound of the first sentence, ask whether “The analyst had obtained access before the review” conveys the intended meaning. Obtaining access describes an event. Having access describes a state. An elegant substitution can shift the emphasis.",
       "items": [
         {
-          "title": "Series commas — flagged",
-          "body": "\"entered twice, checked once, then archived\" comes back as a list with its commas restored: a missing comma in a list, squarely inside the check. Accept it."
+          "title": "First card",
+          "body": "Keep both verbs to preserve the intended tense."
         },
         {
-          "title": "The missing full stop — flagged",
-          "body": "A passage that stops mid-thought is flagged the same way \"September\" was in the first example. Accept it and the sentence is finished."
+          "title": "Second card",
+          "body": "Remove the accidental extra article."
         },
         {
-          "title": "The stray comma after a subject — left alone",
-          "body": "\"the second cohort, was larger than the first\" carries a comma the check does not look for. It is still wrong, and deleting it stays your decision, in your wording."
+          "title": "Time check",
+          "body": "Identify the earlier state and the later review."
         },
         {
-          "title": "Dates, semicolons and real words in the wrong place — left alone",
-          "body": "\"on May 3 2024\" and \"the projects folder\" pass untouched: the first sits outside the punctuation scope, the second because both words exist in the dictionary. The answer key names all eight seeds; the ones the tool misses are exactly the ones only your read catches."
+          "title": "Reference check",
+          "body": "Look up report 8 before agreeing with the comparison."
         }
-      ]
+      ],
+      "id": "second-passage"
+    },
+    {
+      "title": "Recovering a decision and signing off",
+      "body": "If you accepted the first deletion by mistake, find the card for “had had” and choose Reject. Check the accepted text again. If you already moved on to another paragraph, reopen the copy you saved before academic proofreading and compare the sentence there. Restore the missing word in the manuscript as well. Changing a decision in the browser cannot update a file you downloaded earlier.\n\nFinish with a reading of the exported manuscript in the format your reader will receive. Inspect a page containing a figure, a page with a footnote and the final page of references. Follow a figure reference from the paragraph to its caption. Make sure the label still identifies the right panel after any changes to the layout.\n\nRecord the outstanding question about Nivora separately from the completed corrections. A useful handoff might read “Fixed the spelling and agreement in paragraph three. Please verify the claim against reference 12 before submission.” That gives your colleague a specific decision to make. Once the author answers, read the revised sentence and its neighbours together. That last reading closes the academic proofreading pass on the version you actually intend to submit.",
+      "id": "recover-a-bad-suggestion"
     }
   ],
   "faq": [
     {
-      "question": "What exactly does the academic proofreader check?",
-      "answer": "Spelling against the dictionary, punctuation, repeated words, plus a readability note on over-long sentences. Suggestions show the original, the fix and the reason, and you accept or reject each one individually."
+      "question": "Which mistakes can I reproduce in the first example?",
+      "answer": "Try “Teh” and “the the”. The editor suggested a spelling fix and removal of an article. It missed “attribtue” and the agreement error."
     },
     {
-      "question": "Does it fix citations or journal formatting?",
-      "answer": "No. Citations, numbers, equations and technical terms are protected and come back exactly as written. Citation formatting and journal style you compare against the journal's author guidelines yourself."
+      "question": "Does the editor verify a citation?",
+      "answer": "Check the bibliography and the source yourself. A reference preserved in a download can still point to the wrong study."
     },
     {
-      "question": "Is my text uploaded anywhere?",
-      "answer": "No. The check runs locally in your browser and the text is not sent to a server during editing, as the [privacy page](/privacy/) describes."
+      "question": "Why is a repeated word still in my download?",
+      "answer": "A pending or rejected suggestion leaves the original wording in place. Accept the deletion if the second word is accidental."
     },
     {
-      "question": "Does it replace a supervisor or human proofreader?",
-      "answer": "No. It takes the mechanical language pass before submission. Argument, citation formatting, journal style and the final scholarly judgement stay with you and your supervisor or human proofreader."
+      "question": "Should I keep both words in “had had”?",
+      "answer": "In the analyst example, yes. One is an auxiliary and the other carries the meaning of possession."
     },
     {
-      "question": "What happens if the check finds nothing?",
-      "answer": "Then the paragraph passed the three checks with no suggestions, which is a result, not a failure: the text was mechanically clean, and the scholarly checks in the section above are still yours to do."
+      "question": "What should I compare after a spelling change?",
+      "answer": "Check the corrected word, its neighbours and any nearby names, symbols, units or reference markers against your original."
     },
     {
-      "question": "Can I use it on a thesis chapter or a whole draft?",
-      "answer": "Paste the section you are working on: the check reads whatever is in the editor, so a long document is handled one section at a time. Each section comes back with its own suggestions, and you copy each confirmed section back yourself. Nothing about the result depends on document length: a short paragraph and a long chapter come back with the same kinds of suggestion."
+      "question": "How can I practise without using a draft?",
+      "answer": "Paste one of the fictional examples from this page. Read each suggestion and compare the accepted text with your input."
     },
     {
-      "question": "Does it rewrite my sentences or change my wording?",
-      "answer": "No. It proposes fixes for spelling, punctuation and repeated words and points at sentences that have grown long; it never rewrites a sentence for you. A suggestion becomes a change only when you accept it, so anything you reject or leave pending keeps your original wording."
+      "question": "Will the text file retain my citation fields?",
+      "answer": "Use the plain text file as a comparison copy. Make the edits in your manuscript to preserve fields and formatting."
     },
     {
-      "question": "What is the readability note, and should I accept it?",
-      "answer": "It marks a sentence long enough to hurt comprehension and nothing more: it never splits or rewrites anything. Whether to split is a judgement about your meaning and your field's register — accept it when the sentence buries its point, reject it when the length is deliberate."
+      "question": "What if I find an unsupported conclusion?",
+      "answer": "Quote the exact claim in a comment for the author and identify the table or source that needs to support it. Review the revised claim again."
     }
   ]
 }

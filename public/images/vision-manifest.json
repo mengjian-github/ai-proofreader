@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T09:59:53.941Z",
+  "assets": {
+    "/images/manuscript-marked-up.png": {
+      "path": "/images/manuscript-marked-up.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Over-the-shoulder view of a person at a wooden desk holding a red pen over printed pages, with a vintage typewriter and dark notebook in the background.",
+      "subjectTags": [
+        "person",
+        "desk",
+        "printed-page",
+        "red-pen",
+        "typewriter",
+        "editing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-31T09:59:53.941Z",
+      "sourceEtag": "53d00eadb0eec53c22d578310e636ad1"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-31T09:59:53.941Z"
+  }
+}
