@@ -1,0 +1,152 @@
+{
+  "h1": "Essay Proofreader: Paste a Paragraph, See Every Fix",
+  "heroText": "Paste an essay paragraph and read each spelling, grammar, punctuation and citation-area fix with its reason — then download the clean text.",
+  "sections": [
+    {
+      "id": "paste-and-read",
+      "title": "Paste your essay paragraph and read the corrected sentences first",
+      "body": "The box at the top of this page is the whole tool. Paste a paragraph from your draft — a body paragraph works better than the introduction, because it carries claims, evidence and a citation in a few sentences — and run the check. What comes back is a list of concrete changes, each one showing the words as you wrote them, the replacement, and a one-line reason. Nothing is rewritten behind your back: you accept or reject every line, and the clean text follows only the lines you accepted.\n\nThe check runs inside this browser tab. The spelling list and the rule checks travel with the page, so there is no upload, no account, and no paid interface called while you wait. That is what makes an essay proofreader free of sign-up walls here rather than a trial that stops at the second paragraph: close the tab and nothing of your draft is left on a server.\n\nStart with the first sentence that comes back with a change. Most flagged lines fall into a handful of families — a misspelled word, a verb that does not match its subject, a stray space, a repeated word, a sentence that ran long. Read the reason beside each one before you accept it, because the reason is the part you take to the next paragraph. After two or three passes you will recognise the same slips in your own writing before the checker does.\n\nA paragraph stays editable while suggestions sit in the list. If you rewrite a sentence to fix something yourself, run the check again and the list is rebuilt against the text you now have. The editor holds up to 8,000 words and about 200,000 characters per run, which is several chapters of an essay or a full term paper pasted in sections.",
+      "items": [
+        {
+          "title": "One bounded work area",
+          "body": "Paste or open a .txt file, run the check, then decide each suggestion in place."
+        },
+        {
+          "title": "The original stays visible",
+          "body": "Switch between your original wording and the clean version at any point before exporting."
+        },
+        {
+          "title": "Your decision is required",
+          "body": "Suggestions start as pending; only accepted lines change the clean text and the download."
+        }
+      ]
+    },
+    {
+      "id": "six-error-example",
+      "title": "Example: a six-error paragraph fixed line by line",
+      "body": "Here is a real paragraph with six planted errors and one citation. Paste it into the box above and the checker returns the six suggestions below, in the order they appear in the text.\n\n**As written:** “The survey were repeated in June, and each sample was seperate from the control group. Participants definately recieved the revised form , and the author has wrote that the trend matched Table 2 (Silva et al., 2019).”\n\n**After accepting all six:** “The survey was repeated in June, and each sample was separate from the control group. Participants definitely received the revised form, and the author has written that the trend matched Table 2 (Silva et al., 2019).”\n\nThe citation in parentheses is unchanged in both versions. The tool marks the author-year citation as a protected span, so no rule can reach inside it and the clean download carries it exactly as you typed it. Nothing in the six changes touches the claim, only its surface.",
+      "table": {
+        "columns": ["As written", "Correction", "Why it changes"],
+        "rows": [
+          {
+            "cells": ["survey were", "survey was", "The subject “survey” is singular, so the verb must be singular too."]
+          },
+          {
+            "cells": ["seperate", "separate", "Misspelling caught by the built-in spelling list."]
+          },
+          {
+            "cells": ["definately", "definitely", "Misspelling caught by the built-in spelling list."]
+          },
+          {
+            "cells": ["recieved", "received", "Misspelling of an irregular word the list carries."]
+          },
+          {
+            "cells": ["form ,", "form,", "A space before a punctuation mark is removed."]
+          },
+          {
+            "cells": ["has wrote", "has written", "After has, have or had the past participle “written” is required."]
+          }
+        ]
+      }
+    },
+    {
+      "id": "four-fix-types",
+      "title": "The four fixes essays need most: spelling, agreement, punctuation, citations",
+      "body": "Most marks lost for mechanics in an essay come from four places, and these are the four the checker is built around. It is deliberately narrow: each family below is rule-checkable, which is why the tool can show you the reason and why it can run without sending your text anywhere.",
+      "items": [
+        {
+          "title": "Spelling against a built-in list",
+          "body": "Common academic misspellings — seperate, definately, recieved, occured, admissable, accomodate — are matched against a list that ships with the page. When a flagged word is a real term from your field, use the dictionary button beside a spelling suggestion so it is not flagged again in this session."
+        },
+        {
+          "title": "Subject-verb agreement and irregular verbs",
+          "body": "A singular subject followed by “were”, as in “the survey were repeated”, is flagged with the replacement. Forms such as “has wrote” become “has written”. The rule covers the common singular nouns and the common irregular verbs; a long noun phrase with a distant subject still deserves your own read."
+        },
+        {
+          "title": "Punctuation spacing and repeated words",
+          "body": "A space before a comma, full stop or question mark is removed, double spaces between words collapse to one, and a word typed twice in a row (“was was”) offers a single copy. These are small, but they are the slips that make a clean argument look careless."
+        },
+        {
+          "title": "Citations: protected, never rewritten",
+          "body": "Parenthetical citations, numbers, statistics such as p < 0.05, equations, URLs and email addresses are locked before any rule runs. The proofreader will not reformat “(Silva et al., 2019)” into another style or inside a locked span. It confirms the words around a citation are sound; whether the citation matches APA, MLA or your department's guide is a check you make yourself."
+        }
+      ]
+    },
+    {
+      "id": "before-after-download",
+      "title": "Before and after, and how to check the downloaded text",
+      "body": "Every suggestion carries one of three states: pending, accepted or rejected. Pending lines leave your sentence as written. Rejected lines also leave your sentence as written. Only accepted lines are applied to the clean view and to the file you download, which is the promise that separates this page from tools that rewrite a paragraph and hand it back.\n\nUse the two views to check your work before exporting. The original view shows your text exactly as pasted; the clean view shows only the accepted changes. Read them side by side on the sentences you accepted, then export the plain .txt file when the clean view reads the way you want your paragraph to read.\n\n**Verifying the download.** Open the .txt file in a plain text editor and search for one correction you accepted — “separate”, “received”, “written” in the example above. Search next for a line you rejected: it should still read the way you wrote it. Count the accepted suggestions in the list against the changes you can find in the file; the two numbers should match. A paragraph of six accepted corrections should show six differences between your original and the downloaded text, and no seventh you did not approve.\n\nThe export is named ai-proofreader-clean.txt and is plain UTF-8 text, so it pastes back into Word, Google Docs, Pages or a LaTeX editor without carrying hidden formatting with it. Nothing is stored between visits: the clean text lives in the tab, and closing the page clears it.",
+      "steps": [
+        {
+          "title": "Paste and check",
+          "body": "Bring one paragraph of your essay into the box and run the check."
+        },
+        {
+          "title": "Decide each line",
+          "body": "Accept what improves the sentence; reject anything that changes your meaning or your author's voice."
+        },
+        {
+          "title": "Compare the two views",
+          "body": "Read the original and clean views against each other before you download."
+        },
+        {
+          "title": "Download and verify",
+          "body": "Open the .txt file, search for two accepted lines and one rejected line, and confirm the count matches."
+        }
+      ]
+    },
+    {
+      "id": "not-do",
+      "title": "What this proofreader does not do",
+      "body": "A tool that hides its edge is harder to trust with an essay. Here is exactly where this one stops, so you know what still needs your supervisor, a librarian or your own read-through.",
+      "items": [
+        {
+          "title": "It does not improve your argument",
+          "body": "Whether a claim is supported, whether the evidence is relevant and whether the paragraph answers the question are judgments about your thinking. The checker only makes the sentences you already wrote say what you meant more cleanly."
+        },
+        {
+          "title": "It does not check for plagiarism",
+          "body": "No source database is searched and no similarity score is produced. It never compares your essay with published work, so it cannot tell you whether an idea is properly attributed."
+        },
+        {
+          "title": "It does not write the essay for you",
+          "body": "There is no generation step. It edits the words in front of it and cannot draft a paragraph, invent a citation or fill a page you have not written."
+        },
+        {
+          "title": "It does not restyle your citations",
+          "body": "Citations are protected spans, left exactly as typed. Choosing APA, MLA, Harvard or Chicago, ordering references and formatting a bibliography remain your job against your department's guide."
+        },
+        {
+          "title": "It does not upload your essay",
+          "body": "The text stays in this browser tab. There is no account, no stored copy and no server round trip on the free path, which is also why nothing is kept for later."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this essay proofreader free to use?",
+      "answer": "Yes. Paste a paragraph and run the check in the browser at no cost and without an account. The rules, the spell list and the download all run on your own device."
+    },
+    {
+      "question": "Can I proofread my essay online without signing up?",
+      "answer": "You can. There is no sign-in step before the tool works. Paste text or open a .txt file, read the suggestions, accept or reject each one, and download the clean text."
+    },
+    {
+      "question": "How much text can I paste at once?",
+      "answer": "Up to about 8,000 words or 200,000 characters in a single run. For a longer paper, work one section at a time — a section at a time also gives a cleaner read of the suggestions."
+    },
+    {
+      "question": "Will it change my citations or numbers?",
+      "answer": "No. Author-year citations, statistics, numbers, equations, URLs and email addresses are marked as protected before any rule runs and are copied to the clean text exactly as you typed them."
+    },
+    {
+      "question": "Does it paraphrase or rewrite my sentences?",
+      "answer": "No. Each suggestion is a small, rule-based edit such as a spelling, an agreement fix or a spacing fix, shown with its reason. The tool never paraphrases and never produces new wording for an argument."
+    },
+    {
+      "question": "What do I get when I download?",
+      "answer": "A plain .txt file holding your text with only the changes you accepted applied. Rejected and pending suggestions keep your original wording, and you can compare the two views before exporting."
+    }
+  ]
+}

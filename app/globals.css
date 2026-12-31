@@ -1116,3 +1116,8 @@ main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > .ss-section.ap-
   padding-inline: clamp(24px, 3vw, 36px);
   border-radius: 14px;
 }
+
+/* Essay proofreader page: the tool spans the site's content width, matching the
+   home hero's tool stage (same --ap-width variable, no page-local override). */
+.ap-new-page .ap-tool-wrap { width: var(--ap-width); max-width: 100%; margin-inline: auto; }
+.ap-new-page .ap-tool-wrap .proof-panel { background: #ffffff; border: 1px solid #c6d0e2; }

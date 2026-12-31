@@ -300,6 +300,17 @@
       "navLabel": "AI Proofreading Guide",
       "lastModified": "2026-12-29",
       "canonical": "/ai-proofreading/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "guide",
+      "title": "Essay Proofreader: Paste a Paragraph, See Every Fix",
+      "description": "Paste an essay paragraph and see each spelling, grammar, punctuation and citation fix with its reason, then download the clean text. Free in your browser.",
+      "index": true,
+      "navLabel": "Essay proofreader",
+      "lastModified": "2026-12-31",
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -2019,6 +2030,10 @@
         {
           "label": "AI Proofreader",
           "href": "/"
+        },
+        {
+          "label": "Essay proofreader",
+          "href": "/new-page/"
         },
         {
           "label": "Pricing",

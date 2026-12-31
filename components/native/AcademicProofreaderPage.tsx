@@ -25,7 +25,7 @@ export default async function AcademicProofreaderPage() {
             <h2>Run it on your paper</h2>
             <p>Paste a paragraph into the in-browser proofreader — free, no account, nothing uploaded.</p>
             <a className="ss-primary" href="/#proofreader">Proofread the paragraph</a>
-            <p className="ap-inline-links">Related: <a href="/methodology/">Our seeded-error test method</a> · <a href="/pricing/">Pricing</a></p>
+            <p className="ap-inline-links">Related: <a href="/new-page/">Essay proofreader: paste a paragraph</a> · <a href="/methodology/">Our seeded-error test method</a> · <a href="/pricing/">Pricing</a></p>
           </div>
         </section>
       </main>
