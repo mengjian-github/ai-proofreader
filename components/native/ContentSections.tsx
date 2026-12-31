@@ -11,7 +11,7 @@ type SectionData = {
   body: string;
   items?: { title: string; body: string; value?: string; note?: string }[];
   steps?: { title: string; body: string }[];
-  table?: { columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
+  table?: { columns: string[]; rows: { cells: string[]; sourceUrl?: string }[]; lastCheckedAt?: string };
   lastCheckedAt?: string;
 };
 
@@ -153,7 +153,8 @@ const sectionBody = (section: SectionData, index: number) => (
                   {row.cells.map((cell, cellIndex) => (
                     <td key={cellIndex} data-column={section.table?.columns[cellIndex]}>
                       {renderCopy(cell)}
-                    </td>
+                      {cellIndex === 0 && row.sourceUrl ? <a className="ap-row-source" href={row.sourceUrl} rel="nofollow noopener" target="_blank">Source</a> : null}
+</td>
                   ))}
                 </tr>
               ))}
@@ -205,7 +206,8 @@ const asideFrom = (section: SectionData): React.ReactNode => {
                 {row.cells.map((cell, cellIndex) => (
                   <td key={cellIndex} data-column={section.table?.columns[cellIndex]}>
                     {renderCopy(cell)}
-                  </td>
+                    {cellIndex === 0 && row.sourceUrl ? <a className="ap-row-source" href={row.sourceUrl} rel="nofollow noopener" target="_blank">Source</a> : null}
+</td>
                 ))}
               </tr>
             ))}

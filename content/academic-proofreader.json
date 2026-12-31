@@ -262,7 +262,7 @@
   "faq": [
     {
       "question": "What counts as a protected zone in a thesis?",
-      "answer": "Four things: in-text citations, numbers and units, equations and formulas, and technical terms. Each is marked before a check runs, so the fix that would normally flag it is told to leave it alone. The protected list in the report names every hold, so you can review one before you submit."
+      "answer": "Four things: in-text citations, numbers and units, equations and formulas, and technical terms. The protected list in the report names every hold, so you can review one before you submit."
     },
     {
       "question": "Does this proofreader change my citation style?",
@@ -327,7 +327,7 @@
             "name": "What counts as a protected zone in a thesis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Four things: in-text citations, numbers and units, equations and formulas, and technical terms. Each is marked before a check runs, so the fix that would normally flag it is told to leave it alone. The protected list in the report names every hold, so you can review one before you submit."
+              "text": "Four things: in-text citations, numbers and units, equations and formulas, and technical terms. The protected list in the report names every hold, so you can review one before you submit."
             }
           },
           {

@@ -620,9 +620,10 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-copy-list-items li p { margin-top:6px }
 /* Each copy point is its own claim and needs its own room: at least 0.4em of
    space between items, plus space between a point's title and its body. */
-.ap-copy-points { display:grid; gap:0.4em }
-.ap-copy-points > li + li { margin-block-start:0.4em }
-.ap-copy-points li p { margin-block:0.25em 0 }
+.ap-copy-points { display:grid; gap:14px }
+.ap-copy-points > li { padding-block-start:14px; border-top:1px solid #dbe3ea }
+.ap-copy-points > li:first-child { padding-block-start:0; border-top:0 }
+.ap-copy-points li p { margin-block:0.35em 0 }
 /* A step is its own point too: the same room between steps as between points,
    and between a step's title and its body. */
 .ap-copy-steps { display:grid; gap:0.4em; margin-block:0.4em; padding-inline-start:1.4em }
@@ -844,7 +845,7 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
 }
 .ss-primary[aria-disabled="true"]:hover, .proof-primary[aria-disabled="true"]:hover { background: #c6d0e2; }
 .ss-secondary, .proof-reset, .proof-secondary, .proof-text-action, .proof-file-button, .proof-sample-button {
-  background: #fff; color: var(--bp-blue); border: 1px solid #8e9ab0; border-radius: 8px;
+  background: #fff; color: var(--bp-blue); border: 1px solid #7d8aa2; border-radius: 8px;
   font-weight: 600; min-height: 44px; box-shadow: none; text-decoration: none;
 }
 .ss-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; }
@@ -864,7 +865,7 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
 .ap-nav a[aria-current="page"] { color: var(--bp-blue); font-weight: 600; box-shadow: inset 0 -2px 0 var(--bp-blue); }
 .ap-header-row > .ss-secondary { margin-left: auto; }
 .ap-menu { display: none; margin-left: auto; position: relative; }
-.ap-menu summary { display: flex; min-width: 48px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid #8e9ab0; border-radius: 8px; background: #fff; list-style: none; font-size: 20px; color: var(--bp-blue); cursor: pointer; }
+.ap-menu summary { display: flex; min-width: 48px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid #7d8aa2; border-radius: 8px; background: #fff; list-style: none; font-size: 20px; color: var(--bp-blue); cursor: pointer; }
 .ap-menu summary::-webkit-details-marker { display: none; }
 .ap-menu .ap-phone-nav { position: absolute; z-index: 30; top: 52px; right: 0; width: min(280px, calc(100vw - 32px)); padding: 10px; background: #fff; border: 1px solid var(--bp-line); border-radius: 10px; box-shadow: 0 12px 30px #14171c26; display: grid; }
 .ap-menu .ap-phone-nav a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: var(--bp-ink); font-weight: 500; }
@@ -920,7 +921,7 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
 }
 .proof-panel:has(.proof-primary[aria-disabled="false"]) { border-color: transparent; }
 .proof-editor, .proof-panel .proof-editor {
-  background: #fbfcfe; border: 1px solid #8e9ab0; border-radius: 8px;
+  background: #fbfcfe; border: 1px solid #7d8aa2; border-radius: 8px;
   color: var(--bp-ink); font-size: 18px; line-height: 1.6; height: clamp(150px, 22vh, 260px);
 }
 .proof-editor:hover, .proof-panel .proof-editor:hover { border-color: var(--bp-blue); }
@@ -934,14 +935,14 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
 .proof-options { background: #f1f4f9; }
 .proof-options summary, .proof-panel .proof-text-action:hover { color: var(--bp-blue); }
 .proof-check input { accent-color: var(--bp-blue); }
-.proof-file-button, .proof-sample-button, .proof-secondary { background: #fff; color: var(--bp-blue); border: 1px solid #8e9ab0; }
+.proof-file-button, .proof-sample-button, .proof-secondary { background: #fff; color: var(--bp-blue); border: 1px solid #7d8aa2; }
 .proof-file-button.is-dragging { border: 2px solid var(--bp-blue); background: var(--bp-blue-soft); }
 
 /* Result: the edit list is the first screen's picture. */
 .proof-result, .proof-tool .proof-result { background: transparent; padding: 0; margin-top: 14px; }
 .proof-result h3, .proof-result h2 { font-family: var(--serif); font-weight: 600; }
 .proof-result :is(.proof-suggestions, .proof-output-block) { background: #fff; border: 0; border-radius: 10px; box-shadow: none; }
-.proof-result button { border: 1px solid #8e9ab0; color: var(--bp-blue); border-radius: 8px; background: #fff; font-weight: 600; }
+.proof-result button { border: 1px solid #7d8aa2; color: var(--bp-blue); border-radius: 8px; background: #fff; font-weight: 600; }
 .proof-result button:not(:disabled):hover { background: var(--bp-blue-soft); color: var(--bp-blue-dark); }
 .proof-result button[aria-pressed="true"], .proof-result [data-action=accept-all]:not(:disabled), .proof-result [data-action=download] { background: var(--bp-blue); color: #fff; border-color: var(--bp-blue); }
 .proof-result :is(.proof-filters, .proof-view-tabs) button[aria-pressed="true"] { box-shadow: inset 0 -3px #8fb0e0; }
@@ -991,14 +992,14 @@ td, th { border-bottom: 1px solid #dde2ec; padding: 10px 12px; text-align: left;
 .ap-pricing-plans .ss-plan[data-featured] { background: #fff; border: 2px solid var(--bp-blue); }
 .ap-pricing-plans .ss-plan-amount { font-family: var(--serif); font-weight: 600; }
 .ap-pricing-plans :is(.ss-plan-terms, .ss-plan-period, .ss-plan-features) { color: var(--bp-muted); }
-.ap-pricing-plans .ss-plan-periods { border: 1px solid #8e9ab0; border-radius: 8px; background: #fff; }
+.ap-pricing-plans .ss-plan-periods { border: 1px solid #7d8aa2; border-radius: 8px; background: #fff; }
 .ap-pricing-plans .ss-plan-periods label { color: var(--bp-ink); }
 .ap-pricing-plans .ss-plan-periods label:has(input:checked) { background: var(--bp-blue); color: #fff; }
 .ap-pricing-plans .ss-plan-periods label:focus-within { outline: 2px solid var(--bp-blue); outline-offset: 2px; }
 
 /* Forms */
 .ap-field input, .ap-field textarea, .ap-contact-form input, .ap-contact-form textarea {
-  width: 100%; border: 1px solid #8e9ab0; border-radius: 8px; background: #fff; color: var(--bp-ink);
+  width: 100%; border: 1px solid #7d8aa2; border-radius: 8px; background: #fff; color: var(--bp-ink);
   padding: 11px 12px; min-height: 44px; font-size: 17px;
 }
 .ap-field input:focus, .ap-field textarea:focus { border-color: var(--bp-blue); outline: 3px solid #c3d2ea; outline-offset: 1px; }
@@ -1100,5 +1101,5 @@ main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > .ss-section.ap-
 
 /* Essay proofreader page: the tool spans the site's content width, matching the
    home hero's tool stage (same --ap-width variable, no page-local override). */
-.ap-new-page .ap-tool-wrap { width: var(--ap-width); max-width: 100%; margin-inline: auto; }
-.ap-new-page .ap-tool-wrap .proof-panel { background: #ffffff; border: 1px solid #c6d0e2; }
+.ap-page .ap-tool-wrap { width: var(--ap-width); max-width: 100%; margin-inline: auto; }
+.ap-page .ap-tool-wrap .proof-panel { background: #ffffff; border: 1px solid #c6d0e2; }
