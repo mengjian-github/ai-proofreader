@@ -50,12 +50,12 @@ img, svg { display: block; max-width: 100%; }
 .ss-section { padding-block: 64px; }
 .ss-primary {
   display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
-  padding: 11px 22px; border: 0; border-radius: 10px;
-  background: var(--ap-accent); color: #fff; font-weight: 700; text-decoration: none;
+  padding: 11px 22px; border: 0; border-radius: 8px;
+  background: var(--ap-accent); color: #fff; font-weight: 600; text-decoration: none;
   transition: background-color 140ms ease, transform 140ms ease;
 }
-.ss-primary:hover { background: var(--teal-dark); }
-.ss-primary:active { background: #5e0f26; transform: translateY(2px); }
+.ss-primary:hover { background: var(--bp-blue-dark); }
+.ss-primary:active { background: #0f2c56; transform: none; }
 .ss-skip {
   position: fixed; z-index: 100; top: 8px; left: 16px; padding: 10px 16px;
   background: var(--navy); color: #fff; border-radius: 8px; transform: translateY(-150%);
@@ -142,6 +142,7 @@ img, svg { display: block; max-width: 100%; }
 .proof-helper { min-height: 23px; margin: 6px 0 12px; color: var(--muted); font-size: 15px; }
 .proof-drop-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 16px; }
 .proof-sample-credit { font-size: 13px; line-height: 1.4; color: var(--muted); max-width: 30ch; }
+.proof-example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 4px; }
 .proof-file-button, .proof-sample-button, .proof-secondary {
   display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
   padding: 8px 15px; border: 1px solid var(--line-strong); border-radius: 8px;
@@ -410,7 +411,7 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .proof-panel .proof-text-action { color:#145e59; font-size:16px; font-weight:650; min-height:44px; padding:0 3px; text-decoration:underline; text-underline-offset:4px }
 .proof-panel .proof-file-button { position:relative; cursor:pointer; font-size:16px; padding:8px 16px; min-height:44px; border-color:#748e8b }
 .proof-panel .proof-file-button:focus-within { outline:3px solid #146e63; outline-offset:3px }
-.proof-panel .proof-primary { grid-column:2; grid-row:4; width:100%; min-width:220px; padding-block:0; background:var(--ap-accent); color:#fff; height:52px; min-height:52px; font-size:17px; border-radius:10px }
+.proof-panel .proof-primary { grid-column:2; grid-row:4; width:100%; min-width:220px; padding-block:0; background:var(--ap-accent); color:#fff; height:52px; min-height:52px; font-size:17px; border-radius:8px }
 .proof-panel .proof-primary:hover { background:var(--bp-blue-dark) }
 .proof-panel > .proof-count { grid-column:1; grid-row:4 }
 .proof-tool .proof-status:empty { margin:0; min-height:0 }
@@ -427,9 +428,9 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .proof-suggestion-tools { display:flex; flex-direction:column; align-items:start; gap:14px }
 .proof-result button { min-width:0; max-width:100%; min-height:42px; padding:8px 13px; font:600 15px/1.35 var(--sans); white-space:normal; overflow-wrap:anywhere; border:1px solid #718983; background:white; color:#164e49; border-radius:8px }
 .proof-result button:not(:disabled):hover { background:#e2f2ee; color:#113f3c }
-.proof-result button[aria-pressed=true],.proof-result [data-action=accept-all]:not(:disabled),.proof-result [data-action=download] { background:#145a52; color:white; border-color:#145a52 }
+.proof-result button[aria-pressed=true],.proof-result [data-action=accept-all]:not(:disabled),.proof-result [data-action=download] { background:var(--bp-blue); color:#fff; border-color:var(--bp-blue) }
 .proof-result :is(.proof-filters,.proof-view-tabs) button[aria-pressed=true] { box-shadow:inset 0 -3px #7bddcc }
-.proof-result button[aria-pressed=true]:hover { color:#fff; background:#114d49 }
+.proof-result button[aria-pressed=true]:hover { color:#fff; background:var(--bp-blue-dark) }
 .proof-result .proof-suggestion-list { min-width:0; max-height:min(320px,36vh); grid-template-columns:minmax(0,1fr); gap:10px; padding:3px }
 .proof-suggestion-list .proof-suggestion { padding:12px; min-width:0; overflow-wrap:anywhere; border:1px solid #dce7e5 }
 .proof-suggestion-list .proof-suggestion[data-state=accepted] { background:#e2f3ed }
@@ -552,8 +553,8 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-return { margin-top:24px }
 .ap-page .ap-pricing-plans { padding-block:12px 56px }
 .ap-pricing-plans .ss-plan-periods { display:inline-flex; width:fit-content; gap:5px; align-self:center; justify-self:center; padding:4px; border:1px solid #8ca7a2; background:white; border-radius:8px }
-.ap-pricing-plans .ss-plan-periods label { display:flex; align-items:center; padding:8px 20px; min-height:44px; font-weight:650; font-size:16px; color:#224641; border-radius:6px }
-.ap-pricing-plans .ss-plan-periods label:has(input:checked) { color:white; background:#145a52 }
+.ap-pricing-plans .ss-plan-periods label { display:flex; align-items:center; padding:8px 20px; min-height:44px; font-weight:650; font-size:16px; color:#224641; border-radius:8px }
+.ap-pricing-plans .ss-plan-periods label:has(input:checked) { color:#fff; background:var(--bp-blue) }
 .ap-pricing-plans .ss-plan-periods label:focus-within { outline:2px solid #8b1e35; outline-offset:2px }
 .ap-pricing-plans .ss-plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:stretch }
 .ap-pricing-plans .ss-plan { min-width:0; background:white; color:var(--ap-ink); border:1px solid #c5d5d2; border-radius:14px; gap:14px; padding:clamp(18px,2vw,28px) }
@@ -564,7 +565,6 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-pricing-plans .ss-plan-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px }
 .ap-pricing-plans .ap-plan-unavailable,.ap-pricing-plans .ss-secondary { margin-top:auto; padding:12px; border-radius:8px; line-height:1.5; font-size:16px; display:flex; justify-content:center; align-items:center; min-height:48px }
 .ap-pricing-plans .ap-plan-unavailable { color:#475f5c; background:#dee9e6; font-weight:600 }
-.ap-pricing-plans .ss-secondary { background:#145a52; color:white }
 .ap-footer.ss-footer { padding:48px 0 24px; background:#142d34; color:#ecf4f3 }
 .ap-footer .ap-footer-grid { display:grid; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)); gap:32px; align-items:start }
 .ap-footer .ap-footer-brand { max-width:42ch; font-size:16px; font-weight:400; color:#cbdad8 }
@@ -941,7 +941,7 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
 .proof-result, .proof-tool .proof-result { background: transparent; padding: 0; margin-top: 14px; }
 .proof-result h3, .proof-result h2 { font-family: var(--serif); font-weight: 600; }
 .proof-result :is(.proof-suggestions, .proof-output-block) { background: #fff; border: 0; border-radius: 10px; box-shadow: none; }
-.proof-result button { border: 1px solid #8e9ab0; color: var(--bp-blue); border-radius: 7px; background: #fff; font-weight: 500; }
+.proof-result button { border: 1px solid #8e9ab0; color: var(--bp-blue); border-radius: 8px; background: #fff; font-weight: 600; }
 .proof-result button:not(:disabled):hover { background: var(--bp-blue-soft); color: var(--bp-blue-dark); }
 .proof-result button[aria-pressed="true"], .proof-result [data-action=accept-all]:not(:disabled), .proof-result [data-action=download] { background: var(--bp-blue); color: #fff; border-color: var(--bp-blue); }
 .proof-result :is(.proof-filters, .proof-view-tabs) button[aria-pressed="true"] { box-shadow: inset 0 -3px #8fb0e0; }
@@ -1044,7 +1044,7 @@ td, th { border-bottom: 1px solid #dde2ec; padding: 10px 12px; text-align: left;
 /* Primary action: one solid accent fill and one shape in every state. */
 .ap-hero.ss-lines .proof-panel .proof-primary[data-ready="false"],
 .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true] {
-  background: #476ea8; color: #fff; border: 0; box-shadow: none; opacity: 1;
+  background: var(--bp-blue); color: #fff; border: 0; box-shadow: none; opacity: 1;
 }
 .ap-hero.ss-lines .proof-panel .proof-primary[data-ready="false"]:hover,
 .ap-hero.ss-lines .proof-panel .proof-primary[aria-disabled=true]:hover { background: var(--bp-blue-dark); }

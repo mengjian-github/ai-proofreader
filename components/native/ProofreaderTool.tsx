@@ -1,7 +1,7 @@
 "use client";
 
 import { MonthlyOffer, OfferProvider } from "./CheckoutLink";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   applyAccepted,
   countWords,
@@ -83,6 +83,14 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     [report, text],
   );
 
+  useEffect(() => {
+    if (!report) return;
+    const id = window.requestAnimationFrame(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [report]);
+
   function editText(value: string) {
     runRef.current += 1;
     const count = countWords(value);
@@ -110,7 +118,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     setPhase("result");
     setStatus(next.suggestions.length ? ui.reviewResult : ui.noIssues);
     inputRef.current?.focus();
-    window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
   }
 
   async function readFile(file?: File) {
@@ -151,7 +158,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
       setView("clean");
       setPhase("result");
       setStatus("");
-      window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
       return;
     }
     const token = ++runRef.current;
@@ -168,7 +174,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
         setView("clean");
         setPhase("result");
         setStatus(next.suggestions.length ? ui.reviewResult : ui.noIssues);
-        window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
       } catch {
         setPhase("error");
         setStatus(ui.checkError);
@@ -229,14 +234,19 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     inputRef.current?.focus();
   }
 
+  const sampleControl = (
+    <div className="proof-example-row">
+      <button type="button" className="proof-text-action" data-action="sample"
+              data-shipsite-example onClick={chooseSample}>{ui.sample}</button>
+      <span className="proof-sample-credit" data-shipsite-example-credit>
+        {ui.sampleCredit}
+      </span>
+    </div>
+  );
+
   const sourceOptions = (
     <div className="proof-drop-row">
       <p className="proof-helper" id="proofreader-helper">{ui.pasteHint}</p>
-      <button type="button" className="proof-text-action" data-action="sample"
-              data-shipsite-example onClick={chooseSample}>{ui.sample}</button>
-            <span className="proof-sample-credit" data-shipsite-example-credit>
-              {ui.sampleCredit}
-            </span>
       <label className={`proof-file-button${dragging ? " is-dragging" : ""}`}>
         {ui.fileButton}
         <input
@@ -300,6 +310,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
         </button>
         <p className="proof-count">{ui.localNote}</p>
       </div>
+      {!report && sampleControl}
 
       {report && shortText ? (
         <div className="proof-result" data-tool-output data-state="result" ref={resultRef}>
