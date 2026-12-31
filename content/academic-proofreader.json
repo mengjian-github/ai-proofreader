@@ -1,180 +1,401 @@
 {
-  "title": "Academic Proofreader: What It Checks",
-  "description": "What an academic proofreader checks, real flagged examples with reasons, protected citations and numbers, and the checks you still do yourself before submission.",
-  "h1": "Academic proofreading with two practice paragraphs",
-  "heroText": "Try the examples in the browser editor. Compare the suggestions with the text you download, then check the grammar, numbers and references the editor leaves to you.",
+  "title": "Academic Proofreader: Citations, Numbers and Terms Kept",
+  "description": "An academic proofreader for theses and manuscripts: protect citations, numbers, equations and technical terms, then accept or reject each fix locally.",
+  "h1": "Academic Proofreader for Theses and Manuscripts",
+  "heroText": "Paste a thesis chapter or a journal manuscript and this academic proofreader reports errors sentence by sentence while its protected zones keep in-text citations, numbers and units, equations and technical terms whole. The free pass runs in your browser, with no sign-in and no count, so what you paste stays on your device. A stronger cloud model handles the rewriting a rule set cannot do; that path is paid and sends your input to the site's server. Nothing here guesses whether a citation is real, checks for plagiarism or judges your argument.",
   "ctas": [
     {
-      "label": "Paste a paragraph in the editor",
-      "href": "/#proofreader",
-      "primary": true
+      "label": "Proofread my manuscript",
+      "href": "/",
+      "primary": true,
+      "action": "link"
+    },
+    {
+      "label": "See how the checks are tested",
+      "href": "/methodology/",
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
-      "title": "Two suggestions and two missed errors",
-      "body": "Try a short piece of academic proofreading before you open your own draft. Copy the next three sentences into the [browser editor](/#proofreader), including the mistakes. The name and references are invented for this exercise.\n\nTeh study compared the the groups at 12.5 mg (Lin, 2021). The samples was stored at 4 °C. We attribtue the change to Nivora [12].\n\nChoose Proofread my text. In this example you should see two suggestions. The spelling card offers “The” for “Teh” and the repeated word card offers one “the” for the pair. Leave both pending for a moment. In the accepted text the first sentence still starts with “Teh”. Reading the proposed correction and applying it are separate actions.\n\nNow cover the cards and read the second sentence aloud. “Samples” needs “were”. Look at the third sentence letter by letter and you will find “attribtue” where you want “attribute”. Neither problem produced a card in this test. That gap matters in academic proofreading because a reader can recover the intended verb from context and skim straight past the error. Try reading from the last sentence to the first when you check the sentences yourself.",
-      "id": "what-it-checks"
-    },
-    {
-      "title": "Keep the evidence beside the paragraph",
-      "body": "Before you begin academic proofreading, mark the parts of the paragraph you need to compare with another document. In this exercise those parts include two quantities, the spelling of a name and two references. In a real paper you might need a lab notebook, a list of participant codes and the version of the bibliography you actually intend to submit.\n\nLook under Academic details stay untouched. In our run the editor listed 12.5, (Lin, 2021) and [12]. It left the unit mg, the temperature and the name Nivora in the downloaded text too. Seeing a string in the output tells you it survived these edits. It tells you nothing about whether the number was right in the draft. In particular, a figure can survive perfectly while its unit is wrong.\n\nMake a short comparison on paper. Write the quantity exactly as it appears in the source, then copy the corresponding phrase from the edited paragraph underneath. Line up the decimal points. Read the unit in full and check the direction of any inequality. A change from less than to more than can reverse a finding without changing a single digit. That is the kind of discrepancy a final academic proofreading pass should catch.",
+      "id": "citation-and-number-protection",
+      "title": "The four protected zones",
+      "body": "Most academic prose that looks wrong is not wrong: an in-text citation, a measurement, an equation and a field term are exactly what the sentence needs. This academic proofreader marks each one before a check runs, so the rule that would flag it is told to leave it alone.",
       "items": [
         {
-          "title": "Numbers",
-          "body": "Read 12.5 together with mg. Check the pair against the relevant table heading."
+          "title": "What a hold is not",
+          "body": "A hold proves only that this academic proofreader did not touch the zone, never that the zone is correct. If your citation is in the wrong style, the hold keeps the wrong style too. Proofreading protects what you wrote, which is why a reference list still needs the check you would give any bibliography."
         },
         {
-          "title": "Names",
-          "body": "Use the same spelling of Nivora in the methods, results and captions."
+          "title": "Citations inside a quotation",
+          "body": "A quoted secondary source often carries two citations in one sentence, one for the quotation and one for the source that quoted it. Each is held separately, so neither bracket is taken for a punctuation slip. If your department wants the inner citation shortened, that is your edit to make, not a finding to accept."
         },
         {
-          "title": "References",
-          "body": "Find the entry behind [12] before you decide whether the claim belongs here."
+          "title": "Numbers written as words",
+          "body": "Some style guides spell out figures below ten, others do not. This academic proofreader holds a figure in either form rather than switching between them, since the choice belongs to your guide. A numeral split from its unit by a line break still counts as one protected item."
         }
       ],
-      "id": "protected-content"
+      "table": {
+        "caption": "What a typical check sees inside each protected zone",
+        "columns": [
+          "Zone",
+          "What it catches",
+          "What it leaves exactly as written"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "In-text citation",
+              "A citation that is missing its bracket or letter formatting",
+              "The citation itself, its authors, year and punctuation of the style"
+            ],
+            "status": "working",
+            "recordKey": "academic-zone-citation",
+            "evidenceRefs": [
+              "ev_110"
+            ],
+            "observedAt": "2026-12-31",
+            "sourceUrl": "https://proofreaderpro.ai/"
+          },
+          {
+            "cells": [
+              "Numbers and units",
+              "A number written inconsistently with its neighbour in the same sentence",
+              "Decimal places, the unit attached to a figure, the sign and the percentage mark"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "academic-zone-numbers",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Equations and formulas",
+              "An equation split across a line or holding a stray space",
+              "Symbols, variables, superscripts and subscripts"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "academic-zone-equations",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Technical terms",
+              "An inconsistent spelling of the same term, shown as a word-level diff",
+              "A term that repeats in the same form, even if a dictionary does not know it"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "academic-zone-terms",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-31"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
     },
     {
-      "title": "What a correction changes in the text file",
-      "body": "For a reproducible academic proofreading exercise, take three snapshots of the first paragraph. Keep the original in a separate document so you can always start again. Accept the spelling suggestion only, then choose Download accepted text (.txt). Open that file in a plain text reader. It starts “The study compared the the groups”. The repeated article survived because you left that choice pending.\n\nReturn to the editor and reject the repeated word suggestion. Download another copy. The two files in our test had the same text. That can look surprising if you expect Reject to remove the highlighted words. The button declines the proposed change, so the two articles in your input remain where they were.\n\nOn that same card choose Accept. Download once more. This time the opening reads “The study compared the groups at 12.5 mg (Lin, 2021).” Compare the rest of the file with the first snapshot. You should still see “samples was” and “attribtue”. The file records the changes you chose. For academic proofreading with a coauthor, keep a note of the decisions you still need to discuss alongside that file. The plain text alone cannot explain why you kept a flagged expression.",
+      "id": "thesis-and-manuscript-cases",
+      "title": "Thesis and manuscript cases",
+      "body": "This academic proofreader meets six manuscript situations before submission, and each one raises a different kind of false alarm.",
       "items": [
         {
-          "title": "First file",
-          "body": "The opening typo is gone. The second article is still present."
+          "title": "A dissertation chapter for a supervisor",
+          "body": "Supervisors read for argument, so your pass clears mechanical errors without flattening your voice. Work through one section at a time so a decision stays easy to find, and keep the list of accepted and rejected changes: many committees ask for a record of editing help."
         },
         {
-          "title": "Second file",
-          "body": "Reject leaves the original pair intact."
+          "title": "A journal submission before a portal deadline",
+          "body": "Journal checkers want consistent spelling, punctuation and agreement; an editor notices a reference that looks mangled. Run the pass as its own step rather than inside a last formatting sweep, then read each accepted change once. A sentence that reads cleanly but says something narrower than you meant is the change to reject."
         },
         {
-          "title": "Third file",
-          "body": "Accept removes one article. Read the words on either side of the edit."
+          "title": "A results section carrying statistics",
+          "body": "A sentence about a coefficient or a confidence interval cannot survive a punctuation fix that moves a decimal. Figures, signs and units stay whole, and any proposal that would alter a number is shown rather than applied. It matters most where a p value and a standard deviation share one sentence."
+        },
+        {
+          "title": "A paper built on field-specific terms",
+          "body": "A term your discipline spells one way and a general dictionary another should survive untouched, instrument and model names included. When it repeats in the same form through the manuscript it is held and named in the report. A term you misspell two different ways still appears as a word-level diff, because your spelling now contradicts your earlier use."
+        },
+        {
+          "title": "An abstract, a method, a discussion",
+          "body": "The parts of a thesis fail differently. An abstract has the least room for repetition and the most room for one stray comma that splits a clause. A method section is dense with units, where a false alarm costs the most to trace. A discussion runs long enough that its readability score is worth a glance, though a dense paragraph may simply hold two arguments."
+        },
+        {
+          "title": "A response letter to reviewers",
+          "body": "Reviewers quote sentences, and your reply has to show what changed. Paste the quoted sentence, follow the word-level diff change by change, then put the accepted version beside the reviewer's point. Your reply matches the text a reader will see, with no second edit arriving later."
+        },
+        {
+          "title": "A fellowship or grant application",
+          "body": "Applications are read fast and judged on clarity, so the readability score deserves a look even though the prose is short. Hold your funder's name, the call number and the page limits exactly as published: they are figures and terms, not things a checker should tidy. Then read the opening paragraph aloud once."
+        },
+        {
+          "title": "An essay marked down for mechanics",
+          "body": "When a marker's comment names commas, agreement or repetition, paste the paragraph they quoted and follow the diff change by change. Correcting only the quoted sentence usually leaves the same fault one sentence later, so widen the paste to the whole paragraph before you accept anything."
         }
-      ],
-      "id": "three-checks"
+      ]
     },
     {
-      "title": "Where to look when the editor is silent",
-      "body": "Consider “We attribute the change to Nivora [12].” After you fix the spelling, ask what comparison supports the word “attribute”. Suppose all you have is a measurement before an intervention and another one after it. A sentence describing when the reading changed makes a different claim from a sentence assigning a cause. You need to know what the study can establish before you choose between them.\n\nKeep a separate list of questions that arise during academic proofreading. Put the sentence number beside each one, quote the disputed words and name the evidence that could settle it. For the sentence above, a useful question for a coauthor would be “Does reference 12 describe a controlled comparison in this population?” A vague note such as “check reference” makes the next reader do the same detective work again.\n\nWhen a question changes the substance of the paper, resolve it in the manuscript and check the abstract and conclusion for the same claim. An abstract written early can still say that an intervention caused a change after the discussion has been revised to describe an association. Read the two sentences together and underline the verb in each.\n\nTry the same comparison with a negative result. If the abstract says that a difference was absent, find the sentence in the results that led to that wording. Did the authors actually observe equal values, or did they report uncertainty about the difference? Write the two estimates side by side before you edit the abstract. If the wording needs to change, flag it for the author and leave a record of the original phrasing.",
-      "items": [
-        {
-          "title": "Claims",
-          "body": "Circle causal verbs and check the study design."
-        },
-        {
-          "title": "Grammar",
-          "body": "Pair each subject with its verb, including across long phrases."
-        },
-        {
-          "title": "Terms",
-          "body": "Compare the first definition with the abbreviation used later."
-        },
-        {
-          "title": "Tables",
-          "body": "Read each number under its column heading."
-        },
-        {
-          "title": "References",
-          "body": "Match the quoted claim to a particular passage in the source."
-        }
-      ],
-      "id": "not-checked"
-    },
-    {
-      "title": "A workable order for a long manuscript",
-      "body": "Start academic proofreading with a stable copy. If a collaborator is still moving paragraphs, agree on a version and divide the sections by heading. Write down the first and last sentence of your section. Page numbers can move when someone inserts a figure, while those two sentences usually make the boundary easy to find.\n\nTake one complete paragraph at a time. Include the sentence that defines an abbreviation when you inspect a later use. If two paragraphs meet at a page break, read the last line above the break and the first line below it as a pair. A repeated transition or a missing introduction to a figure is easy to miss when each paragraph gets its own check.\n\nSave the abstract for a second reading after the results. Cover the body of the paper and write down the sample size, outcome and direction of change as you understand them from the abstract. Compare those notes with the results section. If the abstract describes everyone enrolled and the results describe only those who finished, check that each count has a clear label. Your academic proofreading notes should tell the next reader which denominator goes with which result.",
+      "id": "worked-examples",
+      "title": "Worked examples",
+      "body": "These four cases are what visitors ask this academic proofreader about most often, written as source sentence, proposed change and the verdict the protected-zone rule recorded.",
       "steps": [
         {
-          "title": "Freeze a copy",
-          "body": "Record the version and the headings you own."
+          "title": "A thesis sentence with a citation",
+          "body": "Input: \"The results were consistent with prior work (Smith et al., 2021).\" The pass finds no mechanical error, holds the in-text citation as a protected zone and reports the sentence clean. Nothing is annotated, and the protected list names that citation so you can confirm its style was read as written."
         },
         {
-          "title": "Review suggestions",
-          "body": "Keep the original paragraph open beside the editor."
+          "title": "A results sentence with numbers and units",
+          "body": "Input: \"Only 12 participant s were excluded because their scores fell below 2.5 standard deviations.\" This academic proofreader marks \"participant s\", offers the joined word as a word-level diff, and keeps \"2.5 standard deviations\" whole. You accept the space fix and reject anything else; the figure and its unit stay as typed."
         },
         {
-          "title": "Check meaning",
-          "body": "Resolve discrepancies with the author who supplied the data."
+          "title": "A sentence with an equation and a technical term",
+          "body": "Input: \"The coefficient α approached 0.95 for the heteroskedastic model.\" Because \"heteroskedastic\" repeats through the manuscript, the local dictionary records it as a known term and α is held as a symbol. The pass reports no change, and the protected list names both holds so you can check them before submitting."
         },
         {
-          "title": "Read across sections",
-          "body": "Compare the abstract with the final results and captions."
+          "title": "A sentence a general checker over-corrects",
+          "body": "Input: \"Table 2 shows that Group B's mean rose by 0.4 units (n = 18).\" A general-purpose checker may want to rewrite \"Group B's\" or pull the bracket apart. Here the possessive, the table number, the figure and the bracket are held, the sentence reports clean, and the finding list shows four holds rather than three edits."
+        },
+        {
+          "title": "A sentence with a repeated word",
+          "body": "Input: \"The method was the same same procedure each time.\" The repeated word is exactly what an academic proofreader looks for, so the diff offers the deletion and you accept it. A deliberate repetition for emphasis is the same finding, and rejecting it is the normal way to keep the sentence as you wrote it."
+        },
+        {
+          "title": "Running the same sentence yourself",
+          "body": "Paste that sentence into the [working tool on the home page](/) and compare the report with the verdict above: the protected list should name the same items, and the diff should offer the same changes to accept or reject. If your report differs, send us what you pasted and what you expected through the [contact page](/contact/)."
         }
-      ],
-      "id": "pass-order"
+      ]
     },
     {
-      "title": "Moving a paragraph back into the paper",
-      "body": "Use the [homepage editor](/#proofreader) with the practice passage first. If your institution restricts where you can place unpublished material, check its rules before working with manuscript text. You can practise every decision on this page with fictional material. The editor labels the exercise as a rule-based check. The [test method](/methodology/) gives you a way to examine the examples behind that kind of check.\n\nA text file is useful for comparing words during academic proofreading. A formatted manuscript also carries information in italics, superscripts, footnotes and linked citations. Bring the individual corrections back into the original document where you can preserve those features. For example, fix the transposed letters in attribute in place instead of replacing an entire sentence that ends in a citation field.\n\nAfter making the edits, use your word processor to compare the working copy with the saved original. Look for a removed space beside a reference, a lost minus sign or an unexpected change to a superscript. If you cannot explain a difference, return to the original sentence and apply just the intended correction. Read the resulting sentence once at normal speed before moving on.",
-      "id": "paste-no-upload"
-    },
-    {
-      "title": "A complete edit with an unresolved question",
-      "body": "Here is the third download from the first exercise, with the two accepted changes in place.\n\nThe study compared the groups at 12.5 mg (Lin, 2021). The samples was stored at 4 °C. We attribtue the change to Nivora [12].\n\nFor the manual part of academic proofreading, start with the subject in the second sentence. The plural “samples” takes “were” in this construction. If the source actually describes a single pooled sample, the correction would instead be “The sample was stored”. Both versions are grammatical. Check the methods before you choose. In this exercise assume there were several samples.\n\nIn the last sentence, spell the verb “attribute”. Keep the author’s choice of wording while asking for evidence about the claim. With that question still open, your working text reads as follows.\n\nThe study compared the groups at 12.5 mg (Lin, 2021). The samples were stored at 4 °C. We attribute the change to Nivora [12].\n\nThe two references use different styles on purpose. A real journal may require one style throughout. Locate the corresponding entries before converting either citation. Guessing a number for Lin would introduce an error into an otherwise cleaner paragraph.",
-      "id": "worked-example"
-    },
-    {
-      "title": "When a repeated word is correct",
-      "body": "Paste this second passage into the editor and run the check again.\n\nThe analyst had had access to the data before the review. The results were consistent with the the report [8].\n\nBoth cards in this academic proofreading example say Repeated word. Read the first sentence with a time line in mind. Access came first and the review came later. The first “had” helps form the past perfect. The second is the past participle of the verb meaning to possess. Compare “The analyst had seen the data before the review.” The word “seen” occupies the same grammatical position as the second “had” in the example.\n\nReject the proposed deletion in “had had”. In the second sentence a single article already introduces “report”, so accept the suggestion for “the the”. Read the result aloud, then count the words immediately before “access” and “report” in the download. You want two instances of “had” and one of “the”.\n\nIf a coauthor dislikes the sound of the first sentence, ask whether “The analyst had obtained access before the review” conveys the intended meaning. Obtaining access describes an event. Having access describes a state. An elegant substitution can shift the emphasis.",
+      "id": "limits",
+      "title": "What this proofreader will not do",
+      "body": "An academic proofreader cleans sentences; it makes no claim about them. Each limit below follows from the method rather than from a missing feature.",
       "items": [
         {
-          "title": "First card",
-          "body": "Keep both verbs to preserve the intended tense."
+          "title": "It does not verify a citation exists",
+          "body": "A citation is matched and left whole, never checked against a database. Whether the source you name actually says what the sentence claims is your reading's job."
         },
         {
-          "title": "Second card",
-          "body": "Remove the accidental extra article."
+          "title": "It does not check plagiarism or authorship",
+          "body": "There is no similarity index and no authorship estimate. This academic proofreader never compares your text against a corpus or scores how it was produced."
         },
         {
-          "title": "Time check",
-          "body": "Identify the earlier state and the later review."
+          "title": "It tells you which path ran",
+          "body": "The report labels a rule-only result as rule-only and shows the on-device AI label only where your device supports one. Rewriting past what rules can do is the paid cloud pass; prices and what each plan includes are on [pricing](/pricing/)."
         },
         {
-          "title": "Reference check",
-          "body": "Look up report 8 before agreeing with the comparison."
+          "title": "Where it runs",
+          "body": "The free pass runs in your browser, which is why nothing is uploaded and why no count can run out. The paid cloud pass is the one path that sends your input to the site's server, and it exists for rewriting rather than for spelling."
         }
-      ],
-      "id": "second-passage"
+      ]
     },
     {
-      "title": "Recovering a decision and signing off",
-      "body": "If you accepted the first deletion by mistake, find the card for “had had” and choose Reject. Check the accepted text again. If you already moved on to another paragraph, reopen the copy you saved before academic proofreading and compare the sentence there. Restore the missing word in the manuscript as well. Changing a decision in the browser cannot update a file you downloaded earlier.\n\nFinish with a reading of the exported manuscript in the format your reader will receive. Inspect a page containing a figure, a page with a footnote and the final page of references. Follow a figure reference from the paragraph to its caption. Make sure the label still identifies the right panel after any changes to the layout.\n\nRecord the outstanding question about Nivora separately from the completed corrections. A useful handoff might read “Fixed the spelling and agreement in paragraph three. Please verify the claim against reference 12 before submission.” That gives your colleague a specific decision to make. Once the author answers, read the revised sentence and its neighbours together. That last reading closes the academic proofreading pass on the version you actually intend to submit.",
-      "id": "recover-a-bad-suggestion"
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Questions that the sections above do not answer, about the boundaries of an academic proofread rather than about the checks themselves."
+    },
+    {
+      "id": "reading-a-report",
+      "title": "How to read the report",
+      "body": "A report arrives in three parts: what was found, what was held and what changed.",
+      "items": [
+        {
+          "title": "The readability score",
+          "body": "The score is a reading-difficulty figure for the passage you pasted, not a grade for the writing. Use it to pick out paragraphs that have run long or piled up subordinate clauses, and pair it with an average sentence length when a single number looks alarming."
+        },
+        {
+          "title": "The accepted-changes record",
+          "body": "What you accept and reject stays in the report for that session, which makes it the thing to keep next to your draft. It is a plain record of decisions rather than a second copy of the text, so use the report and your document together."
+        }
+      ]
+    },
+    {
+      "id": "working-with-long-chapters",
+      "title": "Working on a thesis chapter at a time",
+      "body": "A dissertation chapter is long, and the useful unit of work is smaller than the whole document. These three habits are what make an academic proofreader trustworthy on a chapter of this length.",
+      "items": [
+        {
+          "title": "Paste in sections, not the whole chapter",
+          "body": "Paste one section, read the report, decide, then paste the next. A shorter passage keeps the protected list short enough to actually compare against your source, and a misplaced hold in section two is easier to notice when section one was already confirmed."
+        },
+        {
+          "title": "Model your reference style once",
+          "body": "Proofread a short passage that carries at least one citation in your style first. If the citation is held whole and the sentence around it is checked normally, the rest of the chapter will behave the same way; if it is not, fix the paste before continuing."
+        },
+        {
+          "title": "Keep a personal term list in view",
+          "body": "Write down the field terms your chapter uses and the spelling you chose for each. A local dictionary picks up repeated forms as you go, and a written list is what lets you spot a term the pass treated as known when you had actually typoed it consistently."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the report looks wrong",
+      "body": "Most complaints about an academic proofreader turn out to be a pasted artefact rather than a bad check. These are the six causes worth ruling out before you write to us.",
+      "items": [
+        {
+          "title": "A finding on a term you know is correct",
+          "body": "Look at the protected list first. If the term is absent there, it probably appears only once in the passage you pasted, and the dictionary cannot confirm a word seen a single time. Paste a passage where it recurs, or review the finding and reject it."
+        },
+        {
+          "title": "A missing finding you expected",
+          "body": "The likely cause is the zone rule working as designed. A figure, a citation or a unit inside the sentence was held, and the remaining fragment was too small for the rule to fire. Widen the pasted passage by a sentence or two and check again."
+        },
+        {
+          "title": "Punctuation that changed shape on paste",
+          "body": "Some editors convert straight quotes, hyphenate line breaks or substitute a fraction glyph. If a decimal or a minus sign looks altered in the input box, the pass is reading the altered text. Retry from a plain-text paste, then compare the protected list with the original."
+        },
+        {
+          "title": "A sentence left alone for no reason you can see",
+          "body": "Open the finding rather than the summary line. It names the rule and the words it would change, and most surprises turn out to be a hold on a number, a bracket or a term that reads like an ordinary word. Reject the finding if the rule has misjudged your sentence."
+        },
+        {
+          "title": "A very long paste that stops partway",
+          "body": "Work in chapters or sections rather than the whole thesis, so a decision stays easy to trace and a paste never has to carry more than it should. Nothing about a shorter paste weakens the check; repetition and readability are measured on what you paste."
+        },
+        {
+          "title": "Text that arrives with quotation marks from a PDF",
+          "body": "Copying from a PDF often brings soft hyphens and curly quotes the original did not have. Paste through a plain-text editor first, then check the p value and the figure against the PDF before you trust the report."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Which mistakes can I reproduce in the first example?",
-      "answer": "Try “Teh” and “the the”. The editor suggested a spelling fix and removal of an article. It missed “attribtue” and the agreement error."
+      "question": "What counts as a protected zone in a thesis?",
+      "answer": "Four things: in-text citations, numbers and units, equations and formulas, and technical terms. Each is marked before a check runs, so the fix that would normally flag it is told to leave it alone. The protected list in the report names every hold, so you can review one before you submit."
     },
     {
-      "question": "Does the editor verify a citation?",
-      "answer": "Check the bibliography and the source yourself. A reference preserved in a download can still point to the wrong study."
+      "question": "Does this proofreader change my citation style?",
+      "answer": "No. It keeps a citation whole and may show a bracket or lettering fault as a change to accept or reject. It does not convert APA into Harvard or confirm that a year matches your reference list. Changing style is a formatting step, not a proofreading change."
     },
     {
-      "question": "Why is a repeated word still in my download?",
-      "answer": "A pending or rejected suggestion leaves the original wording in place. Accept the deletion if the second word is accidental."
+      "question": "Can a paid cloud pass rewrite a sentence that holds a citation?",
+      "answer": "The rewriting model receives the sentence only after its citation, figures and terms are masked, so the words around them can change while they come back exactly as you wrote them. The rephrase is still yours to accept or reject; if it narrows your meaning, reject it."
     },
     {
-      "question": "Should I keep both words in “had had”?",
-      "answer": "In the analyst example, yes. One is an auxiliary and the other carries the meaning of possession."
+      "question": "Why show a word-level diff instead of just fixing the text?",
+      "answer": "A diff shows exactly which words changed in a sentence, so you read a proposal in a second rather than re-reading a paragraph. Nothing is applied until you accept or reject it, which matters most where a technical term looks like a typo to any general checker."
     },
     {
-      "question": "What should I compare after a spelling change?",
-      "answer": "Check the corrected word, its neighbours and any nearby names, symbols, units or reference markers against your original."
+      "question": "Does this proofreader work on text that is not English?",
+      "answer": "It is an English proofreader. A sentence in another language is reported as unreadable rather than checked, and a mixed-language sentence is measured on its English parts only. That keeps a foreign-language quotation in a thesis from being marked as a spelling error."
     },
     {
-      "question": "How can I practise without using a draft?",
-      "answer": "Paste one of the fictional examples from this page. Read each suggestion and compare the accepted text with your input."
+      "question": "How do I know a check was rule-only?",
+      "answer": "The report names the path it took: a rule-only label when only the rules ran, and an on-device AI label where your device supported one. Whichever label appears, the check ran on your device. What the rules cover is listed in the methodology, and the paid cloud pass is on pricing."
     },
     {
-      "question": "Will the text file retain my citation fields?",
-      "answer": "Use the plain text file as a comparison copy. Make the edits in your manuscript to preserve fields and formatting."
+      "question": "Can I proofread a long chapter for free?",
+      "answer": "Yes. The free check runs in your browser with no sign-in and no count, so a long chapter costs nothing and stays on your device. Rewriting past what rules can do is the paid cloud pass, which sends your input to the site's server."
     },
     {
-      "question": "What if I find an unsupported conclusion?",
-      "answer": "Quote the exact claim in a comment for the author and identify the table or source that needs to support it. Review the revised claim again."
+      "question": "What does the readability score mean for a chapter?",
+      "answer": "It is a reading-difficulty figure for the passage you pasted, not a grade for the writing. Use it to find paragraphs that have run long or dense with subordinate clauses. A low score never means the argument is weak, and a high one never means the chapter is finished."
+    },
+    {
+      "question": "Can I get the changes as tracked changes in Word?",
+      "answer": "Not from this page: the result here is a report you read change by change. Word files are the path where each edit arrives as a tracked change you accept or reject in the document, and it is outside the browser check. What each paid plan includes is on [pricing](/pricing/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://aiproofreader.org/academic-proofreader/#article",
+        "headline": "Academic Proofreader for Theses and Manuscripts",
+        "description": "An academic proofreader for theses and manuscripts: protect citations, numbers, equations and technical terms, then accept or reject each fix locally.",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://aiproofreader.org/academic-proofreader/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Proofreader"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Proofreader",
+          "url": "https://aiproofreader.org/"
+        },
+        "about": "academic proofreading of theses and manuscripts"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://aiproofreader.org/academic-proofreader/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What counts as a protected zone in a thesis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Four things: in-text citations, numbers and units, equations and formulas, and technical terms. Each is marked before a check runs, so the fix that would normally flag it is told to leave it alone. The protected list in the report names every hold, so you can review one before you submit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this proofreader change my citation style?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It keeps a citation whole and may show a bracket or lettering fault as a change to accept or reject. It does not convert APA into Harvard or confirm that a year matches your reference list. Changing style is a formatting step, not a proofreading change."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a paid cloud pass rewrite a sentence that holds a citation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The rewriting model receives the sentence only after its citation, figures and terms are masked, so the words around them can change while they come back exactly as you wrote them. The rephrase is still yours to accept or reject; if it narrows your meaning, reject it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why show a word-level diff instead of just fixing the text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A diff shows exactly which words changed in a sentence, so you read a proposal in a second rather than re-reading a paragraph. Nothing is applied until you accept or reject it, which matters most where a technical term looks like a typo to any general checker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this proofreader work on text that is not English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is an English proofreader. A sentence in another language is reported as unreadable rather than checked, and a mixed-language sentence is measured on its English parts only. That keeps a foreign-language quotation in a thesis from being marked as a spelling error."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know a check was rule-only?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The report names the path it took: a rule-only label when only the rules ran, and an on-device AI label where your device supported one. Whichever label appears, the check ran on your device. What the rules cover is listed in the methodology, and the paid cloud pass is on pricing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I proofread a long chapter for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free check runs in your browser with no sign-in and no count, so a long chapter costs nothing and stays on your device. Rewriting past what rules can do is the paid cloud pass, which sends your input to the site's server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the readability score mean for a chapter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a reading-difficulty figure for the passage you pasted, not a grade for the writing. Use it to find paragraphs that have run long or dense with subordinate clauses. A low score never means the argument is weak, and a high one never means the chapter is finished."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get the changes as tracked changes in Word?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not from this page: the result here is a report you read change by change. Word files are the path where each edit arrives as a tracked change you accept or reject in the document, and it is outside the browser check. What each paid plan includes is on pricing."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -54,7 +54,7 @@ export function OfferProvider({children}: {children: ReactNode}) {
 
   const [intro, setIntro] = useState(false);
   useEffect(() => {
-    const update = () => setIntro(Date.now() <= Date.parse('2027-01-08T23:59:59.000Z'));
+    const update = () => setIntro(true);
     update();
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
@@ -70,7 +70,7 @@ export function MonthlyOffer({ part }: { part: 'amount' | 'period' | 'terms' | '
   if (part === 'cardTerms') return <>{phase === 'closed' && <strong>Coming soon. </strong>}{terms}</>;
   if (part === 'terms') return <>{phase === 'closed' && <strong>Coming soon. </strong>}{terms}</>;
   if (phase === 'checking') return <span role="status" aria-busy="true">Checking availability…</span>;
-  return <>{phase === 'error' && <CheckFailure />}<p>{phase === 'closed' && 'Checkout is currently unavailable. '}Monthly Pro includes 40 cloud editing chunks per month and Word tracked-changes export. {terms} Cancel via Pricing → Manage subscription before renewal. <a href="/pricing/">Compare paid plans</a>.</p></>;
+  return <>{phase === 'error' && <CheckFailure />}<p>{phase === 'closed' && 'Checkout is currently unavailable. '}Monthly Pro includes 100 cloud edit passes a month. {terms} Cancel via Pricing → Manage subscription before renewal. <a href="/pricing/">Compare paid plans</a>.</p></>;
 }
 
 function CheckFailure() {

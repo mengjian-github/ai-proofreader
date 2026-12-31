@@ -33,8 +33,9 @@ function localDictionary(): string[] {
 function suggestionLabel(item: Suggestion, ui: UiStrings) {
   if (item.kind === "repetition") return ui.repeatedWord;
   if (item.kind === "spacing") return ui.doubleSpace;
-  if (item.kind === "punctuation") return ui.spaceBeforePunctuation;
+  if (item.kind === "punctuation") return ui.punctuationLabel;
   if (item.kind === "sentence") return ui.longSentence;
+  if (item.kind === "grammar") return ui.grammarPattern;
   return ui.spellingCorrection;
 }
 
@@ -49,6 +50,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [report, setReport] = useState<ProofreadResult | null>(null);
+  const [shortText, setShortText] = useState(false);
   const [decisions, setDecisions] = useState<Record<SuggestionId, Decision>>({});
   const [filter, setFilter] = useState<Filter>("all");
   const [view, setView] = useState<View>("clean");
@@ -85,6 +87,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     const count = countWords(value);
     setText(value);
     setReport(null);
+    setShortText(false);
     setDecisions({});
     setPhase(count > maxWords ? "error" : count ? "ready" : "idle");
     setStatus(count > maxWords ? ui.textTooLong : "");
@@ -114,10 +117,27 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   }
 
   function runCheck() {
-    if (!ready || phase === "working") {
-      setPhase(words > maxWords ? "error" : phase === "result" ? "result" : "idle");
-      setStatus(words > maxWords ? ui.textTooLong : ui.enterText);
+    if (phase === "working") return;
+    if (words === 0) {
+      setPhase("error");
+      setStatus(`${ui.emptyError} ${ui.enterText}.`);
       inputRef.current?.focus();
+      return;
+    }
+    if (words > maxWords) {
+      setPhase("error");
+      setStatus(ui.textTooLong);
+      return;
+    }
+    if (words < 3) {
+      setShortText(true);
+      setReport({ suggestions: [], protectedRanges: [], words, sentences: 0 });
+      setDecisions({});
+      setFilter("all");
+      setView("clean");
+      setPhase("result");
+      setStatus("");
+      window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
       return;
     }
     const token = ++runRef.current;
@@ -198,7 +218,11 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   const sourceOptions = (
     <div className="proof-drop-row">
       <p className="proof-helper" id="proofreader-helper">{ui.pasteHint}</p>
-      <button type="button" className="proof-text-action" data-action="sample" onClick={chooseSample}>{ui.sample}</button>
+      <button type="button" className="proof-text-action" data-action="sample"
+              data-shipsite-example onClick={chooseSample}>{ui.sample}</button>
+            <span className="proof-sample-credit" data-shipsite-example-credit>
+              {ui.sampleCredit}
+            </span>
       <label className={`proof-file-button${dragging ? " is-dragging" : ""}`}>
         {ui.fileButton}
         <input
@@ -223,7 +247,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   return (
     <div
       className="proof-tool"
-      data-capability="local-academic-proofreader"
+      data-capability="proofread-academic-text"
       data-operation="tool-spec"
       data-state={phase === "ready" ? "idle" : phase}
       data-shipsite-sample={text.trim() === SAMPLE_TEXT ? "" : undefined}
@@ -252,8 +276,9 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           className="ss-primary proof-primary"
           type="button"
           data-action="run"
+              aria-disabled={phase === "working" ? "true" : undefined}
           data-jtbd-action="run"
-          aria-disabled={!ready || phase === "working"}
+          data-ready={ready && phase !== "working" ? "true" : "false"}
           aria-busy={phase === "working"}
           onClick={runCheck}
         >
@@ -262,7 +287,16 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
         <p className="proof-count">{ui.localNote}</p>
       </div>
 
-      {report ? (
+      {report && shortText ? (
+        <div className="proof-result" data-tool-output data-state="result" ref={resultRef}>
+          <div className="proof-result-head">
+            <div className="proof-result-title-row">
+              <h3>{ui.resultTitle}</h3>
+            </div>
+          </div>
+          <p className="proof-status" role="status">{ui.textTooShort}</p>
+        </div>
+      ) : report ? (
         <div className="proof-result" data-tool-output data-state="result" ref={resultRef}>
           <div className="proof-result-head">
             <div className="proof-result-title-row">
@@ -314,7 +348,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
                           <span className="proof-decision">{decision === "accepted" ? ui.statusAccepted : decision === "rejected" ? ui.statusRejected : ui.pending}</span>
                         </div>
                         <p className="proof-suggestion-reason">{item.reason}</p>
-                        <div className="proof-diff"><del>{item.original}</del><ins>{item.replacement}</ins></div>
+                        <div className="proof-diff"><del>{item.original}</del><span className="proof-arrow"> → </span><ins>{item.replacement}</ins></div>
                         <div className="proof-suggestion-actions">
                           <button type="button" data-action="accept" aria-pressed={decision === "accepted"} onClick={() => decide(item.id, "accepted")}>{ui.accept}</button>
                           <button type="button" data-action="reject" aria-pressed={decision === "rejected"} onClick={() => decide(item.id, "rejected")}>{ui.reject}</button>
@@ -349,12 +383,12 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
           )}
 
           <div className="proof-analysis">
-            <p><strong>{ui.readability}</strong> {report.words} {ui.words}, {report.sentences} {ui.sentences}, {report.suggestions.filter(item => item.kind === "sentence").length} {ui.longSentences}.</p>
+            <p><strong>{ui.readabilityTitle}</strong> {report.words} {ui.words}, {report.sentences} {ui.sentences}, {report.suggestions.filter(item => item.kind === "sentence").length} {ui.longSentences}.</p>
             {protectedText.length ? <p><strong>{ui.protectedTitle}</strong> {protectedText.join(" ")}</p> : null}
           </div>
         </div>
       ) : null}
-      <p className={phase === "error" ? "proof-error" : "proof-status"} role={phase === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
+      <p data-tool-status className={phase === "error" ? "proof-error" : "proof-status"} role={phase === "error" ? "alert" : "status"} aria-live="polite">{status}</p>
     </div>
   );
 }

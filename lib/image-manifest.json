@@ -1,4 +1,20 @@
 {
+  "/images/manuscript-marked-up.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/manuscript-marked-up.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/manuscript-marked-up.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/protected-proof-brackets.png": {
     "width": 1100,
     "height": 420,

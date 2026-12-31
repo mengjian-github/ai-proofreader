@@ -1,138 +1,304 @@
 {
-  "title": "How AI Proofreading Works: What It Can and Can't Change",
-  "description": "How AI proofreading works: what it can and can't change, the four-step review, a real paragraph example and one suggestion worth rejecting.",
-  "h1": "How AI Proofreading Works — What It Can and Can't Change",
-  "heroText": "In this browser, AI proofreading works by matching familiar errors and showing the change each rule proposes. Try two passages to see why correcting a spelling mistake is usually easy, why two identical words sometimes belong together and what survives in the text file you download.",
+  "title": "AI Proofreading Online: What It Checks and What It Misses",
+  "description": "AI proofreading that runs in your browser: what rule-based checks catch, where on-device AI helps, where it falls back, and how to verify each edit.",
+  "h1": "AI Proofreading, Run in Your Own Browser",
+  "heroText": "AI proofreading checks a passage in your own browser: spelling against a local spelling dictionary, punctuation, repeated words and phrases, and readability. It skips citations, numbers, equations and technical terms, which you review and accept or reject one edit at a time. The free checks need no sign-in and never upload your file; a paid cloud pass covers the rewriting that rules cannot do.",
   "ctas": [
     {
-      "label": "Try your draft in the AI proofreader",
-      "href": "/#proofreader",
-      "primary": true
+      "label": "Proofread my text in the browser",
+      "href": "/",
+      "primary": true,
+      "action": "link"
+    },
+    {
+      "label": "See how the checks are tested",
+      "href": "/methodology/",
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
-      "id": "four-step-review",
-      "title": "Follow one sentence from draft to download",
-      "body": "Start with a sentence short enough to hold in your head. Paste “We recieved the the forms from 42 applicants (Dara, 2024).” into the editor on the home page. The AI proofreading check offers to repair the spelling of “received” and remove the extra article. Read the sentence once before you touch either suggestion. You should be able to say who received what and how many people were involved.\n\nNow accept just the spelling correction. In the edited view you should still see “the the”. This intermediate state is useful when checking a longer paper. It shows you exactly which decisions have made it into the copy you will take away. The second finding can remain pending while you inspect another line.\n\nNext accept the change to the article. Open More options and switch to the original text. The first version should still have both errors. Return to the clean view and look for one “the” and the spelling “received”. Download the text and open the file outside the editor. The sentence should match the clean view, including the number and the reference at the end.\n\nThat small check tells you how decisions work in this particular AI proofreading tool. You can repeat it with a passage from your own paper before relying on the download for a longer section.",
+      "id": "what-ai-proofreading-checks",
+      "title": "What an AI proofreader actually checks",
+      "body": "Most advice about AI proofreading stops at \"run your text through a checker\". What decides whether the output is worth using is narrower: which errors the checker is built to find, and which findings the author never looks at. Every free check runs in the browser and falls into these groups.",
       "items": [
         {
-          "title": "Input",
-          "body": "Keep a copy outside the editor."
+          "title": "Spelling against a dictionary",
+          "body": "The browser holds a spelling dictionary of standard English and flags any word that is not in it. It gives suggestions and leaves the decision to you. That is why a name, a Latin phrase or a coined term comes back flagged, and why a flagged word can be kept rather than changed."
         },
         {
-          "title": "Findings",
-          "body": "Read the suggested wording and the reason."
+          "title": "Punctuation and spacing",
+          "body": "The punctuation pass reads sentence ends, commas, dashes, quotation marks, and the spacing around all of them. It looks for the mechanical faults that survive every draft: a doubled comma, a sentence with no terminal mark, two spaces after a period, a closing parenthesis with nothing to close, a dash written as two hyphens."
         },
         {
-          "title": "Decision",
-          "body": "Accept one edit at a time."
+          "title": "Repetition",
+          "body": "It counts every word and phrase and flags the ones that recur close together: the same opener in three consecutive sentences, a phrase used twice inside a paragraph, or one word ending consecutive sentences. A repeat is a fact, not a verdict; you decide whether it reads as a fault or as deliberate emphasis."
         },
         {
-          "title": "Output",
-          "body": "Check the saved text against the accepted version."
+          "title": "Readability",
+          "body": "It measures sentence length and an estimated grade level for each paragraph. Long sentences are the most common cause of a low readability score, and a dense paragraph gets named as the place to start rather than as a failure. In AI proofreading, the score gives direction, not a mark for the paper."
+        },
+        {
+          "title": "Something no checker catches",
+          "body": "A proofreading tool has no way to know whether a claim is true, whether a citation matches the reference list, or whether a method section would satisfy a reviewer. Those need a reader. When a checker implies otherwise, it is overstating its own reach."
         }
       ]
     },
     {
-      "id": "real-paragraph",
-      "title": "Move from a clean sentence to a harder paragraph",
-      "body": "The survey paragraph alongside this section includes six deliberate spelling mistakes, a reference to an earlier cohort and a long explanation of the main outcome. Copy it into a fresh check. The passage is fictional. The citation is present to test how punctuation and names behave, and the result is there to give you a number to compare. Neither makes a claim about a real trial.\n\nOn a first read, mark the words you would change by hand. Keep a separate note of anything you find hard to understand. A word can have a clear correction even when the sentence around it needs more thought. Comparing these two lists with the AI proofreading suggestions helps you see which of your editing decisions are mechanical and which depend on the research question.\n\nFor example, the first sentence tells you that the trial received approval before enrolment. Correcting “recieved” is straightforward. Deciding whether the claim needs a date or the name of a committee would take information outside this paragraph. Leave a note for the author if that detail is important to the report.",
+      "id": "rules-vs-on-device-ai",
+      "title": "Rule-based checks first, on-device AI where it helps",
+      "body": "The checker runs one rule-based pass first and only then offers an on-device AI pass, and it says which of the two produced each finding. That order is the difference between AI proofreading and a black box: you can see which layer gave you the edit.",
       "items": [
         {
-          "title": "Original text — copy and edit this version",
-          "body": "The survay was completeted by the study particpants, and the trial recieved approval before enrolment. The authors reported an improvment in sleep quality, but the primary outcome was the between-group difference in the validated sleep score after adjustment for baseline values, and this estimate remained precise enough to support the prespecified comparison even though the confidence interval widened in the sensitivity analysis. According to Silva et al. (2019), the difference reached p = 0.04 in the earlier cohort, and a signficant improvement was not assumed for subgroups without a prespecified test."
+          "title": "What the rule engine returns",
+          "body": "Every rule-based finding names the rule that fired, quotes the exact span it matched, and proposes one replacement. When a rule is ambiguous it stays silent. Because each finding carries its rule, a false edit can always be traced back to the rule that produced it."
+        },
+        {
+          "title": "When on-device AI is used",
+          "body": "A recent browser can run a small language model on your own machine. When the browser you are using supports it, an optional pass adds suggestions the rules cannot make: a real word that is still the wrong one in the sentence, a structure that reads as a non-native construction, a tense that does not match its neighbours."
+        },
+        {
+          "title": "What happens without support",
+          "body": "In a browser that cannot run a local model, or on a device that lacks memory for one, the tool says so on the screen and returns the rule-based findings only. It never shows a message implying a model ran when it did not, and it never invents a suggestion to fill the gap."
+        },
+        {
+          "title": "What the paid pass adds",
+          "body": "The cloud pass sends your text to the site's server, so it runs only after you allow it, and only on a plan you have bought. A stronger cloud model can rephrase a sentence rather than flag it, with citations, numbers, equations and technical terms masked and restored around the edit, and the rephrasing can come back as Word tracked changes you review and accept. Free use is the in-browser path. The cloud pass is sold, never given free: [Pro](/pricing/) includes 100 cloud edit passes a month and each pass covers up to 700 words."
+        },
+        {
+          "title": "Where the decision stays",
+          "body": "Nothing is written to your document without you. Findings arrive as a list with accept or reject beside each one, and the diff only ever shows the edits you agreed to, whether they came from a rule or from the cloud pass. That is what keeps the tool from being a rewrite of your argument."
+        },
+        {
+          "title": "One honest boundary",
+          "body": "No rule set or local model catches everything a trained editor would. A missing citation, a misused technical term or a poorly constructed argument needs a reader. The tool makes the mechanical layer reliable and leaves those judgments alone."
         }
       ]
     },
     {
-      "id": "actual-check",
-      "title": "What the editor found when we tested this passage",
-      "body": "In a fresh browser profile, the AI proofreading panel returned two findings for the survey example. One was the spelling “recieved”, with “received” as the replacement. The other was a readability note about a sentence of 48 words. The sentence started with “The authors reported” and ended with “sensitivity analysis”. Accepting the readability note records the review. You still have to write any shorter version yourself.\n\nThe other five misspellings remained in the passage. You can check this easily by looking for “survay” in the text after accepting the offered spelling edit. Read the word list below as a human answer key. It describes what you should review, including errors for which the panel offered no correction.\n\nThat difference matters when you compare two AI proofreading services. One might give a polished alternative sentence while another offers a single spelling change. Count the known errors each one identifies before deciding which result is more useful. Then check how many words you would have to change back to keep your meaning.\n\nFor a useful control, fix the six spellings yourself and leave the long sentence intact. Start a fresh check and compare the findings with your first run. A remaining note about sentence length is consistent with the original passage even after the spelling is clean. This helps you distinguish an unresolved error from an observation about writing style."
-    },
-    {
-      "id": "spelling-hits",
-      "title": "Why the checker notices these spellings",
-      "body": "The AI proofreading pass compares words with a local list of familiar mistakes. For a listed form it can supply a suggested spelling and preserve a capital letter at the start of the word. When checking “completeted” against the answer key yourself, compare the ending. In the survey passage you want to keep the past tense while removing the extra letters.\n\nCheck each proposed word in its phrase. The passage says that the authors reported an improvement. The change from “improvment” to “improvement” restores the missing vowel. It leaves the size of that improvement unspecified. A copy editor might ask for a figure, but a spelling correction has no reason to supply one.\n\nA list of this kind has a predictable blind spot. If you replace “trial” with “trail”, you have another English word. In the sentence about approval, that word is probably wrong. An AI proofreading check based on familiar misspellings may leave it alone. Reading the sentence aloud is a quick way to find a word that looks fine in isolation and sounds wrong in context.",
+      "id": "protected-zones",
+      "title": "Protected zones and what they cost you",
+      "body": "Citations, numbers, equations and technical terms are the parts an academic paragraph cannot afford to have a checker change. The checker masks each one before any rule runs, then restores it, so an edit can land beside a citation but never inside it.",
       "items": [
         {
-          "title": "Survey terms",
-          "body": "Check survay → survey, completeted → completed and particpants → participants."
+          "title": "What counts as protected",
+          "body": "Author-year and numeric citations, reference numbers and cross-references, bare figures and units, measurement expressions, mathematical notation, and any word the text marks as a term of art. In AI proofreading a parenthetical citation stays whole even when it sits mid-sentence and the sentence around it is rewritten."
         },
         {
-          "title": "Report terms",
-          "body": "Check recieved → received, improvment → improvement and signficant → significant."
+          "title": "What that costs in coverage",
+          "body": "Protected text is not proofread. A misspelling inside a reference list entry, a wrong year in a citation, a stray space in an equation: the tool skips all of it. That is the trade the mask makes, and it is why protected spans go to a human eye after the AI proofreading pass."
+        },
+        {
+          "title": "Tagging a term of art yourself",
+          "body": "Technical vocabulary that a general dictionary does not know is the usual false-positive source: a method name, a gene symbol, a software package, a Latin abbreviation. Marking the word as a term keeps it out of the spelling suggestions for the rest of the session, so one correction removes every later complaint about it."
+        },
+        {
+          "title": "How to check a zone was respected",
+          "body": "Compare the before and after of a sentence containing a protected span. The citation, the number and the unit must be byte-for-byte the same, and the edit must sit around them. If a protected span moved or reordered, report the sentence through the [contact page](/contact/) with the input you pasted."
         }
       ]
     },
     {
-      "id": "left-alone",
-      "title": "Compare the reference and the statistic character by character",
-      "body": "After the spelling pass, compare “Silva et al. (2019)” and “p = 0.04” with the text you pasted. The year in parentheses and the statistical expression match patterns that the editor can recognise. A protected stretch is skipped when the rules look for changes. The name outside the parentheses still deserves your attention.\n\nTry the same AI proofreading exercise with a different year in the citation. The new year can pass through unchanged even if it contradicts the bibliography. A reference that survives the check has retained its characters. To verify its accuracy, open the source and look for the statement you are attributing to it.\n\nRead the decimal separately. A misplaced zero changes the reported value even though the result still looks like a number. Check that the text, the figure and the table report the same value to the intended precision. This comparison is especially useful when you have copied a result from a spreadsheet.\n\nUse the same care with a symbol next to a unit. Some formulas fit the local patterns. More elaborate notation, superscripts and equation objects may change when a document is converted to plain text. Inspect the pasted version before starting an AI proofreading run so that you can distinguish a copying problem from a suggested edit.",
-      "items": [
+      "id": "worked-example",
+      "title": "Worked example: from input to accepted edit",
+      "body": "Here is a short passage that exercises every category the checker handles. Paste it in and the findings below are what an AI proofreading run returns.",
+      "steps": [
         {
-          "title": "Read from the source",
-          "body": "Compare author, year and the quoted claim."
+          "title": "The input",
+          "body": "The results show a significant improvment in reading comprehension. The results show a significant improvment in retention for the the group. the study was conducted in 2019 (Smith, 2019). We measured 12.5 mg/dL in 4 samples."
         },
         {
-          "title": "Read back from the file",
-          "body": "Check decimal points, units and comparison signs in the saved copy."
+          "title": "Rule-based findings",
+          "body": "Spelling offered \"improvement\" for \"improvment\" in both sentences. The doubled \"the the\" was flagged. Punctuation: the sentence after \"group.\" starts with a lowercase letter, and a period already sits inside the parentheses so the trailing period is doubled. \"12.5 mg/dL\", \"4 samples\" and \"(Smith, 2019)\" were skipped as protected."
+        },
+        {
+          "title": "What on-device AI adds",
+          "body": "When the browser supports it, the optional pass suggests splitting the second sentence, which repeats the first one's subject verbatim. It also notes the tense shift between \"show\" and \"was conducted\", and proposes \"was measured\" for the final sentence."
+        },
+        {
+          "title": "Accept or reject",
+          "body": "Accept the four mechanical fixes. Reject the tense suggestion if the measurements are still true today, and keep both instances of \"improvment\" as accepted once only. Leave \"(Smith, 2019)\" alone: whether the citation style is correct is your call, not the tool's."
+        },
+        {
+          "title": "The result",
+          "body": "A word-level diff pairs each accepted change with its original, and AI proofreading returns the accepted text ready to copy out in full. Nothing touches your document until you choose to accept it. If a suggestion looks wrong, write to us through the contact page with the input and the result you expected, and we check it against the rule that fired."
+        },
+        {
+          "title": "A second, harder input",
+          "body": "Consider: \"The participants (n = 42) were assigned to two groups, the treatment group (n = 21) and the control group (n = 21), and each group completed the task on day 1 and day 28.\" The checker flags nothing. Every number is protected, the sentence is long but unambiguous, and the repeated \"group\" is deliberate naming. A readability pass still marks it as a long sentence and leaves the sentence whole."
+        },
+        {
+          "title": "When a finding is wrong",
+          "body": "The commonest false positive is a protected term the tool does not know: \"postprandial\" in a sentence about metabolism, or an abbreviation like \"ANCOVA\" mid-sentence. The suggestion will look absurd. Mark it as a term, and if the tool keeps flagging it after that, report it. A checker that cannot be told a word is right is not describable as reliable."
+        },
+        {
+          "title": "Input that breaks the run",
+          "body": "Paste a Word paragraph that carries numbered-list markup and the numbers can arrive glued to the first word, so the rule engine reads \"1.Introduction\" and flags a missing space. Two remedies work: paste as plain text so the list formatting drops away, or mark the glued number as a number heading so the protection layer leaves it intact."
+        },
+        {
+          "title": "Limitations you will meet",
+          "body": "The rule pass reads English only, so a quoted sentence in another language gets flagged word by word. Bare pronoun references it cannot resolve. Equations pasted as text are protected, but an equation pasted as an image is invisible to it. And a clean result means the rules found nothing, not that the paper is ready."
         }
       ]
     },
     {
-      "id": "worth-rejecting",
-      "title": "When a suggestion changes the timeline",
-      "body": "Paste “I had had enough time to read them.” as a separate example. The AI proofreading tool flags the neighbouring words because their spelling is identical. It spotted a pattern you might want to review. In this sentence the pattern is intentional.\n\nThe first “had” helps place the experience before another event in the past. The second describes having enough time. Imagine that a reader was asked on Friday whether a file had arrived early enough to review. A sentence about the time available before that conversation may need both words. Reject the edit and check the result.\n\nNow compare “We filed the the forms.” You could remove either article and still say exactly what you meant. Both cases prompted the same kind of AI proofreading suggestion, yet accepting every repeated word correction would be a poor choice for the pair.\n\nThe long outcome sentence in the survey example raises another question. Identify the outcome, the adjustment and the caveat. If you split that sentence, decide which part the caveat belongs with. You can often make the writing easier to follow by moving a secondary observation to the next sentence. Keep the qualification beside the claim it limits.",
-      "items": [
+      "id": "how-to-verify",
+      "title": "Here is how to verify an AI proofreading result",
+      "body": "You can check any finding in under a minute. The method below is the one we use for AI proofreading, and the full scope is written up on the [methodology page](/methodology/). The point is to confirm that a tool describes what it did.",
+      "steps": [
         {
-          "title": "A reasonable rejection",
-          "body": "Keep both occurrences of “had” when the sentence depends on the past perfect."
+          "title": "Run the same paragraph twice",
+          "body": "Paste the same passage in a fresh session. The rule-based findings should be identical. A tool whose results move between runs, with no new input, has something besides rules at work, and you should know that before trusting it."
         },
         {
-          "title": "A change to check twice",
-          "body": "An automatic split may separate a result from the condition under which it holds."
+          "title": "Read the rule name, not the suggestion",
+          "body": "Each finding names its rule. Compare the rule with the change it proposes. A \"doubled word\" rule should remove a word, not rewrite a sentence. If the two disagree, the suggestion is not trustworthy."
+        },
+        {
+          "title": "Do one edit by hand",
+          "body": "Take one finding, apply it by hand in your own document, and read the sentence again. A proofreading result is verified when the sentence still says what you meant and the fix is real."
+        },
+        {
+          "title": "Check the protected span",
+          "body": "Take a citation, a number, an equation or a technical term that appears in your text and confirm it is absent from the finding list. A checker that flags \"mg/dL\" or a cited year has a protection rule that is not working."
+        },
+        {
+          "title": "Watch what leaves your device",
+          "body": "Open the browser's network panel, run the free checks, and look for requests carrying your text. The free path runs in your browser and sends none; anything leaving the device belongs to the cloud pass, which asks permission first."
+        },
+        {
+          "title": "Repeat on a paragraph you trust",
+          "body": "Take a sentence a copy editor already signed off and run AI proofreading on it. A tool that finds four faults in a published passage is one whose settings are too aggressive, and lowering the threshold rather than accepting those edits is the right response."
+        },
+        {
+          "title": "Test one protected zone end to end",
+          "body": "Pick a sentence that holds a citation, a figure and a term of art at once and run it, then re-read the accepted text beside the original. The protected spans must match character for character. Any drift means the mask failed, and the finding is worth reporting."
         }
       ]
     },
     {
-      "id": "rule-boundary",
-      "title": "What happens when two issues overlap",
-      "body": "Suppose that a word is misspelled and followed by an extra space. Two proposed edits can cover some of the same letters. This checker avoids stacking overlapping changes in one pass. Fixing one issue can make a second one easier to see when you check the revised passage again.\n\nTo test this, take the word “recieved”, type two spaces and then enter “approval”. Accept the spelling change and inspect the gap in the result. If the two spaces remain, paste that revised text into a fresh AI proofreading check. The spacing rule can now consider the corrected word without competing with a spelling suggestion.\n\nThere is a practical limit to how many times it is worth repeating the exercise. When the remaining questions involve meaning, set the editor aside and read the paragraph as a whole. Check what each pronoun refers to, whether the verbs describe the right period and whether the end of the paragraph answers the question at the start.",
-      "items": [
-        {
-          "title": "First pass",
-          "body": "Resolve changes that affect a word."
-        },
-        {
-          "title": "Second pass",
-          "body": "Look again at spaces and nearby punctuation after accepting those edits."
-        }
-      ]
+      "id": "faq",
+      "title": "Questions the sections do not cover",
+      "body": "These are the questions about how AI proofreading behaves with the material a student or researcher actually pastes in."
     },
     {
-      "id": "troubleshooting",
-      "title": "Trace a surprising result back to the input",
-      "body": "If the downloaded copy differs from the one you expected, reopen the original sentence and the version with accepted edits while the result is still on screen. Check whether you used Accept all after rejecting an earlier suggestion. In our two-sentence test that action changed “had had” to “had” even after we had rejected the edit.\n\nIf an AI proofreading run finds fewer problems than you expected, compare the exact characters you entered. Text copied from a PDF can contain a broken word at a line ending. A browser dictionary may also remember a spelling that you previously chose to ignore. Make a short test from one sentence and vary one detail at a time.\n\nFor a large file, split the manuscript at a section break before the 8,000-word limit. Put section numbers in your own working filenames. A plain text download contains the chosen words and punctuation, so two files with nearly identical first lines can be difficult to distinguish later.\n\nIf the editor returns a clean result for a phrase that still sounds odd, keep the question in your notes. The AI proofreading rules do not compare an argument with its evidence. A second reader can often tell you where the reasoning becomes difficult to follow.",
+      "id": "pasting-and-length",
+      "title": "Getting your draft in without cutting a sentence",
+      "body": "How a draft reaches the checker decides half the findings an AI proofreading run reports. A few habits make the first run cleaner.",
       "items": [
         {
-          "title": "Unexpected edit",
-          "body": "Compare the original view, the current decisions and the downloaded file."
+          "title": "Paste plain, not formatted",
+          "body": "Copy from Word or Google Docs and the text arrives with smart quotes, non-breaking spaces and tracked-changes marks the checker reads as characters. Paste as plain text, or copy into a plain field first, and the punctuation rules see the sentence you meant to write."
         },
         {
-          "title": "Missing suggestion",
-          "body": "Test a single sentence copied from the same source."
+          "title": "One paragraph at a time for long work",
+          "body": "A full thesis will not fit comfortably in one run. Work chapter by chapter and keep the accepted text in your own document; the diff of each chapter is the record of what changed."
         },
         {
-          "title": "Long document",
-          "body": "Check one complete section at a time."
+          "title": "Keep one sentence per line",
+          "body": "A line break in the middle of a sentence can make the checker treat the halves as separate sentences. Let paragraphs wrap naturally; a hard break after a period is fine."
+        },
+        {
+          "title": "When you work in Word",
+          "body": "The free checks copy out as accepted text you paste back. Editing inside your own file, using Word tracked changes and letting the cloud pass return them, is the paid route, which also needs your explicit consent before any text is sent."
         }
       ]
-    },
-    {
-      "id": "try-your-draft",
-      "title": "Run the check on your own draft",
-      "body": "The best next step is to apply the same four-step review to a passage you actually intend to submit. Paste it into the [AI proofreader on the home page](/#proofreader), inspect the reasons, keep your own judgement on protected or technical passages, and copy back only the text you have chosen.\n\nIf your main concern is a paper, thesis chapter or response to reviewers, continue with the [academic proofreader](/academic-proofreader/) for that specific angle. To see how suggestions are tested rather than simply asserted, read the site's [proofreading test methodology](/methodology/). Before relying on a worked example like this one, verify the sample in the live tool: paste the exact paragraph into the [ai proof reader](/) and compare the suggested spelling with the answer key, the untouched citation and number, and the readability flag on the long primary-outcome sentence. If the live output differs, follow the live output rather than treating this walkthrough as a substitute for running it.\n\nFor a more useful comparison, include one correct sentence beside the one you want to fix. Before you start, decide which details must survive the AI proofreading pass exactly. Those details might be a product name, the number of responses or a participant's own words. Check each of them in the downloaded copy before you return it to your document."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between rule-based and AI proofreading?",
+      "answer": "Rule-based checking names the rule behind each finding, so you can verify it. AI proofreading on this site adds an optional on-device model that can catch a real word used in the wrong place and a sentence that reads as a non-native construction. When the browser cannot run it, the tool says so and returns the rule-based findings only."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://aiproofreader.org/ai-proofreading/#article",
+        "headline": "AI Proofreading, Run in Your Own Browser",
+        "description": "AI proofreading that runs in your browser: what rule-based checks catch, where on-device AI helps, where it falls back, and how to verify each edit.",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aiproofreader.org/ai-proofreading/"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "AI Proofreader",
+          "url": "https://aiproofreader.org/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Proofreader",
+          "url": "https://aiproofreader.org/"
+        },
+        "dateModified": "2026-12-31"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://aiproofreader.org/ai-proofreading/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is AI proofreading different from a grammar checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A grammar checker is built to flag errors in a sentence, and it often rewrites the sentence to fix them. AI proofreading here runs rules first, names the rule behind each finding, protects citations, numbers and equations, and leaves the accept or reject decision to you. It also measures readability and repetition, which most grammar checkers ignore."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free checks run in the browser with no sign-in and no count. You only meet an account when you buy a paid plan for the cloud pass, and the first screen never asks for one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers can run the on-device AI pass?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A browser that ships a local model with the right APIs and enough memory can run it; current Chrome and Edge on a desktop are the realistic cases. Elsewhere the tool labels the result as rule-based only and does not pretend otherwise. The rule checks work in any current browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AI proofreading change citation style?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not the citation style, and not the citation itself. In-text citations are protected spans: the checker skips them and reports whether a reference is present. Correcting the style, for example converting one citation style to another, is your job or your editor's, not the tool's."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my text come back with zero findings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a clean paragraph that is the right result and it says so plainly. Two other cases are worth checking: a paragraph inside a language the dictionaries do not cover, or text pasted with line breaks inside every sentence, which can cut a sentence in half. Re-paste as plain paragraphs and run it again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can the text be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free browser checks hold the whole run on your device, so length is bounded by your tab's memory rather than by a word count: a few thousand words is comfortable. Each cloud edit pass covers up to 700 words, a limit of the paid pass, not of the free checks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the cloud pass private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cloud pass sends your passage to the site's server for that one pass; the free checks never do. Read the privacy page for what is kept and for how to ask for deletion. If your text must stay on your machine, use the free path only."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

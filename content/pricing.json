@@ -1,222 +1,204 @@
 {
-  "title": "AI Proofreader Pricing — Free & Pro Plans",
-  "description": "Proofread free in your browser. Compare Pro monthly and annual pricing with the one-time Thesis Pass, including cloud editing limits and renewal terms.",
-  "h1": "AI Proofreader pricing",
-  "heroText": "The plans are for individual authors polishing papers before submission. The free plan covers everyday language checks on your device; the paid plans add deeper cloud editing and Word tracked changes for the weeks before a deadline.",
-  "ctas": [],
+  "title": "AI Proofreader Pricing — Free In-Browser Checks, Paid Cloud Edit",
+  "description": "Free checks run on your device with no sign-in and no count. Pro costs $9.95 a month for 100 cloud edit passes; Studio costs $19.95 for 400. Compare and pick a plan.",
+  "h1": "Pricing",
+  "heroText": "The plans are for writers who need more than rules can give: a second reading of long academic text that rewrites weak sentences without touching citations, numbers or terms. The free checks on your device stay free, and the paid plans add cloud edit passes.",
+  "ctas": [
+    {
+      "label": "Compare the plans",
+      "href": "#plans",
+      "primary": true,
+      "action": "link"
+    }
+  ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan starts from the same local engine, and no plan asks you to sign in before you have used the tool. Prices below are what you pay; the table underneath shows what actually separates them.",
+      "body": "Each paid plan is a set number of cloud edit passes a month. A pass takes one piece of text up to 700 words and returns an edited version with citations, numbers, equations and technical terms restored.",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "Check spelling, punctuation, repetition and readability locally. Accept or reject edits. Citations and numbers are protected. No account needed. Up to 30 documents/month, 8,000 words each."
+          "title": "Free — $0 a month",
+          "body": "Rule-based checks, your spelling dictionary and the readability score run in your browser, with no sign-in and no count. Nothing you paste is uploaded. Free use includes no cloud edit passes; they are sold on the paid plans only."
         },
         {
-          "title": "Pro — $9.95 /month",
-          "body": "40 cloud editing chunks a month, Word tracked-changes export, and your text is deleted after each cloud pass."
+          "title": "Pro — $4.95 first month, then $9.95 a month",
+          "body": "The intro offer is $4.95 for the first month for new customers only, then $9.95/mo. 100 cloud edit passes a month. The Pro yearly plan is $99 a year, 100 cloud edit passes a month."
         },
         {
-          "title": "Pro yearly — $8.29/mo equivalent",
-          "body": "40 cloud editing chunks a month and Word tracked-changes export. Billed yearly, not monthly."
+          "title": "Studio — $19.95 a month",
+          "body": "400 cloud edit passes a month for a thesis or a stack of chapter drafts. The Studio yearly plan is $199 a year, 400 cloud edit passes a month."
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Choose Pro",
+          "href": "/pricing/?plan=pro",
+          "primary": true,
+          "action": "checkout",
+          "product": "pro",
+          "provider": "stripe"
         },
         {
-          "title": "Thesis Pass — $14.95 once",
-          "body": "One deadline, no subscription: 60 cloud editing chunks over 31 days, tracked-changes export, never renews. Fifty percent more cloud editing than a Pro month."
+          "label": "Choose Pro yearly",
+          "href": "/pricing/?plan=pro_yearly",
+          "primary": false,
+          "action": "checkout",
+          "product": "pro_yearly",
+          "provider": "stripe"
+        },
+        {
+          "label": "Choose Studio",
+          "href": "/pricing/?plan=studio",
+          "primary": true,
+          "action": "checkout",
+          "product": "studio",
+          "provider": "stripe"
+        },
+        {
+          "label": "Choose Studio yearly",
+          "href": "/pricing/?plan=studio_yearly",
+          "primary": false,
+          "action": "checkout",
+          "product": "studio_yearly",
+          "provider": "stripe"
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Read the rows before you choose. Checkout is handled by Stripe, card and wallet payments supported, and you can cancel a subscription anytime.",
+      "body": "Every paid plan gives the same kind of cloud edit pass; the plans differ in how many passes a month they carry and what the month costs.",
       "table": {
-        "caption": "Plan differences",
+        "caption": "AI Proofreader plans compared",
         "columns": [
-          "Feature",
-          "Free",
-          "Pro",
-          "Thesis Pass"
+          "Plan",
+          "Price",
+          "Cloud edit passes a month",
+          "Yearly price"
         ],
         "rows": [
           {
             "cells": [
-              "Words per local document",
-              "8,000",
-              "30,000",
-              "30,000"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-14"
+              "Free",
+              "$0",
+              "None — rule-based checks on your device",
+              "—"
+            ]
           },
           {
             "cells": [
-              "Cloud editing chunks",
-              "none",
-              "40 per month",
-              "60 over 31 days"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-14"
+              "Pro",
+              "$9.95 a month",
+              "100",
+              "$99 a year"
+            ]
           },
           {
             "cells": [
-              "Word tracked-changes export",
-              "no",
-              "yes",
-              "yes"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-14"
-          },
-          {
-            "cells": [
-              "Billing",
-              "nothing to pay",
-              "$9.95 monthly or $99.50 yearly",
-              "$14.95 once"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-14"
+              "Studio",
+              "$19.95 a month",
+              "400",
+              "$199 a year"
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-31"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Cancellation, refunds and the launch offer, as the terms state them."
+      "body": "Charges, cancelling and refunds are answered in the questions below, with the full policy linked from them.",
+      "items": [],
+      "table": null,
+      "steps": null
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes. Sign in with the account you used to subscribe and select Manage subscription on the pricing page. You keep Pro until the end of the period you have paid for, and nothing renews after that. Cancelling does not delete anything you produced."
+      "question": "What does a cloud edit pass do that the free checks cannot?",
+      "answer": "A cloud edit pass sends one piece of text up to 700 words to the site's server and returns a rewritten version from a stronger cloud model: hedging trimmed, sentences rebuilt, academic cadence tightened. Free use runs only on your device and does not rewrite sentences, so a pass is the way to get that reading."
     },
     {
-      "question": "What is a cloud editing chunk?",
-      "answer": "One chunk is a block of text processed in the cloud for deeper academic editing. Pro carries 40 a month; the Thesis Pass carries 60 over its 31 days. Local checks never use chunks and never run out."
+      "question": "Is there a free trial of the cloud edit passes?",
+      "answer": "No. Cloud edit passes are sold on the paid plans only; there is no free trial, sample credit or daily pass. You can still use every device check free, without signing in, and see your own text processed before you decide."
     },
     {
-      "question": "Do you offer refunds?",
-      "answer": "Refunds and cancellations follow the policy on the [refunds page](/refunds/). A subscription you cancel runs to the end of the paid period; the Thesis Pass needs no cancelling because it never renews."
+      "question": "What happens if I run out of passes this month?",
+      "answer": "The tool says plainly that this month's passes are used and offers the next step: the Studio plan for more, or the free device checks until the allowance resets on your billing date. It never returns a partial or invented edit, and it never charges you without a checkout."
     },
     {
-      "question": "How do I cancel, and do I get a refund?",
-      "answer": "Cancelling costs nothing and you keep Pro until the end of the period you paid for; after that nothing renews. Sign in with the account you subscribed with and select Manage subscription. Refunds are handled case by case under the [full refund policy](/refunds/), which covers the $1 intro month, yearly Pro and the non-renewing Thesis Pass."
+      "question": "Does a yearly plan cost less than twelve monthly payments?",
+      "answer": "Yes. Pro is $99 a year against $9.95 a month, and Studio is $199 against $19.95 a month — roughly two months off. Both yearly plans carry the same monthly allowance of cloud edit passes as their monthly twin."
     },
     {
-      "question": "Does the $1 first month apply every month?",
-      "answer": "No. Only first purchases of monthly Pro by new customers through January 8, 2027 (UTC) qualify. After the first month or outside that offer, the price is $9.95/month."
-    },
-    {
-      "question": "What happens when my cloud chunks run out?",
-      "answer": "Cloud editing pauses until your next cycle, and the local checks keep working as always. You can read [how the free mode works](/privacy/) or wait for the reset; nothing is charged again without you buying it."
-    },
-    {
-      "question": "Who is behind this site?",
-      "answer": "An independent site run by its owner, with no affiliation to the commercial academic tools it competes with. [Read more about the site](/about/)."
+      "question": "How do I cancel and what happens to my money?",
+      "answer": "Cancelling is done in your account page and takes effect at the end of the period you have paid for. Refunds follow the [refund policy](/refunds/); request one on the [refund request page](/refund/) within the window it states."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": "https://site.example/pricing/#product",
-        "name": "AI Proofreader Pro",
-        "description": "Cloud academic editing with Word tracked-changes export, on top of the free local proofreader.",
-        "brand": {
-          "@type": "Brand",
-          "name": "AI Proofreader"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro monthly",
-            "price": "9.95",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "9.95",
-              "priceCurrency": "USD",
-              "billingDuration": 1,
-              "billingIncrement": 1,
-              "unitCode": "MON"
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "99.50",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "Thesis Pass",
-            "price": "14.95",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "description": "One-time purchase, valid 31 days"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/pricing/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I cancel Pro?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Select Manage subscription on the pricing page. You keep Pro until the end of the period you have paid for, and nothing renews after that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is a cloud editing chunk?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One chunk is a block of about 500 words processed in the cloud for deeper academic editing. Pro carries 40 a month; the Thesis Pass carries 60 over its 31 days."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you offer refunds?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refunds and cancellations follow the refund policy. A subscription you cancel runs to the end of the paid period; the Thesis Pass never renews."
-            }
-          }
-        ]
-      },
-      {
         "@type": "BreadcrumbList",
-        "@id": "https://site.example/pricing/#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://site.example/"
+            "item": "https://aiproofreader.org/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "item": "https://aiproofreader.org/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does a cloud edit pass do that the free checks cannot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A cloud edit pass sends one piece of text up to 700 words to the site's server and returns a rewritten version from a stronger cloud model. Free use runs only on your device and does not rewrite sentences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free trial of the cloud edit passes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cloud edit passes are sold on the paid plans only; there is no free trial, sample credit or daily pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I run out of passes this month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool says this month's passes are used and offers the Studio plan for more, or the free device checks until the allowance resets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a yearly plan cost less than twelve monthly payments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pro is $99 a year against $9.95 a month, and Studio is $199 against $19.95 a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel and what happens to my money?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancelling is done in your account page and takes effect at the end of the period you paid for. Refunds follow the refund policy."
+            }
           }
         ]
       }

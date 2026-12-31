@@ -7,7 +7,8 @@
     {
       "label": "Send a refund request",
       "href": "/contact/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     }
   ],
   "sections": [

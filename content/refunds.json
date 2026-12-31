@@ -1,74 +1,65 @@
 {
-  "title": "Cancellation and Refund Policy",
-  "description": "How to cancel AI Proofreader Pro or a Thesis Pass, when a refund is given, and what to include in a refund request.",
-  "h1": "Cancellation and Refund Policy",
-  "heroText": "Plans are meant to be easy to leave. This page says exactly when a refund is given and how to ask for one.",
+  "title": "AI Proofreader Refund Policy — How to Cancel and Ask for a Refund",
+  "description": "How a paid AI Proofreader plan is cancelled, how a refund is requested, what the request must include, and when a refund is granted.",
+  "h1": "Refund Policy",
+  "heroText": "A paid plan can be cancelled at any time and a refund requested where the terms allow it. This page says how, and what to send.",
   "ctas": [
     {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": true
+      "label": "Send a refund request",
+      "href": "/refund/",
+      "primary": true,
+      "action": "link"
     }
   ],
   "sections": [
     {
       "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "Pro costs $9.95 a month (or $99.50 a year) for 40 cloud edits a month. To cancel anytime, sign in with the account you used to subscribe and select Manage subscription on the pricing page. Cancelling stops future charges and keeps your access until the end of the period you already paid for.",
+      "title": "Cancelling",
+      "body": "Cancelling ends the subscription at the close of the period you have paid for. Your cloud edit passes keep working until then.",
       "items": [
         {
-          "title": "Thesis Pass",
-          "body": "The Thesis Pass is a one-time purchase of $14.95 that lasts 31 days with 60 cloud edits over those 31 days. It does not renew, so there is nothing to cancel."
+          "title": "How to cancel",
+          "body": "Cancel in the account page. The next charge stops immediately; the email receipt for the last charge shows the plan and the date. If the account page will not load, write through the [contact page](/contact/) with the email the plan uses."
         }
       ]
     },
     {
-      "id": "when-refunds-are-given",
-      "title": "When a refund is given",
-      "body": "A refund is given when a charge was made in error, when the service demonstrably failed to deliver what you paid for, or within 14 days of a first Pro payment you have not meaningfully used. Renewals after the first period are refunded only for a service failure.",
+      "id": "asking-for-a-refund",
+      "title": "Asking for a refund",
+      "body": "Send the request through the [refund request page](/refund/) with the details below. Each request is read against this policy.",
       "items": [
         {
-          "title": "How to ask",
-          "body": "Write through the contact form, or by email to hello@aiproofreader.org, with the date of the charge and the email you paid with. Refunds go back to the original payment method through Stripe, usually within a few business days."
+          "title": "What to include",
+          "body": "The email the checkout used, the plan name and charge date, and what went wrong: a charge you did not expect, a pass that failed, or a plan you no longer need."
+        },
+        {
+          "title": "When it is granted",
+          "body": "A duplicate charge, or a pass that failed with no result, is refunded in full. A plan you have not used can be refunded within the first month; after that the month already used stays charged."
         }
       ]
     },
     {
-      "id": "no-auto-charges",
-      "title": "No automatic charges",
-      "body": "There are no hidden renewals and no automatic upsells: the tool never charges a card you did not enter at checkout, and a lapse in your plan never silently converts a cloud edit into a charge. If anything on your bill looks wrong, the contact form is the fastest way to fix it."
+      "id": "after-a-refund",
+      "title": "After a refund",
+      "body": "A refunded account returns to the free device checks.",
+      "items": [
+        {
+          "title": "What stays",
+          "body": "Your account and the email on it stay until you ask for deletion; nothing is charged after the refund."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What happens to unused cloud edits when I cancel?",
-      "answer": "You keep access until the end of the period you paid for, and unused edits from that period remain usable until it ends. They do not carry over into a later period."
-    },
-    {
-      "question": "Is the Thesis Pass refundable?",
-      "answer": "The Thesis Pass is refundable only when the service failed to deliver your edits or a charge was made in error, not under the 14-day unused rule. Write through the contact form with the purchase date."
+      "question": "Will a refund take my passes away?",
+      "answer": "Yes. When the refund is granted the account returns to the free device checks, and the passes it held stop working. Passes already used are not restored."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Refunds",
-            "item": "https://site.example/refunds/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "url": "https://aiproofreader.org/refunds/"
   }
 }

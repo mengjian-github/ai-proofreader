@@ -1,31 +1,37 @@
-import CheckoutLink, { CheckoutStatus, MonthlyOffer, OfferProvider } from "./CheckoutLink";
+import CheckoutLink, { CheckoutStatus, OfferProvider } from "./CheckoutLink";
 import { PlanCard, Plans } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ContentSections, { loadContent } from "./ContentSections";
 import { RealResultsCount } from "./RealResultsCount";
-
 import { siteConfig } from "@/lib/site-config";
-type PlanItem = { title: string; body: string };
-function parts(item: PlanItem) {
-  const [name, price] = item.title.split(" — ");
-  return { name, price, features: [item.body] };
-}
+
+const PRO_FEATURES = [
+  "100 cloud edit passes a month.",
+  "Cloud edit on documents up to 25,000 words.",
+  "10 Word tracked-changes (.docx) exports a month.",
+  "A stronger cloud proofreader rewrites the sentences your browser only flags.",
+];
+
+const STUDIO_FEATURES = [
+  "400 cloud edit passes a month.",
+  "Cloud edit on documents up to 100,000 words.",
+  "50 Word tracked-changes (.docx) exports a month.",
+  "For a thesis or a stack of chapter drafts.",
+];
 
 export default async function PricingPage() {
   const content = await loadContent("pricing", "/pricing/");
   const updatedAt = siteConfig.routes.find(route => route.path === "/pricing/")?.lastModified;
   const ui = uiStringsFor("en");
   const planSection = content.sections.find((section) => section.id === "plans");
-  const items = (planSection?.items ?? []) as PlanItem[];
-  const [free, pro, annual, thesis] = items.map(parts);
   const checkout = (tier: string, label: string) => <CheckoutLink tier={tier} label={label} />;
-  const freeAction = <a className="ss-secondary" href="/#proofreader">{content.h1 === "AI Proofreader pricing" ? "Proofread free" : ui.runCheck}</a>;
+  const freeAction = <a className="ss-secondary" href="/#proofreader">{ui.runCheck}</a>;
   return <>
     <SiteHeader config={siteConfig} currentPath="/pricing/" />
     <main id="main" className="ap-page ap-pricing-page">
       <header className="ss-container ap-page-head ap-pricing-head">
-        <h1>{content.h1}</h1><p className="ap-lede">Proofread free in your browser without an account. Paid plans require sign-in. Cloud editing and tracked Word export are currently unavailable. All prices are in USD.</p>
+        <h1>{content.h1}</h1><p className="ap-lede">Proofread free in your browser without an account. Paid plans require sign-in. All prices are in USD.</p>
         {updatedAt ? <p className="ap-pricing-updated">Last updated <time dateTime={updatedAt}>{new Date(`${updatedAt}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p> : null}
       </header>
       <section id={planSection?.id} className="ss-section ap-pricing-plans" aria-label={planSection?.title ?? "Plans"}>
@@ -33,16 +39,20 @@ export default async function PricingPage() {
           <aside className="ap-offer-trust" aria-label="Real results">
             <RealResultsCount />
           </aside>
-          {free && pro && annual && thesis ? <OfferProvider><CheckoutStatus /><Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
-            <PlanCard name={free.name} price={free.price} features={free.features}>{freeAction}</PlanCard>
-            <PlanCard billing="month" name={pro.name} price={<MonthlyOffer part="amount" />} period={<MonthlyOffer part="period" />} features={pro.features} featured terms={<MonthlyOffer part="cardTerms" />}>{checkout("pro", "Get Pro monthly")}</PlanCard>
-            <PlanCard billing="year" name={annual.name} price="$99.50" period="/year" features={annual.features} featured terms="Renews automatically at $99.50 each year ($8.29/month equivalent). No introductory discount.">{checkout("pro-annual", "Get Pro yearly")}</PlanCard>
-            <PlanCard name={thesis.name} price={thesis.price.split(" ")[0]} period="once" features={thesis.features}>{checkout("thesis-pass", "Buy Thesis Pass")}</PlanCard>
-          </Plans></OfferProvider> : null}
+          <OfferProvider>
+            <CheckoutStatus />
+            <Plans className="ap-plan-grid" defaultPeriod="month" periods={{ month: "Monthly", year: "Yearly" }}>
+              <PlanCard name="Free" price="$0" period="/month" features={["Rule-based checks, your spelling dictionary and the readability score run in your browser.", "No sign-in and no count. Nothing you paste is uploaded.", "No cloud edit passes; they are sold on the paid plans only."]}>{freeAction}</PlanCard>
+              <PlanCard billing="month" name="Pro" price="$4.95" period="/first month" features={PRO_FEATURES} featured terms={<><s>$9.95</s> regular, then $9.95/month. Cancel anytime.</>}>{checkout("pro", "Get Pro monthly")}</PlanCard>
+              <PlanCard billing="year" name="Pro" price="$8.25" period="/month" features={["100 cloud edit passes a month.", "Billed $99 a year — $8.25 a month, saving $20.40 a year.", "Cloud edit on documents up to 25,000 words.", "10 Word tracked-changes (.docx) exports a month."]} featured terms="Billed $99 a year. Cancel anytime.">{checkout("pro-annual", "Get Pro yearly")}</PlanCard>
+              <PlanCard billing="month" name="Studio" price="$19.95" period="/month" features={STUDIO_FEATURES} terms="Billed $19.95/month. Cancel anytime.">{checkout("studio", "Get Studio monthly")}</PlanCard>
+              <PlanCard billing="year" name="Studio" price="$16.58" period="/month" features={["400 cloud edit passes a month.", "Billed $199 a year — $16.58 a month, saving $40.40 a year.", "Cloud edit on documents up to 100,000 words.", "50 Word tracked-changes (.docx) exports a month."]} terms="Billed $199 a year. Cancel anytime.">{checkout("studio-annual", "Get Studio yearly")}</PlanCard>
+            </Plans>
+          </OfferProvider>
           <p className="ap-section-intro">{planSection?.body}</p>
           <div className="ap-plan-manage">
             <a className="ss-secondary" href="/api/pay/portal" data-shipsite-billing-portal="true">Manage subscription</a>
-            <p className="ap-muted-note">Subscribed? Manage or cancel your Pro plan from this link — it opens your secure billing portal (sign in with the subscribing account first if asked).</p>
+            <p className="ap-muted-note">Subscribed? Manage or cancel your Pro or Studio plan from this link — it opens your secure billing portal (sign in with the subscribing account first if asked).</p>
           </div>
         </div>
       </section>
@@ -50,22 +60,4 @@ export default async function PricingPage() {
     </main>
     <SiteFooter config={siteConfig} />
   </>;
-}
-
-
-function renderCopy(value: string) {
-  const text = String(value ?? "");
-  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return chunks.map((chunk, index) => {
-    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
-    if (bold) return <strong key={index}>{bold[1]}</strong>;
-    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
-    if (!link) return chunk;
-    const label = link[1];
-    const href = link[2];
-    if (href.startsWith("https://")) {
-      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
-    }
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
-  });
 }

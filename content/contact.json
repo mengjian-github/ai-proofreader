@@ -1,74 +1,65 @@
 {
-  "title": "Contact AI Proofreader",
-  "description": "Write to AI Proofreader through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "title": "Contact AI Proofreader — Message the Owner Through the Form",
+  "description": "Send a message about a result that looks wrong, a missing feature, a paid plan or a deletion request through the form on this page. Here is what to include.",
   "h1": "Contact AI Proofreader",
-  "heroText": "Use the message form on this page to reach the person who runs AI Proofreader. Every message is read, and you will get a reply by email to the address you give in the form. You can also write directly to hello@aiproofreader.org.",
+  "heroText": "Write through the form below and the owner reads it. One message per subject gets a faster answer than a long list.",
   "ctas": [
     {
-      "label": "Check your paper free",
-      "href": "/",
-      "primary": true
+      "label": "Open the message form",
+      "href": "#contact-form",
+      "primary": true,
+      "action": "link"
     }
   ],
   "sections": [
     {
       "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Each kind of message needs slightly different details, and including them means your message can be acted on in the first reply.",
+      "title": "What visitors write about",
+      "body": "Four kinds of message reach the owner. Each needs a little detail to act on.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Paste the sentence you checked and the result you expected instead. If an edit touched a citation, a number or a technical term that should have been left alone, say which one — citation protection is meant to leave references, figures and equations untouched, and reports of missed cases directly improve it."
-        },
-        {
-          "title": "Readability or punctuation feedback that seems off",
-          "body": "If the readability analysis flagged a sentence you consider fine, or a punctuation checks suggestion changed your intended meaning, send the exact sentence and why it should stand. Judgment calls are reviewed by a person, not by a script."
+          "body": "Paste the sentence the tool changed and the sentence it should have produced. Say whether the check was a spelling, punctuation or readability finding, and name the term it should have protected."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you were trying to do and what happened instead. Feature requests are answered with whether they are planned, not with a form letter."
+          "body": "Name the check you expected and the paper section it was for — an abstract, a methods paragraph, a table caption. That tells the owner which rule to write."
         },
         {
-          "title": "Billing and plans",
-          "body": "For a charge, a failed checkout, or a question about Pro or the Thesis Pass, include the date of the charge and the email you paid with. Cancellation and refund terms live on the refunds page, linked below."
+          "title": "A paid plan or billing question",
+          "body": "Send the email address the checkout used and the charge date. Do not send card numbers; the payment provider holds those."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "If you used a paid cloud edit and want the text on the server deleted, say which plan and date you used. Requests are handled under the privacy policy."
+          "title": "A privacy or deletion request",
+          "body": "Say what was sent, when, and to which page — a free check, a cloud edit pass — or the account email whose data you want removed. Delete requests are handled under the [privacy policy](/privacy/)."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "AI Proofreader checks English in your browser and in paid cloud edits. We do not write or rewrite papers for you, we do not guarantee journal acceptance, and we cannot advise on submission requirements of a specific journal. Complaints about another proofreading tool are out of scope."
+      "title": "What this site cannot help with",
+      "body": "Some requests belong elsewhere and the owner will say so rather than guess.",
+      "items": [
+        {
+          "title": "Writing the paper",
+          "body": "No one here will draft, restructure or source your paper, or advise on a supervisor, a journal decision or a thesis deadline."
+        },
+        {
+          "title": "Other software's faults",
+          "body": "A different proofreading product, a browser font, a university learning system — report those to whoever runs them. This site can only answer for its own checks."
+        }
+      ]
     }
   ],
+  "faq": [],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "email": "hello@aiproofreader.org",
-        "name": "AI Proofreader"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Contact",
-            "item": "https://site.example/contact/"
-          }
-        ]
-      }
-    ]
+    "@type": "ContactPage",
+    "name": "Contact AI Proofreader",
+    "url": "https://aiproofreader.org/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Proofreader"
+    }
   }
 }

@@ -1,4 +1,4 @@
-export type SuggestionKind = "spelling" | "repetition" | "spacing" | "punctuation" | "sentence";
+export type SuggestionKind = "spelling" | "grammar" | "repetition" | "spacing" | "punctuation" | "sentence";
 export type Category = "spelling" | "mechanics" | "readability";
 export type RuleOptions = { spelling: boolean; mechanics: boolean; readability: boolean };
 export type SuggestionId = string;
@@ -23,6 +23,9 @@ export const MAX_WORDS = 8_000;
 
 const SPELLING: Record<string, string> = {
   recieve: "receive", recieved: "received", recieving: "receiving", seperate: "separate", seperated: "separated",
+  sentnce: "sentence", sentnces: "sentences", admissable: "admissible", occassion: "occasion", seperately: "separately",
+  wierd: "weird", certian: "certain", enviromental: "environmental", independantly: "independently", noticablely: "noticeably",
+  refering: "referring", transfering: "transferring", useing: "using", writen: "written", accomodation: "accommodation",
   definately: "definitely", occurence: "occurrence", occured: "occurred", occuring: "occurring", accomodate: "accommodate",
   acheive: "achieve", acheived: "achieved", analisys: "analysis", arguement: "argument", begining: "beginning",
   beacuse: "because", behavour: "behavior", calender: "calendar", comming: "coming", concious: "conscious",
@@ -98,7 +101,7 @@ export function proofread(text: string, options: RuleOptions = { spelling: true,
   const suggestions: Suggestion[] = [];
   const add = (kind: SuggestionKind, offset: number, length: number, original: string, replacement: string, reason: string) => {
     if (!length || isProtected(offset, offset + length)) return;
-    if (suggestions.some(item => offset < item.offset + item.length && offset + length > item.offset)) return;
+    if (kind !== "sentence" && suggestions.some(item => offset < item.offset + item.length && offset + length > item.offset)) return;
     const category: Category = kind === "spelling" ? "spelling" : kind === "sentence" ? "readability" : "mechanics";
     if (!options[category]) return;
     suggestions.push({ id: `${kind}-${offset}-${length}`, kind, category, offset, length, original, replacement, reason, sentence: sentenceNumberAt(sentences, offset), protected: false });
@@ -112,6 +115,49 @@ export function proofread(text: string, options: RuleOptions = { spelling: true,
     if (!correction || localDictionary.has(lower)) continue;
     const cased = word[0] === word[0]?.toUpperCase() ? correction[0].toUpperCase() + correction.slice(1) : correction;
     add("spelling", match.index ?? 0, word.length, word, cased, `Did you mean “${cased}”? Check this spelling before accepting.`);
+  }
+
+  const IRREGULAR_PARTICIPLE: Record<string, string> = {
+    wrote: "written", went: "gone", did: "done", took: "taken", gave: "given", saw: "seen", knew: "known",
+    began: "begun", drank: "drunk", broke: "broken", chose: "chosen", drove: "driven", ate: "eaten",
+    fell: "fallen", flew: "flown", forgot: "forgotten", grew: "grown", hid: "hidden", ran: "run",
+    rose: "risen", sang: "sung", spoke: "spoken", swam: "swum", threw: "thrown", wore: "worn",
+    came: "come", became: "become", froze: "frozen", stole: "stolen", woke: "woken",
+  };
+  for (const match of text.matchAll(/\b(?:was|were|is|are|has|have|had|been|being)\s+([A-Za-z]+)\b/gi)) {
+    const verb = match[1];
+    const lower = verb.toLocaleLowerCase();
+    if (!Object.hasOwn(IRREGULAR_PARTICIPLE, lower)) continue;
+    const fix = IRREGULAR_PARTICIPLE[lower];
+    const cased = verb[0] === verb[0]?.toUpperCase() ? fix[0].toUpperCase() + fix.slice(1) : fix;
+    const offset = (match.index ?? 0) + match[0].length - verb.length;
+    add("grammar", offset, verb.length, verb, cased, `Use the past participle “${cased}” after “${match[0].slice(0, match[0].length - verb.length).trim()}”.`);
+  }
+
+  const SINGULAR_NOUNS = new Set([
+    "result", "study", "sample", "group", "method", "analysis", "approach", "model", "theory", "effect",
+    "difference", "finding", "response", "score", "student", "author", "paper", "table", "figure", "variable",
+    "factor", "measure", "test", "process", "system", "value", "rate", "level", "ratio", "case", "example",
+    "problem", "question", "answer", "benefit", "limitation", "conclusion", "dataset", "item", "outcome",
+    "trial", "treatment", "reviewer", "editor", "journal", "word", "sentence", "text", "rule", "form",
+    "number", "participant", "researcher", "reader", "course", "task", "stage", "phase", "chapter", "section",
+    "paragraph", "claim", "argument", "point", "reason", "feature", "pattern", "change", "increase",
+    "decrease", "decline", "trend", "relationship", "correlation", "percentage", "proportion", "average",
+    "survey", "interview", "experiment", "instrument", "scale", "index",
+  ]);
+  for (const match of text.matchAll(/\b(?:the|a|an|this|that|each|every|its|their|our|my|your|his|her)\s+([A-Za-z]+)\s+were\b/gi)) {
+    const noun = match[1];
+    const lower = noun.toLocaleLowerCase();
+    if (!SINGULAR_NOUNS.has(lower)) continue;
+    const original = `${noun} were`;
+    const offset = (match.index ?? 0) + match[0].length - original.length;
+    add("grammar", offset, original.length, original, `${noun} was`, `“${noun}” is singular here, so the verb should be “was”.`);
+  }
+
+  for (const match of text.matchAll(/\b([A-Za-z]{3,}) ([a-z])\b/g)) {
+    const letter = match[2];
+    if (letter === "a" || letter === "i") continue;
+    add("spacing", match.index ?? 0, match[0].length, match[0], `${match[1]}${letter}`, "This word looks split by a space. Join the two parts.");
   }
 
   for (const match of text.matchAll(/\b([A-Za-z]+)\s+\1\b/gi)) {

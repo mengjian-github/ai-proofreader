@@ -1,347 +1,254 @@
 {
-  "title": "Proofreading Test Methodology: Seeded Errors & Answers",
-  "description": "Try two proofreading passages, each with an answer key. The basic passage has eight errors in spelling, punctuation and word repetition. The second tests punctuation.",
-  "h1": "Proofreading Test Methodology: Seeded Errors With Answers",
-  "heroText": "Choose the [basic passage](#basic-passage) or the [punctuation passage](#punctuation-passage). Copy the original unchanged and paste it into the homepage tool. It checks spelling, punctuation and repeated words locally in your browser. Return here to the matching answer key and count correct suggestions, missed errors and false positives.",
+  "title": "Proofreading Test Methodology and Check Scope",
+  "description": "How every check works, which protected zones block an edit, what the proofreader does not verify, and how to reproduce a check on your own draft.",
+  "h1": "Proofreading Test Methodology",
+  "heroText": "AI Proofreader publishes its proofreading test methodology so that a check can be repeated on any text: this page lists every check, the rules that stop an edit, what the proofreader deliberately does not verify, and the steps to reproduce one result and get the same answer. The free pass is rule-based and runs on your own device; the paid cloud pass applies a stronger model to what rules cannot judge, and [the pricing page](/pricing/) states its allowance.",
   "ctas": [
     {
-      "label": "Run the test in the tool",
-      "href": "/#proofreader",
-      "primary": true
+      "label": "Run a check on your own draft",
+      "href": "/",
+      "primary": true,
+      "action": "link"
+    },
+    {
+      "label": "See which checks protect citations",
+      "href": "/academic-proofreader/",
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
-      "id": "method",
-      "title": "Proofreading test methodology for a repeatable comparison",
-      "body": "The method is a seeded-error comparison: start with a clean paragraph, plant a known list of errors in it, run a proofreading tool, and match every suggestion the tool makes against the planted list. Nothing is left to judgment — a suggestion either corresponds to a seed or it does not. The seeds are limited to what rule-based checks are designed to catch: spelling, punctuation and repeated words. That limit is deliberate, because it keeps the scoring mechanical. This is the proofreading test methodology the rest of the page follows end to end, from the seeded paragraph to the scoring definitions below. It also mirrors the [Plain Language guidelines](https://www.plainlanguage.gov/guidelines/), which define the level of clear, error-free writing the seeded errors interrupt. For what those checks change and what they deliberately leave alone in a real draft, read [how AI proofreading works](/ai-proofreading/). Run either passage in the [ai proof reader](/), then score its suggestions against the matching answer key."
-    },
-    {
-      "id": "paragraph",
-      "title": "The seeded paragraph",
-      "body": "The paragraph below carries exactly eight seed errors — five spelling errors, two punctuation faults and one repeated word. Copy it as-is.\n\nFor a fair comparison under this proofreading test methodology, disable your editor’s automatic corrections or copy through a plain text field. Look at the first two misspelled words and the repeated conjunction before you press the check button. If the clipboard has already changed one of them, a missed flag would say more about your setup than about the proofreader. Keep an untouched copy nearby.",
+      "id": "check-scope",
+      "title": "Check scope: what each check examines",
+      "body": "A proofreading test methodology is written check by check: each entry below says what the check reads, how it decides, and what it will never report about your text. A free pass returns six deliverables in order, and four of them come from rules the pass applies to the words you paste.",
       "items": [
         {
-          "title": "Copy this paragraph",
-          "body": "\"The reserch team submited their manuscript in March, after the data had been collected analyzed and reviewed. The reviewers questioned whehter the sample size was adequate, and and asked for a clearer description of the procedue. The authors replied promptly, and the paper was acccepted in September\""
+          "title": "Spelling, read against a dictionary",
+          "body": "Each word is compared with a spelling dictionary built for academic English, not with a general word list. Technical terms, proper names and abbreviations are matched first, so a term the dictionary lacks is reported as a technical term rather than a misspelling. A word the dictionary contains is never flagged, even where the sense is wrong. The pass is silent on word meaning, and a dictionary cannot tell a correctly spelled wrong word."
+        },
+        {
+          "title": "Punctuation, decided by rule",
+          "body": "Spacing before a bracket or a comma, doubled periods, a quotation mark closed on the wrong side, a dash typed as a hyphen: each is a fixed pattern tested against your text. No punctuation is changed on taste; where a convention differs by field, the pass reports the form it found and leaves the choice to you."
+        },
+        {
+          "title": "Repetitions, counted across the passage",
+          "body": "The pass counts how often a stem recurs in the pasted passage and how close the recurrences are. A word repeated inside one sentence reads as an accident; the same word three sentences apart may be the term the paper has chosen. Both are shown with the count, and neither is called an error."
+        },
+        {
+          "title": "Word-level diff with accept or reject",
+          "body": "Every proposed change is a word-level replacement you accept or reject one at a time. The original stays visible beside the change until you take it, and a rejected change is remembered for the session so it never returns. Nothing is applied to your draft on its own."
+        },
+        {
+          "title": "A readability score, with its arithmetic",
+          "body": "The pass reports the readability score over the passage, with the sentence count and the average sentence length the figure rests on. Long sentences are what raise a sentence-length measure; the score describes the text you pasted, not how well it answers your research question, and no writer is graded by it."
+        },
+        {
+          "title": "Fields the pass preserved",
+          "body": "Every protected stretch found in the text is listed by kind and content. You can see that a DOI, an in-text citation, a unit, a figure, an equation or a technical term was found and left alone, and tell a protected term apart from text skipped for no stated reason."
+        },
+        {
+          "title": "Fields it should not grade",
+          "body": "A check is reproducible only if it confines itself to what it can decide. The pass says nothing about whether an abstract summarises the study, whether a heading earns its place, or whether a compound phrase reads cleanly. Those belong to a reader who can follow the argument."
+        },
+        {
+          "title": "Format the check cannot see",
+          "body": "Because the pass reads the text you paste, anything that lived in the word processor's file is already gone: a footnote set as an endnote, a table cell, an equation saved as an object and a tracked change from an earlier revision arrive as plain characters or not at all. Check that material in the source document."
+        },
+        {
+          "title": "What a report records per check",
+          "body": "Each finding carries the rule that produced it, the words it matched and the span it covers, so a reader can point at the line in the text. No finding hides behind a count or a category name, and nothing marked as a proposal is applied until you accept it."
+        },
+        {
+          "title": "What the pass cannot report",
+          "body": "No screen here shows a coverage figure for its own checks: a pass that finds nothing reports that four patterns found nothing, not that the text is clean. Under this proofreading test methodology, a report states what ran, so the reader still has to ask what the patterns leave out."
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "protected-zone-rules",
+      "title": "Protected zone rules",
+      "body": "A protected zone is a stretch of text the pass repairs but never edits. The proofreading test methodology treats a zone as a stop, not a preference: four classes exist, and each one keeps a held element out of the replacement queue, then tells the reader it was kept. Because a stop is recorded, a reader can audit the proofreading test methodology against a draft whose citations and figures must survive untouched.",
+      "items": [
+        {
+          "title": "Three ways a tool fails at the boundary",
+          "body": "Watch a tool at these edges and it shows its rule. One that corrects a surname inside a citation has no zone at all. One that reorders a sentence around a number has changed a claim. One that offers no report of what it withheld gives no way to tell a protected zone from a miss."
+        },
+        {
+          "title": "How a paper states its zones",
+          "body": "A paper can state its own rule: NAME and the year it was published are held. A DOI is a character string with a '10.' prefix and a suffix, it has no words, so 'the first 2 words of a DOI' is not a defined element. ZONE 3 names p values, so a p value in a table caption is held where it appears. A sentence that states where a zone starts tests the tool, not the paper."
+        },
+        {
+          "title": "When two zones touch",
+          "body": "A citation inside a quotation and a numeral inside a formula are the hardest cases, because one stop must not release the other. The proofreading test methodology makes the narrower zone win: a figure held inside a quotation stays held, and the report names both."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Recognise the zone first",
+          "body": "Read the text before any check runs and mark up every citation, equation, numeric claim and defined term. A zone that is not recognised cannot be protected, and a protected zone reported after an edit is too late."
+        },
+        {
+          "title": "Test the boundary, not the middle",
+          "body": "Put a plain spelling or punctuation mistake at the edge of each protected string and confirm the pass does not correct what sits inside the zone. A tool that rewrites a citation or a figure has failed at the boundary, whatever it does in the middle."
+        },
+        {
+          "title": "Log the withdrawn findings",
+          "body": "Record every finding the pass reported without a fix, and the zone that held it. These withdrawals are the visible edge of the method: the total you review and the total the pass withheld must add up."
         }
       ]
     },
     {
-      "id": "answers",
-      "title": "The standard answers",
-      "body": "The proofreading test methodology uses this answer key for every run. Decide which parts of the source count as errors before you open the results. These eight entries describe the changes you are looking for. Keep a second column for the suggestions you actually see.",
+      "id": "what-is-not-checked",
+      "title": "What the proofreader does not check",
+      "body": "The exclusion list is deliberate and published. Knowing what the tool will not report is how you decide what to check by hand, on another tool, or against the style guideline your journal supplied.",
       "items": [
         {
-          "title": "1. \"reserch\" → \"research\"",
-          "body": "Seed type: spelling."
+          "title": "The round trip the method cannot promise",
+          "body": "Testing in one browser cannot prove the result another browser gives. The rule set is the same, but how a browser splits sentences from the pasted text can differ, so the readability score can move by a point or two between two machines on the same paragraph."
         },
         {
-          "title": "2. \"submited\" → \"submitted\"",
-          "body": "Seed type: spelling."
+          "title": "What a proofreading test can tell you",
+          "body": "A test on a fixed passage tells you how one rule set behaves on text you chose. It cannot tell you how the tool will score a paper in another field, a language it was not built for, or a draft twice as long. Read a result as one observation, not a ranking."
         },
         {
-          "title": "3. Missing comma after \"collected\"",
-          "body": "Seed type: punctuation — \"collected, analyzed and reviewed\"."
+          "title": "The check a reviewer repeats by hand",
+          "body": "Spell-check has a known blind spot: a word that exists in the dictionary but is the wrong word passes every rule. A reviewer therefore reads the flagged passages again and checks each one against the sentence around it, which is the only check that catches a homophone."
         },
         {
-          "title": "4. \"whehter\" → \"whether\"",
-          "body": "Seed type: spelling."
-        },
-        {
-          "title": "5. Repeated \"and and\"",
-          "body": "Seed type: repeated word — delete one \"and\"."
-        },
-        {
-          "title": "6. \"procedue\" → \"procedure\"",
-          "body": "Seed type: spelling."
-        },
-        {
-          "title": "7. \"September\" → \"September.\"",
-          "body": "Seed type: punctuation — restore the final period after \"September\"."
-        },
-        {
-          "title": "8. \"acccepted\" → \"accepted\"",
-          "body": "Seed type: spelling."
+          "title": "The style question a tool cannot settle",
+          "body": "Active or passive, first person or third, past or present for the method section: these belong to the journal's style guide and your supervisor, not to a proofreader. A pass that offers them is applying a house style it was never given."
         }
-      ]
+      ],
+      "steps": []
     },
     {
-      "id": "how-to",
-      "title": "How to compare two checkers on the same paragraph",
-      "body": "Three steps, the same for any tool. The method is fixed in advance, so a run you do later repeats these identical steps and yields numbers you can compare against your first run.",
+      "id": "how-to-reproduce-a-check",
+      "title": "How to reproduce a check",
+      "body": "Reproducing a result takes five steps on a draft you already own. Run them in order; the later ones assume the earlier ones left the text as it was.",
+      "steps": [
+        {
+          "title": "Take a passage you can show",
+          "body": "Choose 150 to 250 words with at least one citation, one number and one term your field reserves. Copy it exactly, including punctuation, and keep the original beside the working copy so you can compare them at the end. A paragraph from the results section usually carries all three, while an abstract may carry none of them."
+        },
+        {
+          "title": "Run the local pass first",
+          "body": "Run the free pass on the text. It is rule-based and stays in your browser, so the draft never leaves the device and nothing has to be disclosed to a supervisor or a data protection officer. Use the paid cloud pass only where rules miss a correction you need."
+        },
+        {
+          "title": "Record what comes back",
+          "body": "Write down three counts: findings proposed as edits, findings reported but withheld because of a protected zone, and checks that returned nothing. These three are the whole scope of a pass, and a tool that reports none of the third is hiding its boundary."
+        },
+        {
+          "title": "Accept one fix and read the diff",
+          "body": "Take a single proposed change, confirm the word-level diff marks only what it should, then undo it. A diff that shades a whole sentence for a one-letter fix is a display fault, and it will mislead whoever reviews your text."
+        },
+        {
+          "title": "Match the arithmetic",
+          "body": "Recount the sentences in the passage and divide the word count by it to check the readability score. If your number and the tool's disagree, the passage was shorter than you thought or a sentence break stood the wrong way; correct either before trusting the score."
+        },
+        {
+          "title": "Repeat on unseen text",
+          "body": "Run the same passage a second time in a fresh session and confirm the proposals are identical. Then run a passage no one has seen and compare its three counts with the first; a figure that moves a lot between two comparable passages means the sample was too small."
+        },
+        {
+          "title": "Hand the report to a colleague",
+          "body": "Under this proofreading test methodology, no result is published from a single run. Write up the pasted passage, the counts, the tool name and the date its rule set applied, then hand the report to a colleague who repeats it without your notes."
+        }
+      ],
       "items": [
         {
-          "title": "1. Copy the seeded paragraph",
-          "body": "Copy the paragraph above exactly, including the seeded errors. Do not fix anything as you go. Every run starts with this same paragraph, so two runs compare only the tool, not the input."
+          "title": "The exact bytes you paste decide the counts",
+          "body": "Pasting from a word processor can carry a non-breaking space, a curly apostrophe or a soft hyphen that a plain text paste drops. Each one can split a word for the spelling dictionary or join two sentences, so a count that changes between two pastes of the same paragraph is usually an invisible character, not a rule that moved."
         },
         {
-          "title": "2. Paste it into a proofreader",
-          "body": "For this site, paste it into the [in-browser proofreading tool on the homepage](/#proofreader) — no account needed. The same paragraph works unchanged on any other tool you want to compare. This step is fixed before you see a result — you never tune the tool to the test."
+          "title": "What to record when a check returns nothing",
+          "body": "A pass with 0 findings is still a result, and the record says which four checks ran and which protected stretches were found. Write the empty count down; a report that omits it offers no way to tell a clean passage from a check that could not read the text."
         },
         {
-          "title": "3. Match suggestions against the answers",
-          "body": "Go through every suggestion the tool makes and check it against the eight standard answers. Note each suggestion as a hit, a miss or a false positive, using the definitions below. Those definitions are strict so that two people running the test get the same numbers."
+          "title": "Four ways a reproduction loses its claim",
+          "body": "A result stops counting as reproduced when one of these slips in: the pasted words changed between runs, a variant spelling split a sentence count, the protected term was missing from the test text, a browser update changed the sentence breaks, or the second run started from text one edit shorter. Name the failure so the difference is not blamed on the tool."
+        },
+        {
+          "title": "Keep the record beside the draft",
+          "body": "Save the pasted passage, the three counts and the rule set's date together, so a later check can be compared against the first figure instead of a remembered one."
+        },
+        {
+          "title": "A missed check is a finding",
+          "body": "A typo the pass left in is as much a result as one it caught: note the word, the sentence around it and the rule that should have fired, then report it with the run."
         }
       ]
-    },
-    {
-      "id": "scoring",
-      "title": "Scoring: hits, misses and false positives",
-      "body": "The scoring criteria are strict so that two people running the test get the same numbers. Score each run against these same definitions, and the definitions are fixed in advance so no later run can reinterpret them.\n\nA useful distinction in this proofreading test methodology is the difference between finding a problem and fixing it. A checker might underline a misspelling, offer three alternatives and place the right choice last. Record one detection at that location and note which alternative comes first. Counting all three alternatives as hits would make a longer suggestion menu look like better coverage.\n\nKeep detection and correction in separate columns when you review a download. In the first paragraph, look for the two adjacent copies of “and”. If the downloaded sentence contains only one, the repetition is gone. That does not tell you whether the other seven edits were made. Look at the last word of the paragraph next. A closing period is easy to miss when comparing long passages side by side.",
-      "items": [
-        {
-          "title": "Hit",
-          "body": "A suggestion that identifies one of the eight seed errors as the answers describe it."
-        },
-        {
-          "title": "Miss",
-          "body": "A seed error the tool does not flag at all."
-        },
-        {
-          "title": "False positive",
-          "body": "A suggested change on text that was clean in the seeded paragraph."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "Worked example: scoring one test run (illustrative numbers — not this tool's results)",
-      "body": "Here is how to use the proofreading test methodology when a checker returns more suggestions than the number of planted errors. The run below is a **worked example with illustrative numbers only: it is not this tool's result and not a published score for any tool.** Imagine a proofreader that returned nine suggestions on the seeded paragraph. Matching those nine suggestions against the eight standard answers gives this score sheet:\n\nRecomputing the totals by hand: seeds 1, 2, 4, 5, 6 and 7 are hits (6 of the 8 seeds), so 2 seeds are misses (seeds 3 and 8). Three suggestions matched no seed at all, so they are false positives. That is a recall of 6 / 8 = 75% and a precision of 6 / 9 ≈ 67%. Any two people scoring the same run against the same answers must arrive at these same numbers — that is what makes the method reproducible.",
-      "table": {
-        "caption": "Worked example: nine illustrative suggestions scored against the eight answers",
-        "columns": [
-          "Seed (the standard answers)",
-          "What the example run suggested",
-          "Verdict"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "1. \"reserch\" → \"research\"",
-              "Flagged \"reserch\"",
-              "Hit"
-            ]
-          },
-          {
-            "cells": [
-              "2. \"submited\" → \"submitted\"",
-              "Flagged \"submited\"",
-              "Hit"
-            ]
-          },
-          {
-            "cells": [
-              "3. Comma after \"collected\"",
-              "No suggestion on this comma",
-              "Miss"
-            ]
-          },
-          {
-            "cells": [
-              "4. \"whehter\" → \"whether\"",
-              "Flagged \"whehter\"",
-              "Hit"
-            ]
-          },
-          {
-            "cells": [
-              "5. Repeated \"and and\"",
-              "Flagged the duplicate",
-              "Hit"
-            ]
-          },
-          {
-            "cells": [
-              "6. \"procedue\" → \"procedure\"",
-              "Flagged \"procedue\"",
-              "Hit"
-            ]
-          },
-          {
-            "cells": [
-              "7. Period after \"September\"",
-              "Flagged the missing period",
-              "Hit"
-            ]
-          },
-          {
-            "cells": [
-              "8. \"acccepted\" → \"accepted\"",
-              "No suggestion on this spelling",
-              "Miss"
-            ]
-          },
-          {
-            "cells": [
-              "— (no seed)",
-              "Suggested deleting the correct comma after \"March\"",
-              "False positive"
-            ]
-          },
-          {
-            "cells": [
-              "— (no seed)",
-              "Suggested \"was adequate\" → \"were adequate\"",
-              "False positive"
-            ]
-          },
-          {
-            "cells": [
-              "— (no seed)",
-              "Suggested \"in September\" → \"by September\"",
-              "False positive"
-            ]
-          },
-          {
-            "cells": [
-              "Totals",
-              "9 suggestions in total",
-              "Hits 6 · Misses 2 · False positives 3"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "second-material",
-      "title": "A second test passage: a punctuation-dense academic paragraph with answers",
-      "body": "Keep the proofreading test methodology the same when you move from spelling to punctuation. One paragraph is a thin sample, so this proofreading test with answers ships a second passage. It is written to be punctuation-dense — the kind of comma, apostrophe and semicolon traffic a real methods paragraph carries — and it carries exactly eight seed errors, all of them punctuation faults, so the two passages test different layers of the check. Copy it as-is into the same run.\n\n## Passage\n\n\"After six weeks of trials the team measured recall, retention and transfer though the authors had planned to report only the first two measures. Because the second cohort, was larger than the first, the results were weighted accordingly before analysis began. The procedure followed the protocol approved on May 3 2024, and each participant gave written consent before the first session. Scores were entered twice checked once and then archived in the projects folder where they remained untouched until the review. The sample was small however the effect was consistent across every cohort.\"\n\n## Structure of the passage\n\nWhat each part of that paragraph is doing, so a visitor can scan it instead of reading all seven lines through:\n\n- **Opening — the measures.** \"Six weeks of trials, with recall, retention and transfer measured.\" Opens with what was measured; the authors planned to report only the first two.\n\n- **Weighting — the cohorts.** \"The second cohort, was larger than the first, so results were weighted.\" Gives the reason for weighting; the stray comma after the subject is one of the seeds.\n\n- **Protocol — the approval.** \"Protocol approved on May 3 2024, with written consent.\" States the approval and the consent; the missing date comma is one of the seeds.\n\n- **Entry — the record.** \"Scores were entered twice checked once, then archived.\" States how the record was kept; the missing series comma is one of the seeds.\n\n- **Finding — the result.** \"The sample was small, but the effect was consistent across every cohort.\" Closes on the finding and its limit.\n\n## Seed errors to look for\n\nEach row names one of the eight punctuation faults planted in the passage above:\n\n- **1. Comma after the introductory phrase** — Seed type: punctuation — \"After six weeks of trials, the team measured\".\n\n- **2. Comma before the concessive \"though\"** — Seed type: punctuation — \"and transfer, though the authors had planned\".\n\n- **3. Stray comma after the subject** — Seed type: punctuation — delete the comma in \"the second cohort, was larger\".\n\n- **4. Missing comma in the date** — Seed type: punctuation — \"on May 3, 2024, and each participant\".\n\n- **5. Missing comma in the series** — Seed type: punctuation — \"entered twice, checked once, and then archived\".\n\n- **6. Missing apostrophe** — Seed type: punctuation — \"the projects folder\" → \"the project's folder\".\n\n- **7. Comma before the nonrestrictive \"where\"** — Insert a comma before \"where they remained untouched\" because the clause adds nonessential detail.\n\n- **8. Missing semicolon before \"however\"** — Seed type: punctuation — \"The sample was small; however, the effect was consistent\".\n\n## Answer key\n\nSame eight faults, by their corrected form: introductory comma after \"Six weeks of trials\", comma before \"though\", delete the stray comma in \"the second cohort, was larger\", \"on May 3, 2024\", \"entered twice, checked once, and then archived\", \"the project's folder\", comma before \"where they remained untouched\", semicolon before \"however\". Count the suggestions the tool makes against these eight, then use the answer key below to score the run."
-    },
-    {
-      "id": "score-sheet",
-      "title": "A worksheet for logging flags and corrections",
-      "body": "The proofreading score sheet below is for your own runs, on this tool or any other. Tick one column per suggestion: a suggestion that matches a seed is a hit, a seed that draws no suggestion is a miss, and a suggestion on text that was clean is a false positive. Print the page or copy the table, add rows for any extra suggestions beyond seed 8, and fill in the totals line last.\n\nUse the same proofreading test methodology when a tool offers more than one mode. Write the tool name, date, language setting and mode at the top of a fresh sheet. Say whether the text came from the clipboard or a document import. For each flag, copy a few words on either side so another reader can find it. If a flag changes the whole sentence, explain which of the original eight issues it actually resolves.\n\nKeep a copy of the passage after accepting the proposed changes. On a second pass through that copy, tell apart a missed original error and a problem introduced by a correction. A repeated warning on the same unchanged word belongs in your notes on the second pass. It does not give the first run an extra hit. For a direct comparison between tools, start each one with the untouched paragraph.",
-      "table": {
-        "caption": "Score sheet: one row per seed, three tick columns",
-        "columns": [
-          "Seed",
-          "Expected error (from the answers)",
-          "Hit",
-          "Miss",
-          "False positive"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "1",
-              "reserch → research",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "2",
-              "submited → submitted",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "3",
-              "comma after \"collected\"",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "4",
-              "whehter → whether",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "5",
-              "repeated \"and and\"",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "6",
-              "procedue → procedure",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "7",
-              "period after \"September\"",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "8",
-              "acccepted → accepted",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "9+",
-              "extra suggestions on clean text",
-              "☐",
-              "☐",
-              "☐"
-            ]
-          },
-          {
-            "cells": [
-              "Totals",
-              "**hits** —— · **misses** —— · **false positives** ——",
-              "",
-              "",
-              ""
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "limits",
-      "title": "What the results can tell you",
-      "body": "This proofreading test methodology measures a limited set of mechanical changes. It cannot tell you whether a paper makes a strong argument, or whether a sentence fits the tone of a journal. Citations, numbers, equations and technical terms are skipped by design as protected content, so a seeded error there is out of scope — it is not scored as a miss. The test measures the layer of spelling, punctuation and repeated words, and says nothing about anything above it, which is why it never runs as a grammar benchmark such as the ones the [LanguageTool benchmark suite](https://github.com/languagetool-team/languagetool-benchmark-scripts) reports. For the checks above that layer, which stay with the author, see [what academic proofreading checks, and what you check yourself](/academic-proofreader/), or start from the [academic proofreader](/academic-proofreader/) page.\n\nFor a practical check, run a clean paragraph in the same session. Try a sentence with an unfamiliar surname, a measured quantity and a parenthetical citation. Ask which suggestions would change the meaning or the data. Keep those observations separate from the seeded passage. A proofreader that leaves a technical unit alone may save more review time on your own paper than one that produces more suggestions on a short spelling exercise."
     },
     {
       "id": "faq",
-      "title": "Questions about running the test",
-      "body": "Short answers to what people ask before their first seeded run."
+      "title": "Proofreading test methodology questions",
+      "body": "Questions about the limits and the provenance of this method. The sections above hold the checks, the rules and the steps."
     }
   ],
   "faq": [
     {
-      "question": "How many seed errors make a fair proofreading accuracy test?",
-      "answer": "Enough of each seed type to say something about it, and few enough that you score every suggestion by hand. Eight errors across three types — as on this page — is a workable minimum; doubling the paragraph with fresh seeds strengthens the result."
+      "question": "Does testing a proofreading tool require sending my manuscript to a server?",
+      "answer": "No. The free pass runs entirely in your browser and uploads nothing, so a test on your own writing can be done without handing the draft to anyone. Keep the test copy inside any research ethics, confidentiality or embargo arrangement that covers the manuscript itself."
     },
     {
-      "question": "Can I use the same paragraph to test other tools?",
-      "answer": "Yes. The paragraph and the answers are tool-neutral. Run it unchanged on any proofreader, score against the same eight answers, and the numbers are comparable."
+      "question": "Where can I find the full check list, so I can compare tools on the same terms?",
+      "answer": "AI Proofreader publishes it. The [check scope and protected zone rules](/methodology/) state every deliverable, when an edit is withheld, and what the proofreader declines to verify; no other tool is ranked or scored here, so the list is the standard you apply to any product."
     },
     {
-      "question": "What does it mean if a tool edits protected content?",
-      "answer": "If a tool changes a citation, number, equation or technical term, it is failing the protection layer, not scoring a hit or a miss. Treat it as a reason to distrust the tool on academic text, and record it separately from your hit count."
+      "question": "My readability score dropped after I accepted a fix. Was that an error?",
+      "answer": "Usually not. A sentence-length measure falls when one long sentence becomes two, so accepting a comma-splice fix lowers it; averaging over the draft keeps that change small. Compare scores before and after on the same text, and aim for a lower score only where your target reader needs it."
     },
     {
-      "question": "When should a miss matter to an author?",
-      "answer": "When it is the kind of error a reviewer would notice. A miss on a visible surface error in an abstract or a results paragraph costs more than one buried mid-sentence, so weigh misses by where your draft carries them."
+      "question": "How can I tell whether an accuracy claim on a proofreading tool holds up?",
+      "answer": "Ask what was seeded, by whom, and whether the texts were unseen before publishing, then repeat the test on a passage the tool has never seen. A figure quoted from developer testing, with no count of misses and no negative examples, cannot be checked. [The guide on what a proofreading tool misses](/ai-proofreading/) distinguishes the two kinds of claim."
+    },
+    {
+      "question": "Is a spelling dictionary enough for academic text?",
+      "answer": "Not alone, and the method is written for that limit. A spelling dictionary checks whether a word exists and stays silent on whether it is the word you meant; technical terms are therefore matched before the dictionary and preserved, which is why a term the dictionary lacks is reported rather than corrected. [The academic proofreader page](/academic-proofreader/) covers the terms and numbers this protects."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Proofreading Test Methodology",
+        "description": "How every check works, which protected zones block an edit, what the proofreader does not verify, and how to reproduce a check on your own draft.",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://aiproofreader.org/methodology/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Proofreader",
+          "url": "https://aiproofreader.org/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Proofreader",
+          "url": "https://aiproofreader.org/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does testing a proofreading tool require sending my manuscript to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free pass runs entirely in your browser and uploads nothing, so a test on your own writing can be done without handing the draft to anyone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I find the full check list, so I can compare tools on the same terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI Proofreader publishes it: the check scope and protected zone rules state every deliverable, when an edit is withheld, and what the proofreader declines to verify."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

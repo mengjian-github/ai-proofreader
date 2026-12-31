@@ -1,76 +1,72 @@
 {
-  "title": "About AI Proofreader",
-  "description": "Who runs AI Proofreader, how a check works on your device, and what this site deliberately does not do.",
+  "title": "About AI Proofreader — How the Checks Work and Who Runs It",
+  "description": "AI Proofreader is an independent site for academic English, run by its owner. Free rule-based checks run in your browser; a paid cloud pass rewrites what rules cannot.",
   "h1": "About AI Proofreader",
-  "heroText": "AI Proofreader is a language-check tool for people who write academic papers in English and would rather not upload an unpublished manuscript to have it proofread. It runs the checks in your browser and lets you decide every change.",
-  "ctas": [],
-  "sections": [
+  "heroText": "AI Proofreader checks academic English for the errors a spell checker misses: broken punctuation, repeated words, inflated phrasing, wrong readiness, and terms that should not move.",
+  "ctas": [
     {
-      "id": "how-it-works",
-      "title": "How a result is made",
-      "body": "The check is a set of language rules plus a spelling dictionary that lives on your device. It reads the text you paste inside your browser, marks spelling, punctuation, repeated words and readability issues with a reason for each, and returns a diff you accept or reject line by line.",
-      "items": [
-        {
-          "title": "Where it runs",
-          "body": "In a recent desktop or mobile browser. The checks need a modern browser's processing power; on an old device the check may run slowly."
-        },
-        {
-          "title": "What follows from that",
-          "body": "You can check text without signing in. Your draft stays in the browser throughout the check."
-        },
-        {
-          "title": "How suggestions are made",
-          "body": "The free checker uses spelling and punctuation rules, repeated-word detection and sentence length. It runs without a language model and never falls back to cloud editing."
-        }
-      ]
-    },
-    {
-      "id": "not-do",
-      "title": "What it does not do",
-      "body": "Some absences are choices, and they are stated here so you can plan around them.",
-      "items": [
-        {
-          "title": "No content judgment",
-          "body": "It checks language only. It does not evaluate your argument, check facts, generate citations or measure similarity against other texts."
-        },
-        {
-          "title": "No automatic rewriting",
-          "body": "Nothing is applied without you. Every change is a suggestion you accept or reject, in the free mode and the paid one alike."
-        }
-      ]
-    },
-    {
-      "id": "who",
-      "title": "Who runs it",
-      "body": "AI Proofreader is an independent site run by its owner, not affiliated with or endorsed by the commercial academic editing tools in its field. If a suggestion looks wrong or something you need is missing, write through the [contact form](/contact/): describe the input and the result you expected. The [privacy page](/privacy/) explains what happens to your text in each mode."
+      "label": "Open the proofreader",
+      "href": "/",
+      "primary": true,
+      "action": "link"
     }
   ],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The free pass reads the text you paste, runs checks in your browser and returns a list of changes you accept or reject. Nothing you paste is uploaded.",
+      "items": [
+        {
+          "title": "What it reads",
+          "body": "The text you paste, plus the dictionary words you have added and the list of terms to protect: citations, numbers, equations and technical terms. It runs rule-based checks as you type and shows a word-level diff of what it would change."
+        },
+        {
+          "title": "Where it runs",
+          "body": "Free checks run on your own device, in the browser, with no sign-in and no count. That sets a limit: an old or locked-down browser may not run them, and the browser's own spell checker is the fallback. Only a cloud edit pass leaves your device, sending your text to the site's server."
+        },
+        {
+          "title": "What it returns",
+          "body": "A marked-up list of findings, a readability score, and an edited text you accept or reject word by word. A cloud edit pass returns a rewritten passage set with citations, numbers, equations and technical terms restored."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The product leaves out two things on purpose.",
+      "items": [
+        {
+          "title": "It does not rewrite your argument",
+          "body": "It will not restructure a chapter, add sources, or change what your data says. It fixes language; the claim is yours."
+        },
+        {
+          "title": "It does not score for AI writing",
+          "body": "There is no detector, no humanizer and no paraphrasing mode here. The output is the same text, corrected."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "AI Proofreader is an independent site run by its owner, not a university, a publisher or a language service. No affiliation is claimed with the journals or software it names.",
+      "items": [
+        {
+          "title": "Reach the owner",
+          "body": "Write through the form on the [contact page](/contact/) — a wrong result, a missing term in the dictionary, a billing question or a deletion request all land there."
+        }
+      ]
+    }
+  ],
+  "faq": [],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org-about",
-        "name": "AI Proofreader"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://site.example/about/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About",
-            "item": "https://site.example/about/"
-          }
-        ]
-      }
-    ]
+    "@type": "AboutPage",
+    "name": "About AI Proofreader",
+    "url": "https://aiproofreader.org/about/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Proofreader"
+    }
   }
 }

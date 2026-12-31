@@ -1,8 +1,10 @@
 import {deliver, prices} from './delivery.mjs';
 import catalog from './catalog.mjs';
-const plans = {free:{chunks:0},pro:{chunks:40,monthlyChunks:40},'pro-annual':{chunks:40,monthlyChunks:40},'thesis-pass':{chunks:60,days:31}};
-const offerEnd = '2027-01-08T23:59:59.000Z';
-const offerActive = () => Date.now() <= Date.parse(offerEnd);
+const proLimits={cloud_edit_passes_per_month:100,max_document_words:25000,word_tracked_changes_exports_per_month:10};
+const studioLimits={cloud_edit_passes_per_month:400,max_document_words:100000,word_tracked_changes_exports_per_month:50};
+const plans={free:{cloud_edit_passes_per_month:0,max_check_words:50000},pro:{...proLimits,chunks:100,monthlyChunks:100},'pro-annual':{...proLimits,chunks:100,monthlyChunks:100},studio:{...studioLimits,chunks:400,monthlyChunks:400},'studio-annual':{...studioLimits,chunks:400,monthlyChunks:400},'thesis-pass':{chunks:60,days:31}};
+const offerEnd = null;
+const offerActive = () => offerEnd === null || Date.now() <= Date.parse(offerEnd);
 const now = () => Math.floor(Date.now()/1000);
 export async function localAccount(db,user){
  const subject=String(user.subject||'');
@@ -66,11 +68,11 @@ export async function billing(request,env,user,json){
   if(path==='return')return redirect('/?checkout=success');
   const row=user&&await db.prepare(`SELECT * FROM subscriptions WHERE user_id=? AND status IN ('active','trialing') AND current_period_end>? ORDER BY updated_at DESC LIMIT 1`).bind(user.id,now()).first();
   if(path==='plan'){
-   const offers=[{plan:'pro',ends_at:offerEnd,active:offerActive()}];
+   const offers=[{plan:'pro',first_month_usd:4.95,regular_usd:9.95,active:offerActive()}];
    // Cookie-free visitors: only the free plan and public limits. Buyer identity
    // and private grants (their tier, paid flag, paid-tier limits) are visible
    // only to a verified session.
-   if(!user)return json({offers,current:'free',tier:'free',paid:false,limits:plans.free,plans:{free:plans.free},publicSales:true,billingRequired:true});
+   if(!user)return json({offers,current:'free',tier:'free',paid:false,limits:plans.free,plans,publicSales:true,billingRequired:true});
    const tier=row?.tier_id||'free';return json({offers,current:tier,tier,paid:!!row,limits:plans[tier],plans,publicSales:true,billingRequired:true});
   }
   if(!['checkout','portal'].includes(path))return json({error:'not_found'},404);
@@ -94,7 +96,7 @@ export async function billing(request,env,user,json){
   if(user.subject&&!user.local)user.id=await localAccount(db,user);
   const pass=tier==='thesis-pass';
   const intro=tier==='pro'&&offerActive()&&!await db.prepare('SELECT id FROM subscriptions WHERE user_id=? LIMIT 1').bind(user.id).first();
-  const cents=intro?100:prices[tier];
+  const cents=intro?495:prices[tier];
   const seed=JSON.stringify([project,user.id,tier,products[tier].price,cents,Math.floor(now()/1800)]);
   const order=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(seed))),b=>b.toString(16).padStart(2,'0')).join('');
   const metadata={shipsite_order_id:order,order_id:order,price_id:products[tier].price,shipsite_project_id:project,shipsite_tier_id:tier,user_id:user.id};

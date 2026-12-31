@@ -1,74 +1,73 @@
 {
-  "title": "AI Proofreader Terms of Service",
-  "description": "The terms for using AI Proofreader: what the free check and paid edits do and do not promise, acceptable use, and your billing rights.",
-  "h1": "Terms of Service",
-  "heroText": "These terms govern your use of AI Proofreader. By using the site you accept them.",
+  "title": "AI Proofreader Terms of Use — What the Service Does and Does Not",
+  "description": "The terms for using AI Proofreader: free in-browser checks, paid cloud edit passes, your copy of the work, and the honest limits of an automated proofreader.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover your use of AI Proofreader: the free checks that run in your browser and a paid cloud edit pass that runs on the site's server.",
   "ctas": [
     {
-      "label": "Check your paper free",
+      "label": "Open the proofreader",
       "href": "/",
-      "primary": true
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
-      "id": "the-service",
+      "id": "what-the-service-is",
       "title": "What the service is",
-      "body": "The free proofreader applies spelling, punctuation, repetition and readability rules in your browser. It does not run a language model or transmit your document for cloud processing, including when a local check fails.",
+      "body": "AI Proofreader is an automated proofreader for academic English. It finds language issues and offers changes you accept or reject; it does not guarantee a publication outcome.",
       "items": [
         {
-          "title": "Paid cloud edits",
-          "body": "Paid cloud editing is currently unavailable. The free checker cannot switch to a paid service."
+          "title": "Your copy of the work",
+          "body": "Keep a copy of every draft before you accept changes. The edited text exists in your browser session, and a truncated or lost tab takes it with it."
+        },
+        {
+          "title": "Your responsibility",
+          "body": "You are responsible for the text you check, for the decision to accept a change, and for the claims, data and citations in the paper. A tool cannot replace your judgement."
         }
       ]
     },
     {
-      "id": "no-guarantees",
-      "title": "No guarantees about results",
-      "body": "Suggestions are candidates you accept or reject; none is automatically applied. The service does not guarantee that an edited paper is free of errors, will pass peer review, or meets any journal's requirements. You remain responsible for your text.",
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Cloud edit passes are sold on the monthly and yearly plans and are the only part of the service that costs money.",
       "items": [
         {
-          "title": "Protected content",
-          "body": "The tool deliberately leaves citations, numbers, equations and technical terms alone by default. Check the diff anyway before you accept changes."
+          "title": "One pass, one piece",
+          "body": "A pass covers one piece of text up to 700 words and is counted whether or not you accept the rewrite. Passes reset each billing month and do not carry over."
+        },
+        {
+          "title": "Fair use",
+          "body": "Do not submit material you have no right to check, and do not resell or copy the tool. The site may suspend an account that abuses the allowance."
         }
       ]
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the service to process text you have no right to process, or to attempt to disrupt or reverse-engineer the site. The tool is independent and not affiliated with the commercial academic tools or publishers it may be compared with; their names are used only to describe the category."
-    },
+      "id": "affiliation-and-changes",
+      "title": "Independence and changes",
+      "body": "AI Proofreader is an independent site run by its owner. It is not affiliated with a university, publisher, or the journals, software or brands it names in its copy, which are named only to describe them.",
+      "items": [
+        {
+          "title": "Changes to these terms",
+          "body": "Terms may be updated; the date of the version you accepted is on the account page. Continuing to use the service after a change means the new terms apply."
+        },
+        {
+          "title": "Liability",
+          "body": "The service is offered as it is, without a guarantee that a paper will be accepted or that every error is found. The site's liability is limited to what you paid in the last twelve months."
+        }
+      ]
+    }
+  ],
+  "faq": [
     {
-      "id": "billing",
-      "title": "Billing and charges",
-      "body": "Paid plans are charged through Stripe at the prices shown on the pricing page. Pro renews monthly or yearly until you cancel. To cancel, sign in and select Manage subscription on the pricing page. The Thesis Pass does not renew. This site does not store your card. Cancellation and refunds follow the refunds page."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "Material changes are announced on this page with a new effective date. Continued use after a change means you accept it."
+      "question": "Can I use the free checks commercially?",
+      "answer": "Yes. Rule-based checks run on your own device at no cost and on no count, so a writer or a department can use them on any draft they are entitled to check. What the terms limit is reselling or copying the tool itself."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Terms",
-            "item": "https://site.example/terms/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://aiproofreader.org/terms/"
   }
 }

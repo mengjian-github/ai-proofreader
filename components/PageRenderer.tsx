@@ -13,7 +13,46 @@ import { nativeRoutes } from "./native/registry";
 import FontStylesheets from "./FontStylesheets";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+const CHUNK_RELOAD_SCRIPT = `(function(){
+try{
+var k="shipsite-chunk-reload:"+location.pathname;
+var used=false;
+function mark(){used=true}
+["pointerdown","keydown","input","change","paste","drop","click","submit","touchstart"].forEach(function(ev){
+  addEventListener(ev,mark,{capture:true,passive:true});
+});
+function banner(){
+  if(document.getElementById("shipsite-chunk-error"))return;
+  var d=document.createElement("div");
+  d.id="shipsite-chunk-error";
+  d.setAttribute("role","alert");
+  d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#1B4B8F;color:#fff;padding:14px 18px;font:16px/1.45 system-ui,sans-serif;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap";
+  var s=document.createElement("span");
+  s.textContent="Part of this page could not load. Your files and edits are kept; retry to continue.";
+  var b=document.createElement("button");
+  b.type="button";
+  b.textContent="Retry";
+  b.style.cssText="background:#fff;color:#1B4B8F;border:0;border-radius:6px;padding:10px 20px;font:600 16px/1.2 system-ui,sans-serif;cursor:pointer";
+  b.addEventListener("click",function(){location.reload()});
+  d.appendChild(s);d.appendChild(b);
+  (document.body||document.documentElement).appendChild(d);
+}
+function recover(){
+  if(used){banner();return}
+  try{if(sessionStorage.getItem(k)){banner();return}sessionStorage.setItem(k,"1")}catch(e){banner();return}
+  location.reload();
+}
+addEventListener("error",function(e){
+  var t=e.target;
+  if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;
+  if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)recover();
+},true);
+addEventListener("unhandledrejection",function(e){
+  var r=e.reason;
+  if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))recover();
+});
+}catch(e){}
+})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

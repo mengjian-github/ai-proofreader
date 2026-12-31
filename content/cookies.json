@@ -1,49 +1,54 @@
 {
-  "title": "Cookie Policy — AI Proofreader",
-  "description": "Cookie Policy for AI Proofreader: data practices, commitments, and how to reach the operator.",
+  "title": "AI Proofreader Cookie Policy — No Advertising or Analytics Cookies",
+  "description": "AI Proofreader sets no advertising or analytics cookies. What the browser stores to make a free check work, and what a paid account keeps instead.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AI Proofreader. Practices change only after this page is updated.",
+  "heroText": "This site sets no advertising or analytics cookies. The small store a browser keeps is what makes a free check work without an account.",
   "ctas": [
     {
-      "label": "Check your paper free",
-      "href": "/",
-      "primary": true,
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false,
       "action": "link"
     }
   ],
   "sections": [
     {
       "id": "what-is-stored",
-      "title": "What is stored, and where",
-      "body": "The tool keeps your preferences in your own browser's local storage: things like whether you want the free check's suggestions shown in a side-by-side diff. That storage stays on your device, is not sent anywhere, and clearing your browser data removes it.",
+      "title": "What your browser stores",
+      "body": "A free check needs a little space in the browser so your dictionary words and your accepted changes survive a reload.",
       "items": [
         {
-          "title": "Sign-in sessions",
-          "body": "If you buy a plan and sign in, the session is kept in a cookie so you stay signed in. It holds no document content."
+          "title": "Dictionary and settings",
+          "body": "Words you add and the options you chose are kept in the browser on that device. They are not sent to the site."
+        },
+        {
+          "title": "Paid account",
+          "body": "When you buy a plan, the payment provider sets a cookie so the account can sign in and show your pass count. It is used for that and nothing else."
         }
       ]
     },
     {
-      "id": "no-tracking",
-      "title": "No tracking",
-      "body": "We count page visits and completed checks without advertising cookies, visitor identifiers or the text you check. Paid checkout runs on Stripe's own pages, which have their own cookie notice."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-affiliation",
-      "body": "The tool is independent and not affiliated with the commercial academic tools or publishers it may be compared with; their names are used only to describe the category."
-    },
-    {
-      "id": "questions-cookies",
-      "title": "Questions",
-      "body": "Write through the contact form if anything here is unclear. The fuller picture of how your text is handled is on the privacy page."
+      "id": "what-is-not-set",
+      "title": "What is not set",
+      "body": "There is no ad network, no analytics tag and no third-party tracker on these pages.",
+      "items": [
+        {
+          "title": "Your choice",
+          "body": "Clearing site data in the browser removes the dictionary words and settings described above; it does not touch your paper, which was never stored on a server."
+        }
+      ]
     }
   ],
-  "faq": [],
+  "faq": [
+    {
+      "question": "Can I use the tool with cookies blocked?",
+      "answer": "Yes. A free check runs without the store the browser keeps and without a cookie; blocking cookies only means your added dictionary words and accepted changes reset when the page is reloaded, and the paid account cannot sign in."
+    }
+  ],
   "schema": {
     "@context": "https://schema.org",
-    "dateModified": "2026-12-14",
     "@type": "WebPage",
-    "name": "Cookie Policy"
+    "name": "Cookie Policy",
+    "url": "https://aiproofreader.org/cookies/"
   }
 }

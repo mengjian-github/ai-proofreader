@@ -19,6 +19,7 @@ export type UiStrings = {
   runCheck: string;
   checking: string;
   sample: string;
+  sampleCredit: string;
   pasteLabel: string;
   pasteHint: string;
   pastePlaceholder: string;
@@ -139,6 +140,8 @@ export type UiStrings = {
   spaceBeforePunctuation: string;
   longSentence: string;
   spellingCorrection: string;
+  grammarPattern: string;
+  punctuationLabel: string;
   sentences: string;
   longSentences: string;
   addToDictionary: string;
@@ -148,6 +151,8 @@ export type UiStrings = {
   fileTypeError: string;
   fileLoaded: string;
   enterText: string;
+  emptyError: string;
+  textTooShort: string;
   progress: string;
   reviewResult: string;
   noIssues: string;
@@ -189,6 +194,7 @@ export function uiStringsFor(_language: string): UiStrings {
     runCheck: "Proofread my text",
     checking: "Checking your text…",
     sample: "Try a sample",
+    sampleCredit: "Sample paragraph written for this demo — clear it and paste your own text.",
     pasteLabel: "Paste your academic text",
     pasteHint: "Up to 8,000 words per check · .txt files supported",
     pastePlaceholder: "Paste a paragraph, essay or thesis section here…",
@@ -201,7 +207,7 @@ export function uiStringsFor(_language: string): UiStrings {
     readability: "Sentence readability",
     countSuffix: "to review",
     countTitle: "suggestions to review",
-    protectedTitle: "Academic details stay untouched",
+    protectedTitle: "Protected zones",
     protectedBody: "Bracket citations, URLs, inline numbers, capitalised terms and acronyms are protected before checking.",
     reviewTitle: "Review each change",
     reviewHint: "Accept or reject every suggestion. Only accepted changes enter the clean text.",
@@ -310,6 +316,8 @@ export function uiStringsFor(_language: string): UiStrings {
     spaceBeforePunctuation: "Space before punctuation",
     longSentence: "Long sentence",
     spellingCorrection: "Spelling",
+    grammarPattern: "Grammar pattern",
+    punctuationLabel: "Punctuation",
     sentences: "sentences",
     longSentences: "long sentences",
     addToDictionary: "Add to dictionary",
@@ -317,7 +325,9 @@ export function uiStringsFor(_language: string): UiStrings {
     dictionaryError: "The word could not be saved in this browser. You can still accept or reject the suggestion.",
     fileTypeError: "Choose a UTF-8 plain-text .txt file.",
     fileLoaded: "File loaded. Review the text, then run the check.",
-    enterText: "Enter text to check",
+    enterText: "Paste some text",
+    emptyError: "No lines: paste some text to check.",
+    textTooShort: "This text is shorter than a few words, so there is nothing to check yet. Paste a sentence or more.",
     progress: "Checking your text",
     reviewResult: "Review your result",
     noIssues: "No surface issues found in this check.",
