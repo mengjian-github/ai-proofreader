@@ -233,6 +233,22 @@ const asideFrom = (section: SectionData): React.ReactNode => {
   return aside.length ? <>{aside}</> : null;
 };
 
+/**
+ * A table that is the whole of a section's aside and carries three or more
+ * columns cannot sit in the narrow side column beside a short paragraph: it
+ * leaves a tall empty column beside it. It leads the section below its prose
+ * at full width instead.
+ */
+const wideTableOnly = (section: SectionData) =>
+  Boolean(
+    section.table &&
+      (section.table.columns?.length ?? 0) >= 3 &&
+      !section.steps?.length &&
+      !section.lastCheckedAt &&
+      !section.table?.lastCheckedAt &&
+      !(section.items?.length && !["not-do", "what-to-write-about", "paragraph", "answers", "how-to", "scoring"].includes(section.id)),
+  );
+
 /** The reading text (paragraphs only) of a section, for a section whose figure sits beside it. */
 const proseOf = (section: SectionData) =>
   splitParagraphs(section.body, section.id).map((paragraph, paragraphIndex) => paragraphOf(section, paragraph, paragraphIndex));
@@ -250,7 +266,7 @@ export default function ContentSections({ content, page }: { content: PageData; 
         </Section>
       ) : null}
       {content.sections.map((section, index) => {
-        const aside = asideFrom(section);
+        const aside = wideTableOnly(section) ? null : asideFrom(section);
         const prose = proseOf(section);
         const reading = !aside && prose.length > 0;
         // A section that reads in its own column takes its heading from the
