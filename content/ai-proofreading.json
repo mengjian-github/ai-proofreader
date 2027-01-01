@@ -79,7 +79,7 @@
     {
       "id": "protected-zones",
       "title": "Protected zones and what they cost you",
-      "body": "Citations, numbers, equations and technical terms are the parts an academic paragraph cannot afford to have a checker change. The checker masks each one before any rule runs, then restores it, so an edit can land beside a citation but never inside it.",
+      "body": "Citations, numbers, equations and technical terms are the parts an academic paragraph cannot afford to have a checker change. The checker masks each one before any rule runs, then restores it, so an edit can land beside a citation but never inside it. The [academic proofreader](/academic-proofreader/) page walks through these protected zones, what they leave unchecked and how to test them.",
       "items": [
         {
           "title": "What counts as protected",
