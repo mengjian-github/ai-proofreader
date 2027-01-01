@@ -2,7 +2,7 @@
   "title": "Academic Proofreader: Citations, Numbers and Terms Kept",
   "description": "An academic proofreader for theses and manuscripts: protect citations, numbers, equations and technical terms, then accept or reject each fix locally.",
   "h1": "Academic Proofreader for Theses and Manuscripts",
-  "heroText": "Paste a thesis chapter or a journal manuscript and this academic proofreader reports errors sentence by sentence while its protected zones keep in-text citations, numbers and units, equations and technical terms whole. The free pass runs in your browser, with no sign-in and no count, so what you paste stays on your device. A stronger cloud model handles the rewriting a rule set cannot do; that path is paid and sends your input to the site's server. Nothing here guesses whether a citation is real, checks for plagiarism or judges your argument.",
+  "heroText": "Paste a thesis chapter or a journal manuscript and this academic proofreader reports errors sentence by sentence while its protected zones keep in-text citations, numbers and units, equations and technical terms whole. The free pass runs in your browser, with no sign-in and no count, so what you paste stays on your device. A stronger cloud model handles the rewriting a rule set cannot do; that path is paid and sends your input to the site's server. Nothing here guesses whether a citation is real, checks for plagiarism or judges your argument. Academic proofreading in this pass stays mechanical: corrections touch spelling, punctuation and repetition, and never rewrite your findings.",
   "ctas": [
     {
       "label": "Proofread my manuscript",
@@ -98,7 +98,7 @@
     {
       "id": "thesis-and-manuscript-cases",
       "title": "Thesis and manuscript cases",
-      "body": "This academic proofreader meets six manuscript situations before submission, and each one raises a different kind of false alarm.",
+      "body": "This academic proofreader meets six manuscript situations before submission, and each one raises a different kind of false alarm. Read academic proofreading as checking the wording you already wrote, one sentence at a time, rather than rewriting the study; that is the work this academic proofreader reports on.",
       "items": [
         {
           "title": "A dissertation chapter for a supervisor",
