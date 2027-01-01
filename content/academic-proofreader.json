@@ -286,11 +286,11 @@
     },
     {
       "question": "Can I proofread a long chapter for free?",
-      "answer": "Yes. The free check runs in your browser with no sign-in and no count, so a long chapter costs nothing and stays on your device. Rewriting past what rules can do is the paid cloud pass, which sends your input to the site's server."
+      "answer": "Yes. The free check runs in your browser with no sign-in and no count, so a long chapter costs nothing and stays on your device. A text longer than 8,000 words is checked up to the first 8,000 words, and the report tells you what was skipped."
     },
     {
       "question": "What does the readability score mean for a chapter?",
-      "answer": "It is a reading-difficulty figure for the passage you pasted, not a grade for the writing. Use it to find paragraphs that have run long or dense with subordinate clauses. A low score never means the argument is weak, and a high one never means the chapter is finished."
+      "answer": "Use it to find paragraphs that have run long or dense with subordinate clauses, and pair it with the average sentence length when one figure looks alarming. A low score never means the argument is weak, and a high one never means the chapter is finished."
     },
     {
       "question": "Can I get the changes as tracked changes in Word?",
@@ -375,7 +375,7 @@
             "name": "Can I proofread a long chapter for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The free check runs in your browser with no sign-in and no count, so a long chapter costs nothing and stays on your device. Rewriting past what rules can do is the paid cloud pass, which sends your input to the site's server."
+              "text": "Yes. The free check runs in your browser with no sign-in and no count, so a long chapter costs nothing and stays on your device. A text longer than 8,000 words is checked up to the first 8,000 words, and the report tells you what was skipped."
             }
           },
           {
@@ -383,7 +383,7 @@
             "name": "What does the readability score mean for a chapter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is a reading-difficulty figure for the passage you pasted, not a grade for the writing. Use it to find paragraphs that have run long or dense with subordinate clauses. A low score never means the argument is weak, and a high one never means the chapter is finished."
+              "text": "Use it to find paragraphs that have run long or dense with subordinate clauses, and pair it with the average sentence length when one figure looks alarming. A low score never means the argument is weak, and a high one never means the chapter is finished."
             }
           },
           {

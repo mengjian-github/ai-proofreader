@@ -63,7 +63,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
   const runRef = useRef(0);
 
   const words = useMemo(() => countWords(text), [text]);
-  const ready = words > 0 && words <= maxWords;
+  const ready = words > 0;
   const visible = useMemo(
     () => report?.suggestions.filter(item => filterMatches(item, filter)) ?? [],
     [report, filter],
@@ -91,6 +91,27 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     return () => window.cancelAnimationFrame(id);
   }, [report]);
 
+  function clipText(value: string): { source: string; checked: number; total: number } {
+    const total = countWords(value);
+    if (total > maxWords) {
+      const re = /\S+/g;
+      let match: RegExpExecArray | null;
+      let end = value.length;
+      let n = 0;
+      while ((match = re.exec(value))) {
+        n += 1;
+        if (n > maxWords) { end = match.index; break; }
+      }
+      const source = value.slice(0, end).trimEnd();
+      return { source, checked: countWords(source), total };
+    }
+    if (value.length > 200000) {
+      const source = value.slice(0, 200000);
+      return { source, checked: countWords(source), total };
+    }
+    return { source: value, checked: total, total };
+  }
+
   function editText(value: string) {
     runRef.current += 1;
     const count = countWords(value);
@@ -99,7 +120,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
     setShortText(false);
     setExample(false);
     setDecisions({});
-    setPhase(count > maxWords ? "error" : count ? "ready" : "idle");
+    setPhase(count ? "ready" : "idle");
     setStatus(count > maxWords ? ui.textTooLong : "");
     setCopied(false);
   }
@@ -145,11 +166,6 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
       inputRef.current?.focus();
       return;
     }
-    if (words > maxWords) {
-      setPhase("error");
-      setStatus(ui.textTooLong);
-      return;
-    }
     if (words < 3) {
       setShortText(true);
       setReport({ suggestions: [], protectedRanges: [], words, sentences: 0 });
@@ -161,7 +177,8 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
       return;
     }
     const token = ++runRef.current;
-    const source = text;
+    const clipped = clipText(text);
+    const source = clipped.source;
     setPhase("working");
     setStatus(ui.progress);
     window.setTimeout(() => {
@@ -173,7 +190,9 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
         setFilter("all");
         setView("clean");
         setPhase("result");
-        setStatus(next.suggestions.length ? ui.reviewResult : ui.noIssues);
+        setStatus(clipped.checked < clipped.total
+          ? ui.checkedFirstWords.replace("$1", String(clipped.checked)).replace("$2", String(clipped.total))
+          : next.suggestions.length ? ui.reviewResult : ui.noIssues);
       } catch {
         setPhase("error");
         setStatus(ui.checkError);
@@ -196,7 +215,7 @@ export function ProofreaderTool({ strings: ui, maxWords = 8000 }: { strings: UiS
       const dictionary = localDictionary();
       const word = item.original.trim().toLocaleLowerCase();
       window.localStorage.setItem("aip-dict", JSON.stringify([...new Set([...dictionary, word])]));
-      const next = proofread(text, ALL_RULES, localDictionary());
+      const next = proofread(clipText(text).source, ALL_RULES, localDictionary());
       setReport(next);
       setDecisions(current => Object.fromEntries(next.suggestions.map(suggestion => [suggestion.id, current[suggestion.id] ?? "pending"])));
       setStatus(ui.addedToDictionary);

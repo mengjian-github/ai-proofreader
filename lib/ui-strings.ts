@@ -53,6 +53,7 @@ export type UiStrings = {
   clear: string;
   clearLabel: string;
   textTooLong: string;
+  checkedFirstWords: string;
   chooseFirst: string;
   fileReadError: string;
     fileTooLarge: string;
@@ -228,7 +229,8 @@ export function uiStringsFor(_language: string): UiStrings {
     rejectAll: "Reject all",
     clear: "Start again",
     clearLabel: "Clear the current text and review",
-    textTooLong: "This text is over 8,000 words. Shorten it or check it in sections.",
+    textTooLong: "This text is over 8,000 words. The check covers the first 8,000 words and notes what was skipped.",
+    checkedFirstWords: "Checked the first $1 of $2 words. The rest was not checked; paste the remaining section to check it.",
     chooseFirst: "Paste or choose some text first.",
     fileReadError: "That file could not be read. Choose a UTF-8 plain-text .txt file.",
     fileTooLarge: "That file is over 1 MB. Choose a smaller plain-text file.",

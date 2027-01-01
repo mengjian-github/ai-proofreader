@@ -14,7 +14,7 @@ export type Suggestion = {
   sentence: number;
   protected: boolean;
 };
-export type ProtectedRange = { start: number; end: number; kind: "citation" | "number" | "statistic" | "equation" | "email" | "url" };
+export type ProtectedRange = { start: number; end: number; kind: "citation" | "number" | "statistic" | "equation" | "term" | "email" | "url" };
 export type ProofreadResult = { suggestions: Suggestion[]; protectedRanges: ProtectedRange[]; words: number; sentences: number };
 export type Report = ProofreadResult;
 
@@ -51,11 +51,22 @@ export function protectText(text: string): ProtectedRange[] {
     [/\[[0-9]+(?:\s*[-,–]\s*[0-9]+)*\]/g, "citation"],
     [/\b(?:p|t|f|r|d)\s*[<=>]\s*-?\d+(?:\.\d+)?\b/gi, "statistic"],
     [/\bn\s*=\s*\d+\b/gi, "statistic"],
+    [/\b\d+(?:[.,]\d+)?\s*(?:%|‰|°C|°F|mg|kg|µg|μg|ng|mL|ml|µL|μL|cm|mm|km|µm|μm|nm|ms|min|h|Hz|kHz|MHz|GHz|Pa|kPa|MPa|mmol|µmol|μmol|nmol|mM|µM|μM|nM|kcal|kJ|IU|rpm|dB)\b/g, "number"],
     [/\b\d+(?:\.\d+)?\s*%/g, "number"],
-    [/\b\d+(?:,\d{3})+(?:\.\d+)?\b|\b\d+\.\d+\b/g, "number"],
+    [/\b\d+(?:,\d{3})+(?:\.\d+)?\b|\b\d+\.\d+\b|\b\d+(?:[.,]\d+)*\b/g, "number"],
     [/\b[A-Za-z]\s*=\s*[-+]?\d+(?:\.\d+)?(?:\s*[-+*/^]\s*[-+]?\d+(?:\.\d+)?)*\b/g, "equation"],
     [/https?:\/\/[^\s<>"']+/g, "url"],
     [/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "email"],
+    // Technical terms: acronyms and initialisms (DNA, PCR, mRNA, PhD),
+    // hyphenated compounds (p-value, t-test, chi-square, COVID-19),
+    // subscript/chemical notation (H2O, CO2, R2), Greek-letter variables and
+    // symbols, and scholarly abbreviations and Latin terms. A match range is
+    // held unchanged by every rule.
+    [/\b(?:[A-Z]{2,}[A-Za-z0-9]*|[A-Za-z]{0,3}[A-Z]{2,}[A-Za-z0-9]*|[A-Za-z]*[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b/g, "term"],
+    [/\b[A-Za-z0-9]+(?:[-–][A-Za-z0-9]+)+\b/g, "term"],
+    [/\b[A-Za-z]+\d+[A-Za-z0-9]*\b/g, "term"],
+    [/[α-ωΑ-Ω]+[A-Za-z0-9]*/g, "term"],
+    [/\b(?:(?:et|ibid|cf)\.|i\.e\.|e\.g\.|vs\.|in vivo|in vitro|in situ|ex vivo|post hoc|ad hoc|a priori|per se|vice versa|inter alia|status quo|nota bene|n\.b\.)\b/gi, "term"],
   ];
   for (const [pattern, kind] of patterns) {
     for (const match of text.matchAll(pattern)) {
@@ -97,10 +108,14 @@ function sentenceRanges(text: string): Array<{ start: number; end: number; text:
 export function proofread(text: string, options: RuleOptions = { spelling: true, mechanics: true, readability: true }, dictionary: string[] = []): ProofreadResult {
   const protectedRanges = protectText(text);
   const isProtected = (start: number, end: number) => protectedRanges.some(range => start < range.end && end > range.start);
+  const sentenceIsProtected = (span: [number, number]) => isProtected(span[0], span[1]);
   const sentences = sentenceRanges(text);
   const suggestions: Suggestion[] = [];
-  const add = (kind: SuggestionKind, offset: number, length: number, original: string, replacement: string, reason: string) => {
-    if (!length || isProtected(offset, offset + length)) return;
+  // `protectSpan` lets whitespace-only rules (punctuation, double spaces) run at
+  // the edge of a protected citation/number/term without touching its text.
+  const add = (kind: SuggestionKind, offset: number, length: number, original: string, replacement: string, reason: string, protectSpan?: [number, number]) => {
+    if (!length) return;
+    if (kind !== "sentence" && sentenceIsProtected(protectSpan ?? [offset, offset + length])) return;
     if (kind !== "sentence" && suggestions.some(item => offset < item.offset + item.length && offset + length > item.offset)) return;
     const category: Category = kind === "spelling" ? "spelling" : kind === "sentence" ? "readability" : "mechanics";
     if (!options[category]) return;
