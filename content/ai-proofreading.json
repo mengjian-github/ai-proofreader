@@ -25,7 +25,7 @@
       "items": [
         {
           "title": "Spelling against a dictionary",
-          "body": "The browser holds a spelling dictionary of standard English and flags any word that is not in it. It gives suggestions and leaves the decision to you. That is why a name, a Latin phrase or a coined term comes back flagged, and why a flagged word can be kept rather than changed."
+          "body": "For AI proofreading, the browser holds a spelling dictionary of standard English and flags any word that is not in it. It gives suggestions and leaves the decision to you. That is why a name, a Latin phrase or a coined term comes back flagged, and why a flagged word can be kept rather than changed."
         },
         {
           "title": "Punctuation and spacing",

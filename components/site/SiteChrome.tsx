@@ -100,6 +100,10 @@ export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
+  const [year, setYear] = useState<number | null>(null);
+  useEffect(() => {
+    setYear(new Date().getUTCFullYear());
+  }, []);
   return (
     <footer className="ss-footer ap-footer">
       <div className="ss-container ap-footer-grid">
@@ -117,7 +121,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         ))}
       </div>
       <div className="ss-container ap-footer-small">
-        <span>© {new Date().getUTCFullYear()} {config.brandName}</span>
+        <span>© {year ? year + " " : ""}{config.brandName}</span>
         <span>Local proofreading. Your words stay yours.</span>
       </div>
     </footer>

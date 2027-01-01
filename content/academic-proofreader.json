@@ -2,7 +2,7 @@
   "title": "Academic Proofreader: Citations, Numbers and Terms Kept",
   "description": "An academic proofreader for theses and manuscripts: protect citations, numbers, equations and technical terms, then accept or reject each fix locally.",
   "h1": "Academic Proofreader for Theses and Manuscripts",
-  "heroText": "Paste a thesis chapter or a journal manuscript and this academic proofreader reports errors sentence by sentence while its protected zones keep in-text citations, numbers and units, equations and technical terms whole. The free pass runs in your browser, with no sign-in and no count, so what you paste stays on your device. A stronger cloud model handles the rewriting a rule set cannot do; that path is paid and sends your input to the site's server. Nothing here guesses whether a citation is real, checks for plagiarism or judges your argument.",
+  "heroText": "Paste a thesis chapter or a journal manuscript and this academic proofreader reports errors sentence by sentence while its protected zones keep in-text citations, numbers and units, equations and technical terms whole. The free pass runs in your browser, with no sign-in and no count, so what you paste stays on your device. A stronger cloud model handles the rewriting a rule set cannot do; that path is paid and sends your input to the site's server. Nothing here guesses whether a citation is real, checks for plagiarism or judges your argument. Academic proofreading in this pass stays mechanical: corrections touch spelling, punctuation and repetition, and never rewrite your findings.",
   "ctas": [
     {
       "label": "Proofread my manuscript",
@@ -21,7 +21,7 @@
     {
       "id": "citation-and-number-protection",
       "title": "The four protected zones",
-      "body": "Most academic prose that looks wrong is not wrong: an in-text citation, a measurement, an equation and a field term are exactly what the sentence needs. This academic proofreader marks each one before a check runs, so the rule that would flag it is told to leave it alone.",
+      "body": "In academic proofreading, an unusual string may be a citation, measurement, equation or technical term that needs to stay intact. This academic proofreader marks each one before a check runs, so the rule that would flag it is told to leave it alone.",
       "items": [
         {
           "title": "What a hold is not",
@@ -98,11 +98,11 @@
     {
       "id": "thesis-and-manuscript-cases",
       "title": "Thesis and manuscript cases",
-      "body": "This academic proofreader meets six manuscript situations before submission, and each one raises a different kind of false alarm.",
+      "body": "These eight examples show where an academic proofreader can raise a false alarm. Academic proofreading starts with the sentence you wrote. Compare each suggestion from the academic proofreader with the evidence behind your claim.",
       "items": [
         {
           "title": "A dissertation chapter for a supervisor",
-          "body": "Supervisors read for argument, so your pass clears mechanical errors without flattening your voice. Work through one section at a time so a decision stays easy to find, and keep the list of accepted and rejected changes: many committees ask for a record of editing help."
+          "body": "Finish revisions to your argument before academic proofreading. Otherwise you may spend time polishing sentences your supervisor wants cut. Work through one section at a time so a decision stays easy to find, and keep the list of accepted and rejected changes: many committees ask for a record of editing help."
         },
         {
           "title": "A journal submission before a portal deadline",
@@ -126,7 +126,7 @@
         },
         {
           "title": "A fellowship or grant application",
-          "body": "Applications are read fast and judged on clarity, so the readability score deserves a look even though the prose is short. Hold your funder's name, the call number and the page limits exactly as published: they are figures and terms, not things a checker should tidy. Then read the opening paragraph aloud once."
+          "body": "For grant applications, include the short summary in your academic proofreading checklist. Hold your funder's name, the call number and the page limits exactly as published: they are figures and terms, not things a checker should tidy. Then read the opening paragraph aloud once."
         },
         {
           "title": "An essay marked down for mechanics",
@@ -137,7 +137,7 @@
     {
       "id": "worked-examples",
       "title": "Worked examples",
-      "body": "These four cases are what visitors ask this academic proofreader about most often, written as source sentence, proposed change and the verdict the protected-zone rule recorded.",
+      "body": "Compare each source sentence with the edit suggested by the academic proofreader. In these four academic proofreading examples, the verdict shows which parts stayed intact.",
       "steps": [
         {
           "title": "A thesis sentence with a citation",
@@ -172,7 +172,7 @@
       "items": [
         {
           "title": "It does not verify a citation exists",
-          "body": "A citation is matched and left whole, never checked against a database. Whether the source you name actually says what the sentence claims is your reading's job."
+          "body": "Academic proofreading can preserve a citation even when the year is wrong. Open the source to check the date and confirm that it supports your claim."
         },
         {
           "title": "It does not check plagiarism or authorship",
@@ -191,12 +191,12 @@
     {
       "id": "faq",
       "title": "Frequently asked questions",
-      "body": "Questions that the sections above do not answer, about the boundaries of an academic proofread rather than about the checks themselves."
+      "body": "These questions cover the limits of academic proofreading and the decisions you still need to make yourself."
     },
     {
       "id": "reading-a-report",
       "title": "How to read the report",
-      "body": "A report arrives in three parts: what was found, what was held and what changed.",
+      "body": "Read the academic proofreading report in three parts. Check the findings, the protected text and the changes you accepted.",
       "items": [
         {
           "title": "The readability score",
@@ -211,7 +211,7 @@
     {
       "id": "working-with-long-chapters",
       "title": "Working on a thesis chapter at a time",
-      "body": "A dissertation chapter is long, and the useful unit of work is smaller than the whole document. These three habits are what make an academic proofreader trustworthy on a chapter of this length.",
+      "body": "For a long chapter, plan an academic proofreading pass for each section. Use the same reference style and term list every time you open the academic proofreader.",
       "items": [
         {
           "title": "Paste in sections, not the whole chapter",
@@ -242,7 +242,7 @@
         },
         {
           "title": "Punctuation that changed shape on paste",
-          "body": "Some editors convert straight quotes, hyphenate line breaks or substitute a fraction glyph. If a decimal or a minus sign looks altered in the input box, the pass is reading the altered text. Retry from a plain-text paste, then compare the protected list with the original."
+          "body": "Some editors convert straight quotes, hyphenate line breaks or substitute a fraction glyph. Check decimals and minus signs before academic proofreading begins. The checker only sees what reached the input box. Retry from a plain-text paste, then compare the protected list with the original."
         },
         {
           "title": "A sentence left alone for no reason you can see",
@@ -250,7 +250,7 @@
         },
         {
           "title": "A very long paste that stops partway",
-          "body": "Work in chapters or sections rather than the whole thesis, so a decision stays easy to trace and a paste never has to carry more than it should. Nothing about a shorter paste weakens the check; repetition and readability are measured on what you paste."
+          "body": "Split the chapter at a subheading and resume academic proofreading there. Readability and repetition reflect only the current selection, so compare scores only for the same passage."
         },
         {
           "title": "Text that arrives with quotation marks from a PDF",

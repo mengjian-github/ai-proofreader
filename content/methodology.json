@@ -106,11 +106,11 @@
       "items": [
         {
           "title": "The round trip the method cannot promise",
-          "body": "Testing in one browser cannot prove the result another browser gives. The rule set is the same, but how a browser splits sentences from the pasted text can differ, so the readability score can move by a point or two between two machines on the same paragraph."
+          "body": "This proofreading test methodology measures results in one browser at a time. Testing in one browser cannot prove the result another browser gives. The rule set is the same, but how a browser splits sentences from the pasted text can differ, so the readability score can move by a point or two between two machines on the same paragraph."
         },
         {
           "title": "What a proofreading test can tell you",
-          "body": "A test on a fixed passage tells you how one rule set behaves on text you chose. It cannot tell you how the tool will score a paper in another field, a language it was not built for, or a draft twice as long. Read a result as one observation, not a ranking."
+          "body": "Under this proofreading test methodology, a test on a fixed passage tells you how one rule set behaves on text you chose. It cannot tell you how the tool will score a paper in another field, a language it was not built for, or a draft twice as long. Read a result as one observation, not a ranking."
         },
         {
           "title": "The check a reviewer repeats by hand",
@@ -126,7 +126,7 @@
     {
       "id": "how-to-reproduce-a-check",
       "title": "How to reproduce a check",
-      "body": "Reproducing a result takes five steps on a draft you already own. Run them in order; the later ones assume the earlier ones left the text as it was.",
+      "body": "The proofreading test methodology below turns reproduction into five steps on a draft you already own. Run them in order; the later ones assume the earlier ones left the text as it was.",
       "steps": [
         {
           "title": "Take a passage you can show",

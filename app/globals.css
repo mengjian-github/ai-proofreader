@@ -154,8 +154,8 @@ img, svg { display: block; max-width: 100%; }
 .proof-file-button svg { width: 20px; height: 20px; margin-right: 8px; }
 .proof-file-button.is-dragging { border: 2px solid var(--teal); background: var(--seafoam-strong); }
 .proof-file-name { max-width: 100%; overflow-wrap: anywhere; color: var(--muted); font-size: 15px; }
-.proof-text-action { flex: none; min-height: 44px; padding: 9px 16px; border: 1px solid var(--teal); border-radius: 8px; background: #fff; color: var(--teal-dark); font: inherit; font-weight: 700; cursor: pointer; }
-.proof-text-action:hover { background: var(--seafoam); }
+.proof-text-action { flex: none; min-height: 44px; padding: 9px 16px; border: 1px solid #7d8aa2; border-radius: 8px; background: #fff; color: var(--bp-ink, var(--ink)); font: inherit; font-weight: 600; cursor: pointer; }
+.proof-text-action:hover { background: var(--seafoam); border-color: #7d8aa2; }
 .proof-primary {
   display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center;
   padding: 12px 22px; border: 0; border-radius: 9px; background: var(--teal);
@@ -844,12 +844,12 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
   background: #c6d0e2; color: #3c4658; opacity: 1; cursor: not-allowed;
 }
 .ss-primary[aria-disabled="true"]:hover, .proof-primary[aria-disabled="true"]:hover { background: #c6d0e2; }
-.ss-secondary, .proof-reset, .proof-secondary, .proof-text-action, .proof-file-button, .proof-sample-button {
+.ss-secondary, .proof-reset, .proof-secondary, .proof-file-button, .proof-sample-button {
   background: #fff; color: var(--bp-blue); border: 1px solid #7d8aa2; border-radius: 8px;
   font-weight: 600; min-height: 44px; box-shadow: none; text-decoration: none;
 }
 .ss-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; }
-.ss-secondary:hover, .proof-reset:hover, .proof-secondary:hover, .proof-text-action:hover,
+.ss-secondary:hover, .proof-reset:hover, .proof-secondary:hover,
 .proof-file-button:hover, .proof-sample-button:hover { background: var(--bp-blue-soft); border-color: var(--bp-blue); }
 .ss-secondary[disabled] { color: #6a7385; border-color: #b9c2d2; background: #f1f4f9; cursor: not-allowed; }
 
@@ -1103,3 +1103,21 @@ main.ap-page:not(.ap-pricing-page):has(> .ap-content-sections) > .ss-section.ap-
    home hero's tool stage (same --ap-width variable, no page-local override). */
 .ap-page .ap-tool-wrap { width: var(--ap-width); max-width: 100%; margin-inline: auto; }
 .ap-page .ap-tool-wrap .proof-panel { background: #ffffff; border: 1px solid #c6d0e2; }
+
+.ap-footer .ap-brand span { color: inherit; }
+.ap-footer a:focus-visible { outline-color: currentColor; }
+
+.proof-panel .proof-file-button {
+  flex-basis: auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: .375rem .75rem;
+}
+.proof-panel .proof-file-input::file-selector-button {
+  padding: .25em .55em;
+  border: 1px solid;
+  border-radius: .3em;
+  cursor: pointer;
+}
+.ap-hero .proof-example-row .proof-sample-credit { color: #fff; }
+.ap-hero .proof-example-row .proof-text-action:focus-visible { outline-color: #fff; }

@@ -251,6 +251,14 @@ const wideTableOnly = (section: SectionData) =>
       !(section.items?.length && !["not-do", "what-to-write-about", "paragraph", "answers", "how-to", "scoring"].includes(section.id)),
   );
 
+/**
+ * Reading pages whose section material (examples, steps and guidance) is the
+ * page's main content: it renders in normal flow as part of each section, not
+ * in a side column, so every screen reader and reader counts it as the page's
+ * prose. True complementary asides stay asides.
+ */
+const FLOW_PAGES = new Set(["academic-proofreader", "ai-proofreading", "methodology"]);
+
 /** The reading text (paragraphs only) of a section, for a section whose figure sits beside it. */
 const proseOf = (section: SectionData) =>
   splitParagraphs(section.body, section.id).map((paragraph, paragraphIndex) => paragraphOf(section, paragraph, paragraphIndex));
@@ -268,7 +276,7 @@ export default function ContentSections({ content, page }: { content: PageData; 
         </Section>
       ) : null}
       {content.sections.map((section, index) => {
-        const aside = wideTableOnly(section) ? null : asideFrom(section);
+        const aside = FLOW_PAGES.has(page) || wideTableOnly(section) ? null : asideFrom(section);
         const prose = proseOf(section);
         const reading = !aside && prose.length > 0;
         // A section that reads in its own column takes its heading from the
