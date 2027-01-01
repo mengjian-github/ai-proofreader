@@ -690,12 +690,12 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
   .ap-pricing-page .ap-pricing-head .ap-lede { font-size:17px; line-height:1.5 }
   .ap-pricing-page .ap-pricing-plans .ss-plans { margin-top:20px }
   .ap-pricing-sections .ss-scroll > table,.ap-pricing-sections .ss-scroll tbody { display:block; min-width:0; width:100% }
-  .ap-pricing-sections .ss-scroll thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
-  .ap-pricing-sections .ss-scroll tr { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:16px; border-radius:10px; overflow:hidden; border:1px solid #d5e1dd }
+  .ap-pricing-sections .ss-scroll thead { display:none }
+  .ap-pricing-sections .ss-scroll tbody tr { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:16px; border-radius:10px; overflow:hidden; border:1px solid #d5e1dd }
   .ap-pricing-sections .ss-scroll > table tbody td { min-width:0; width:auto; padding:12px; font-size:16px; line-height:1.45; white-space:normal; overflow-wrap:anywhere }
   .ap-pricing-sections .ss-scroll tbody td:first-child { display:block; background:#e9f3f1 }
-  .ap-pricing-sections .ss-scroll tbody td:not(:first-child) { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); gap:10px }
-  .ap-pricing-sections td:not(:first-child)::before { content:attr(data-column); font-weight:600; color:#245951 }
+  .ap-pricing-sections .ss-scroll tbody td:not(:first-child) { display:block }
+  .ap-pricing-sections td:not(:first-child)::before { content:attr(data-column); display:block; margin-bottom:4px; font-weight:600; color:#245951 }
   .ap-pricing-sections .ss-scroll tbody td:last-child { border-bottom:0 }
 }
 .ap-pricing-page .ap-pricing-head .ap-lede { max-width:min(100%,60ch) }
@@ -708,8 +708,8 @@ body { --ap-width:min(1120px,calc(100vw - 2 * clamp(16px,5vw,72px))); --ap-accen
 .ap-content-sections .ss-scroll table td:first-child { font-weight:600 }
 @media(max-width:760px) {
   .ap-content-sections .ss-scroll > table,.ap-content-sections .ss-scroll tbody { display:block; min-width:0; width:100% }
-  .ap-content-sections .ss-scroll thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
-  .ap-content-sections .ss-scroll tr { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:14px; border-radius:10px; overflow:hidden; border:1px solid #d5e1dd }
+  .ap-content-sections .ss-scroll thead { display:none }
+  .ap-content-sections .ss-scroll tbody tr { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:14px; border-radius:10px; overflow:hidden; border:1px solid #d5e1dd }
   .ap-content-sections .ss-scroll > table tbody td { min-width:0; width:auto; padding:12px; font-size:16px; line-height:1.45; white-space:normal; overflow-wrap:anywhere }
   .ap-content-sections .ss-scroll tbody td:first-child { display:block; background:#e9f3f1 }
   .ap-content-sections .ss-scroll tbody td[data-column]:not(:first-child) { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); gap:10px }
@@ -908,7 +908,7 @@ h1, h2, h3, .ap-hero h1, .ap-page-head h1, .ss-section h2, .ap-footer-brand, .ap
 .ap-home { background: var(--bp-ground); }
 .ap-hero { background: var(--bp-blue); color: #fff; padding: 26px 0 44px; }
 .ap-hero-head { width: min(1184px, calc(100% - 48px)); margin: 0 auto 18px; }
-.ap-hero h1 { color: #fff; margin: 0; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; max-width: 880px; }
+.ap-hero h1 { color: #fff; margin: 0 auto; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; max-width: 880px; }
 .ap-hero-lede { color: #dbe4f6; max-width: 760px; margin: 10px 0 0; font-size: 17px; line-height: 1.5; }
 .ap-hero-stage { width: min(1184px, calc(100% - 48px)); margin-inline: auto; }
 .ap-hero-tool { position: relative; background: transparent; }

@@ -69,6 +69,16 @@ function answerBody(section: PageContent["sections"][number]) {
         const step = numbered ? paragraph.match(match) : null;
         return <p key={index}>{step ? <><strong className="ap-step-title">{step[1]}</strong>{step[2]}</> : renderCopy(paragraph.replace(/^The editor below is/, "The editor above is"))}</p>;
       })}
+      {section.steps?.length ? (
+        <ol className="ap-copy-steps">
+          {section.steps.map((step, stepIndex) => (
+            <li key={`${step.title}-${stepIndex}`}>
+              <strong>{step.title}</strong>
+              <p>{renderCopy(step.body)}</p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
       {section.items?.length && ["ai-proofreader", "examples", "essay-example"].includes(section.id) ? (
         <div className="ss-scroll" role="region" aria-label={section.title} tabIndex={0}>
           <table><tbody>{section.items.map(item => (

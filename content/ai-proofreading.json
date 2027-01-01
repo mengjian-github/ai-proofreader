@@ -209,7 +209,7 @@
   "faq": [
     {
       "question": "What is the difference between rule-based and AI proofreading?",
-      "answer": "Rule-based checking names the rule behind each finding, so you can verify it. AI proofreading on this site adds an optional on-device model that can catch a real word used in the wrong place and a sentence that reads as a non-native construction. When the browser cannot run it, the tool says so and returns the rule-based findings only."
+      "answer": "Rule-based checking names the rule behind each finding, so you can verify it. AI proofreading on this site adds an optional on-device model that can catch a real word used in the wrong place and a sentence that reads as a non-native construction."
     }
   ],
   "schema": {

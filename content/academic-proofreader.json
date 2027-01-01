@@ -290,7 +290,7 @@
     },
     {
       "question": "What does the readability score mean for a chapter?",
-      "answer": "Use it to find paragraphs that have run long or dense with subordinate clauses, and pair it with the average sentence length when one figure looks alarming. A low score never means the argument is weak, and a high one never means the chapter is finished."
+      "answer": "A low score never means the argument is weak, and a high one never means the chapter is finished."
     },
     {
       "question": "Can I get the changes as tracked changes in Word?",
@@ -383,7 +383,7 @@
             "name": "What does the readability score mean for a chapter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use it to find paragraphs that have run long or dense with subordinate clauses, and pair it with the average sentence length when one figure looks alarming. A low score never means the argument is weak, and a high one never means the chapter is finished."
+              "text": "A low score never means the argument is weak, and a high one never means the chapter is finished."
             }
           },
           {
