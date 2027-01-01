@@ -68,7 +68,7 @@
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Every paid plan gives the same kind of cloud edit pass; the plans differ in how many passes a month they carry and what the month costs.",
+      "body": "Both paid tiers run the same cloud editor; what changes between them is the monthly allowance, the largest document a pass accepts and the price.",
       "table": {
         "caption": "AI Proofreader plans compared",
         "columns": [
