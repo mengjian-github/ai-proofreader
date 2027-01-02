@@ -21,7 +21,7 @@
     {
       "id": "what-ai-proofreading-checks",
       "title": "What an AI proofreader actually checks",
-      "body": "Most advice about AI proofreading stops at \"run your text through a checker\". What decides whether the output is worth using is narrower: which errors the checker is built to find, and which findings the author never looks at. Every free check runs in the browser and falls into these groups.",
+      "body": "Most advice about AI proofreading stops at \"run your text through a checker\". What decides whether the output is worth using is narrower: which errors the checker is built to find, and which findings the author never looks at. Every free check runs in the browser and falls into these groups. For a quicker start, the free [essay proofreader](/new-page/) page takes one paragraph and shows every fix with its reason before you accept it.",
       "items": [
         {
           "title": "Spelling against a dictionary",
