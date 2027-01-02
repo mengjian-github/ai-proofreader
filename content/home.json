@@ -56,7 +56,7 @@
     {
       "id": "how-checks-work",
       "title": "What the checks look for",
-      "body": "The free AI proofreader compares your text against a spelling dictionary and a set of known error patterns: repeated words, doubled spaces, mismatched punctuation, sentences that run too long, and passages that need a high reading level. Nothing in it runs on a server.",
+      "body": "The free AI proofreader compares your text against a spelling dictionary and a set of known error patterns: repeated words, doubled spaces, mismatched punctuation, sentences that run too long, and passages that need a high reading level. Nothing in it runs on a server. The same check is also set up as a [free essay proofreader](/new-page/) built around one paragraph of an essay, where each fix comes back with its reason and the clean text downloads at the end.",
       "items": [
         {
           "title": "Spelling against a local dictionary",
